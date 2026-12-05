@@ -31,6 +31,7 @@ enum syfs_keys {
 	SYFS_FORMAT_FAT = 0x3ef81d14,             //!< "fat"
 	SYFS_FORMAT_JV80 = 0x254877a1,            //!< "jv80"
 	SYFS_FORMAT_JV1080 = 0x3d5fb978,          //!< "jv1080"
+	SYFS_FORMAT_JV2080 = 0x0b81533b,          //!< "jv2080"
 	SYFS_FORMAT_CDDA = 0x6ef71f89,            //!< "cdda"
 	SYFS_FORMAT_SYX = 0x4a58aa1b,             //!< "syx"
 	SYFS_FORMAT_XV5080 = 0x5d9c76ae,          //!< "xv5080"
@@ -143,6 +144,7 @@ enum syfs_keys {
 	X(SYFS_FORMAT_FAT, "format", "fat", "FAT") \
 	X(SYFS_FORMAT_JV80, "format", "jv80", "JV-80") \
 	X(SYFS_FORMAT_JV1080, "format", "jv1080", "JV-1080") \
+	X(SYFS_FORMAT_JV2080, "format", "jv2080", "JV-2080") \
 	X(SYFS_FORMAT_CDDA, "format", "cdda", "Audio CD") \
 	X(SYFS_FORMAT_SYX, "format", "syx", "System exclusive") \
 	X(SYFS_FORMAT_XV5080, "format", "xv5080", "XV-5080") \

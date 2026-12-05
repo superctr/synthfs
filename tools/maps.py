@@ -12,7 +12,7 @@ FLAGS = (("signed", "SIGNED"), ("receive_only", "RECEIVE_ONLY"))
 KNOWN = {"offset", "size", "bits", "name", "min", "max", "display", "signed", "field", "order", "frac", "receive_only", "absent", "ignored", "labels"}
 
 
-def param(p, where, align=False):
+def param(p, where, align=False, unkept=False):
     if set(p) - KNOWN:
         sys.exit(f"{where}: {p['name']}: {sorted(set(p) - KNOWN)} not known")
     flags = [c for k, c in FLAGS if p.get(k)]
@@ -25,6 +25,8 @@ def param(p, where, align=False):
         flags.append("FIELD")
     if align:
         flags.append("ALIGNED")
+    if unkept:
+        flags.append("UNKEPT")
     return (f"{{ {p['offset']}, {p['size']}, {p['bits']}, {' | '.join(flags) or '0'}, {bit}, {width}, "
             f"{p.get('frac', 0)}, {p['min']}, {p['max']} }}")
 
@@ -65,7 +67,7 @@ for path in sorted((root / "maps/records").glob("*.json")):
             sys.exit(f"{path.name}: keys {sorted(r)}")
         r["fields"] = {k: b["fields"] for k, b in r["blocks"].items()}
         r["blocks"] = {k: b["bytes"] for k, b in r["blocks"].items()}
-    elif r.get("packing") != "bits" or r.get("first", "low") not in ("low", "high") or set(r) - {"map", "packing", "first", "blocks", "lead", "order", "align"}:
+    elif r.get("packing") != "bits" or r.get("first", "low") not in ("low", "high") or set(r) - {"map", "packing", "first", "blocks", "lead", "order", "align", "unkept"}:
         sys.exit(f"{path.name}: packing {r.get('packing')!r}, first {r.get('first')!r}, keys {sorted(r)}")
     records[r["map"]] = r
 
@@ -91,7 +93,10 @@ for path in sorted((root / "maps").glob("*.json")):
         aligned = record.get("align", {}).get(k, [])
         if set(aligned) - {p["offset"] for p in b["params"]}:
             sys.exit(f"maps/records/{path.name}: {k}: no parameter at an offset of {aligned}")
-        params = table("Param", [param(p, f"{path.name}: {k}", p["offset"] in aligned) for p in b["params"]])
+        unkept = record.get("unkept", {}).get(k, [])
+        if set(unkept) - {p["offset"] for p in b["params"]}:
+            sys.exit(f"maps/records/{path.name}: {k}: no parameter at an offset of {unkept}")
+        params = table("Param", [param(p, f"{path.name}: {k}", p["offset"] in aligned, p["offset"] in unkept) for p in b["params"]])
         # the name: the parameters "... Name 1" on, a character each
         chars = [p for p in b["params"] if re.search(r"name \d+$", p["name"], re.I)]
         first = chars[0] if chars and chars[0]["name"].lower().endswith("name 1") else None
@@ -120,12 +125,14 @@ for path in sorted((root / "maps").glob("*.json")):
             continue
         used = before
         for p in b["params"]:
+            if p["offset"] in unkept:
+                continue
             used = (used + 7) // 8 * 8 if p["offset"] in aligned else used
             used += p["bits"] * p["size"]
         if bytes_packed and used > 8 * bytes_packed:
             sys.exit(f"{path.name}: {k}: its parameters' bits are more than {bytes_packed} bytes")
         for p in b["params"] if bytes_packed else []:
-            if p["size"] == 1 and not 0 <= p["min"] - centre(p) <= p["max"] - centre(p) < 1 << p["bits"]:
+            if p["size"] == 1 and p["offset"] not in unkept and not 0 <= p["min"] - centre(p) <= p["max"] - centre(p) < 1 << p["bits"]:
                 sys.exit(f"{path.name}: {k}: {p['name']}: {p['min']} to {p['max']} not in {p['bits']} bits")
         blocks.append(f'{{ "{k}", {b["size"]}, {params}, {len(b["params"])}, {name}, {bytes_packed}, {before}, nullptr }}')
     if packed or lead:

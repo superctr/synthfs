@@ -2996,7 +2996,7 @@ static void test_keys()
 	formats += !strcmp(cls, "format");
 	SYFS_KEYS(X)
 #undef X
-	CHECK(formats == 25 && syfs_format_at(0) == SYFS_FORMAT_S550 && syfs_format_at(formats - 1) == SYFS_FORMAT_JD800
+	CHECK(formats == 26 && syfs_format_at(0) == SYFS_FORMAT_S550 && syfs_format_at(formats - 1) == SYFS_FORMAT_JD800
 		&& syfs_format_at(formats) == SYFS_NONE);
 	CHECK(!strcmp(syfs_name(SYFS_NONE), "none") && !syfs_name(syfs_key_of("no such name")));
 	CHECK(syfs_key_of("rhythm-set") == SYFS_TYPE_RHYTHM_SET && !strcmp(syfs_title(SYFS_TYPE_RHYTHM_SET), "rhythm set"));
@@ -3008,7 +3008,7 @@ static void test_maps()
 	namespace map = syfs::map;
 	size_t count = 0;
 	const map::Map *maps = map::all(count);
-	CHECK(count == 11 && maps == map::find("fantom") && !map::find("s7"));
+	CHECK(count == 12 && maps == map::find("fantom") && !map::find("s7"));
 	const std::tuple<const char *, const char *, uint32_t> models[] = { { "s750", "S-750", 5 }, { "s760", "S-760", 8 },
 		{ "s770", "S-770", 5 }, { "sp700", "SP-700", 7 } };
 	for (auto [id, model, blocks] : models)
@@ -3068,6 +3068,22 @@ static void test_maps()
 		CHECK(map::unpack(*jv, *drums, set.data(), set.size(), units) && units.size() == 65 && units[64].size() == 58
 			&& map::pack(*jv, *drums, units, back) && back.size() == 2699);
 		CHECK(!map::unpack(*jv, *jv->area("System", 0), set.data(), set.size(), units));
+	}
+	// the JV-2080's map is the JV-1080's with more at each block's end, its records the same bytes: a performance
+	// part's EFX select follows its key range, the XP-80's parameters before it kept in no record
+	const map::Map *jv2 = map::find("jv2080");
+	CHECK(jv2 && jv2->model_id[0] == 0x6A && jv2->area_count == 343 && jv2->areas_of("Card Patch") == 128);
+	if (jv2) {
+		const map::Area *perf2 = jv2->area("User Performance", 0);
+		const map::Block *pc = &jv2->blocks[jv2->entries[perf2->first].block], *part = &jv2->blocks[jv2->entries[perf2->first + 1].block];
+		CHECK(pc->size == 68 && pc->packed == 53 && part->size == 26 && part->packed == 12
+			&& jv2->blocks[jv2->entries[jv2->area("User Patch", 0)->first].block].size == 74);
+		std::vector<uint8_t> rec(245, 0);
+		rec[53 + 11] = 0x10;                           // part 1's bit 92: its EFX select's high bit
+		std::vector<std::vector<uint8_t>> units, again;
+		std::vector<uint8_t> back;
+		CHECK(map::unpack(*jv2, *perf2, rec.data(), rec.size(), units) && units[1][25] == 2 && units[1][19] == 0
+			&& map::pack(*jv2, *perf2, units, back) && back == rec);
 	}
 	const map::Block *sample = map::find("s760")->block("sample");
 	const map::Param *start = nullptr, *select = nullptr;
@@ -3389,6 +3405,28 @@ static void test_syx_jv()
 			close_image(m);
 		CHECK(!syfs_open_as(&smio, SYFS_FORMAT_JV1080, SYFS_MEDIUM_MEMORY, nullptr, 0));
 	}
+	// ---- a JV-2080's: the JV-1080's records one list after another from 0x11D
+	{
+		Bytes mem(0x10000, 0);
+		name(mem, 0x11D + 31 * 245, "Step Brass"), name(mem, 0x1FBD + 127 * 401, "Last Patch"), name(mem, 0xE83D + 2699, "Drums 2");
+		put(mem, 0x1FBD + 127 * 401, 372, 1, 1);      // the clock source and category after the JV-1080's parameters
+		put(mem, 0x1FBD + 127 * 401, 373, 7, 38);
+		put(mem, 0x11D + 31 * 245, 8 * 53 + 91, 2, 1);  // part 1's EFX select
+		syfs_io mio = io_of(mem);
+		syfs_image *m = syfs_open_as(&mio, SYFS_FORMAT_JV2080, SYFS_MEDIUM_MEMORY, nullptr, 0);
+		CHECK(m && format_of(m) == SYFS_FORMAT_JV2080 && count_of(m) == 3);
+		if (m) {
+			auto got = data_sets_of(syx_of(m, find(m, "Last Patch")), 0x10, 0x6A);
+			CHECK(got.size() == 9 && got[0].first == (0x11u << 21 | 127 << 14) && got[0].second.size() == 74
+				&& got[0].second[72] == 1 && got[0].second[73] == 38);
+			got = data_sets_of(syx_of(m, find(m, "Step Brass")), 0x10, 0x6A);
+			CHECK(got.size() == 17 && got[0].first == (0x10u << 21 | 31 << 14) && got[0].second.size() == 68
+				&& got[1].second.size() == 26 && got[1].second[25] == 1);
+			got = data_sets_of(syx_of(m, find(m, "Drums 2")), 0x10, 0x6A);
+			CHECK(got.size() == 65 && got[0].first == (0x10u << 21 | 0x41 << 14));
+			close_image(m);
+		}
+	}
 	// a file of the three: each under its bank, numbered as the card has them, giving the same messages
 	Bytes file = syx_of(fs, tortured), more = syx_of(fs, house), third = syx_of(fs, symph);
 	file.insert(file.end(), more.begin(), more.end());
@@ -3409,8 +3447,7 @@ static void test_syx_jv()
 		CHECK(!exports(sx, find(sx, "Card Patch"), "syx") && used(sx, a).empty());
 		close_image(sx);
 	}
-	// a patch short of a tone is none; a common two bytes longer, as a JV-2080 sends it, is the same patch; a
-	// system's blocks are an entry of their own
+	// a patch short of a tone is none; a common two bytes longer, as a JV-2080 sends it, is a JV-2080's patch
 	Bytes whole = syx_of(fs, symph);
 	Bytes shorter(whole.begin(), whole.end() - 12);
 	syfs_io hio = io_of(shorter);
@@ -3429,7 +3466,7 @@ static void test_syx_jv()
 	longer.insert(longer.end(), whole.begin() + 9 + 72 + 2, whole.end());
 	syfs_io lio = io_of(longer);
 	sx = syfs_open(&lio, nullptr, 0);
-	CHECK(sx && count_of(sx) == 2 && syx_of(sx, 1) == whole);
+	CHECK(sx && count_of(sx) == 2 && entry_at(sx, 1)->format == SYFS_FORMAT_JV2080 && syx_of(sx, 1) == longer);
 	if (sx)
 		close_image(sx);
 	close_image(fs);

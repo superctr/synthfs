@@ -200,6 +200,8 @@ bool unpack(const Map &m, const Area &a, const uint8_t *rec, size_t size, std::v
 		Bits bits { m.high_first, 8 * starts[k] + b.lead };
 		for (uint32_t p = 0; p < b.count; p++) {
 			const Param &q = b.params[p];
+			if (q.flags & UNKEPT)
+				continue;
 			if (q.flags & ALIGNED)
 				bits.at = (bits.at + 7) / 8 * 8;
 			for (uint32_t n = 0; n < q.size; n++) {
@@ -244,6 +246,8 @@ bool pack(const Map &m, const Area &a, const std::vector<std::vector<uint8_t>> &
 		Bits bits { m.high_first, 8 * starts[k] + b.lead };
 		for (uint32_t p = 0; p < b.count; p++) {
 			const Param &q = b.params[p];
+			if (q.flags & UNKEPT)
+				continue;
 			if (q.flags & ALIGNED)
 				bits.at = (bits.at + 7) / 8 * 8;
 			for (uint32_t n = 0; n < q.size; n++) {

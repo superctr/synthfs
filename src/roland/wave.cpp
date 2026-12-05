@@ -757,7 +757,8 @@ std::unique_ptr<Medium> DataCard::open(const syfs_io &io, syfs_key format)
 }
 
 // A JV-1080's battery memory: the system in the first 256 bytes, then the performances, the patches and the rhythm
-// sets, each list from a multiple of 256, their records a DATA card's.  An XV-5080's and an XV-3080's: the system,
+// sets, each list from a multiple of 256, their records a DATA card's.  A JV-2080's: the same records, the lists one
+// after another from 0x11D, a performance part keeping none of the XP-80's parameters.  An XV-5080's and an XV-3080's: the system,
 // then the three lists one after another, a record in a place longer than it (a performance's 926 bytes in 1064, a
 // patch's 574 in 938 or 838)
 namespace {
@@ -784,6 +785,8 @@ constexpr MemoryOf memories[] = {
 		{ SYFS_TYPE_RHYTHM_SET, jd990::STORE_END, jd990::RHYTHM, jd990::RHYTHM, 1, "User Rhythm" } } },
 	{ SYFS_FORMAT_JV1080, 0x10000, "jv1080", false, 0, { { SYFS_TYPE_PERFORMANCE, 0x100, 245, 245, 32, "User Performance" },
 		{ SYFS_TYPE_PATCH, 0x2000, 401, 401, 128, "User Patch" }, { SYFS_TYPE_RHYTHM_SET, 0xE900, 2699, 2699, 2, "User Rhythm" } } },
+	{ SYFS_FORMAT_JV2080, 0x10000, "jv2080", false, 0, { { SYFS_TYPE_PERFORMANCE, 0x11D, 245, 245, 32, "User Performance" },
+		{ SYFS_TYPE_PATCH, 0x1FBD, 401, 401, 128, "User Patch" }, { SYFS_TYPE_RHYTHM_SET, 0xE83D, 2699, 2699, 2, "User Rhythm" } } },
 	{ SYFS_FORMAT_XV5080, 0x40000, "xv5080", true, 0, { { SYFS_TYPE_PERFORMANCE, 0x1A8, 1064, 926, 64, "User Performance" },
 		{ SYFS_TYPE_PATCH, 0x10BA8, 938, XV_PATCH, 128, "User Patch" }, { SYFS_TYPE_RHYTHM_SET, 0x2E0A8, XV_RHYTHM, XV_RHYTHM, 4, "User Rhythm" } } },
 	{ SYFS_FORMAT_XV3080, 0x40000, "xv3080", true, 0, { { SYFS_TYPE_PERFORMANCE, 0x1A4, 1064, 926, 64, "User Performance" },

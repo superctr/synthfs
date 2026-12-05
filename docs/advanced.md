@@ -76,7 +76,7 @@ A node's `exports` property names what else it can be read as.  `syfs_read` with
 - `SYFS_AS_RAW`: a file's own bytes (a FAT or CD-ROM file, an AKAI program or sample).
 - `SYFS_AS_SYX`: Roland Data Sets, by the model's parameter address map ([maps.md](maps.md)).  Available for an
   S-760's or S-770's performances, patches, partials and samples; a board's or DATA card's JV-1080 patches and rhythm
-  sets; an SRX board's or `.SVD` file's XV-5080 or XV-3080 ones.
+  sets; a JV-1080's or JV-2080's battery memory's; an SRX board's or `.SVD` file's XV-5080 or XV-3080 ones.
 
 A file of such messages (`.syx`) opens as an image whose nodes are what it holds whole.  A battery memory dump says
 nothing about itself, so it is opened with `syfs_open_as` and its model.

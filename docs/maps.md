@@ -59,6 +59,7 @@ that have bytes there; a block with none is not in the record (an XV-5080's patc
 | `lead` | the bits of a block before its first parameter, where it has any |
 | `order` | for a group, its blocks in the record's order where that is not the order of their addresses; a block's places stay together, in the order of their addresses |
 | `align` | for a block, the offsets of the parameters that start on a byte |
+| `unkept` | for a block, the offsets of the parameters the record does not keep: they take no bits and read zero |
 
 Where `packing` is `fields`, a block's parameters do not follow one another: `blocks` gives for each block its
 `bytes` and its `fields`, one for each parameter, `[offset, byte, shift, width]` or `[offset, byte, shift, width,
@@ -153,6 +154,17 @@ structures the first type, no FXM, the pitch envelope's depth +12).  A special s
 Groups `1-1` the system, `1-2` a performance, `1-3` a patch (the common and four tones) and `1-4` a rhythm set (the
 common and keys 35 to 98).  Its records are packed: a patch's 401 bytes and a rhythm set's 2699 on an SR-JV80
 board, and those and a performance's 245 on a DATA card and in the battery memory (`formats.md`).
+
+## The JV-2080
+
+`jv2080`: model ID `6A`, the JV-1080's, and the JV-1080's map with more at the end of each block: the system's
+common is 98 units (the clock's tempo, the preview's PHRASE mode, and the XP-80's keyboard, pedals, bank select
+groups and arpeggio, which the JV-2080 keeps and ignores), a performance's common 68 (the keyboard mode, its clock
+source, the EFX-B and EFX-C sources), a part 26 (the XP-80's octave shift, local and transmit settings, then which
+EFX the part goes to), a patch's common 74 (its clock source and category).  The tone and the rhythm set are the
+JV-1080's; the outputs are MIX, DIR1 and DIR2.  The manual's map gives no card areas, but the machine answers
+requests at the JV-1080's with a card in, so they are kept.  Parameters the JV-1080 has keep its map's names.  Its
+records are the JV-1080's bytes (`maps/records/jv2080.json`); its battery memory keeps them (`formats.md`).
 
 ## The XV-5080 and XV-3080
 

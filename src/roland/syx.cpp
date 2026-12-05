@@ -78,13 +78,15 @@ constexpr Kind fantom_kinds[] = {
 	{ "fa-rhythm", SYFS_TYPE_RHYTHM_SET, nullptr },
 };
 // the S-700 series share a model ID: the S-760's map has every block of the others'.  The JV-2080 shares the
-// JV-1080's, and what it adds lies past the JV-1080's blocks' ends.  The XV-3080 shares the XV-5080's and has fewer
+// JV-1080's, and what it adds lies past the JV-1080's blocks' ends: a file is its where more of it is in its map,
+// else the JV-1080's.  The XV-3080 shares the XV-5080's and has fewer
 // parts and no system equalizer, so its system and performances are whole by its own map alone.  The Fantom shares
 // their ID too: a file is its where more of the file is in its map than in theirs (its multitimbres, its system, a
 // patch's controller)
 constexpr Family families[] = {
 	{ "s760", SYFS_FORMAT_S760, nullptr, SYFS_NONE, false, s700_kinds, std::size(s700_kinds) },
 	{ "jv1080", SYFS_FORMAT_JV1080, nullptr, SYFS_NONE, true, jv1080_kinds, std::size(jv1080_kinds) },
+	{ "jv2080", SYFS_FORMAT_JV2080, nullptr, SYFS_NONE, true, jv1080_kinds, std::size(jv1080_kinds) },
 	{ "jv880", SYFS_FORMAT_JV80, nullptr, SYFS_NONE, true, jv880_kinds, std::size(jv880_kinds) },
 	{ "jd990", SYFS_FORMAT_JD990, nullptr, SYFS_NONE, true, jd_kinds, std::size(jd_kinds) },
 	{ "jd800", SYFS_FORMAT_JD800, nullptr, SYFS_NONE, true, jd800_kinds, std::size(jd800_kinds) },

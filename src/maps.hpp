@@ -16,6 +16,7 @@ enum : uint8_t {
 	FIELD = 4,        //!< Some bits of its value only: `bit` and `width`.
 	RECEIVE_ONLY = 8, //!< Taken by the machine and never sent.
 	ALIGNED = 16,     //!< In a packed record it starts on a byte.
+	UNKEPT = 32,      //!< In no packed record: it takes no bits there and reads zero.
 };
 
 //! One parameter of a block.
@@ -144,7 +145,7 @@ const Map *all(size_t &count);
  * in the middle of them.  A block of no bytes there has no units.  False where no block of the area is in a packed
  * record or the record is short.  A block with Block::places has each parameter in a field of its own instead, its
  * value the field's bits and Place::bias, within the field's width; a parameter of several units is its value's
- * bits from the top.
+ * bits from the top.  A parameter with UNKEPT takes no bits and reads zero.
  */
 bool unpack(const Map &m, const Area &a, const uint8_t *rec, size_t size, std::vector<std::vector<uint8_t>> &units);
 //! The units put back into a record of the area's bytes; what the map has no parameter for is zero.

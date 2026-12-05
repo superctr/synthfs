@@ -271,7 +271,9 @@ A file of Roland's exclusive messages (`.syx`): `F0 41`, the device, the model I
 `34` and are read by the S-760's map, which has every block of the others'; the JV-80, JV-880, JV-90 and JV-1000
 share `46` and are read by the JV-880's; the JD-990 is `57` and the JD-800 `3D`, each its own map (`maps.md` has
 them side by side); the JV-2080 shares the JV-1080's `6A`,
-and what it adds lies after the JV-1080's blocks' ends, where it is passed over; the XV-5080 and XV-3080 share
+and what it adds lies after the JV-1080's blocks' ends: a file is read by the JV-2080's map where more of its data
+is at addresses of that map than of the JV-1080's (a patch's common of 74 units), else by the JV-1080's, which
+passes over what lies after its blocks' ends; the XV-5080 and XV-3080 share
 `00 10`, and a file is read by the XV-5080's map where a message of it is at an address the XV-3080's map lacks
 (a part past the sixteenth, the system's equalizer), else by the XV-3080's, whose system and performances are whole
 with sixteen parts.  The Fantom has that ID as well: a file is read by its map where more of the file's data is
@@ -284,7 +286,7 @@ Each area of the map that the file fills whole is an entry: an area is one block
 a group's blocks (a JV-1080's patch: its common and four tones; a rhythm set: its common and 64 keys).  Its type is
 the area's (a volume, performance, patch, partial or sample; a JV-1080's or an XV's system, performance, patch or
 rhythm set), its name its first block's name parameters' (a system's the area's own), its format the model's
-records' (`S-760`, `JV-1080`, `XV-5080`, `XV-3080`, `Fantom`).  An area filled in part is none, but that where the area has a
+records' (`S-760`, `JV-1080`, `JV-2080`, `XV-5080`, `XV-3080`, `Fantom`).  An area filled in part is none, but that where the area has a
 packed record a block that is not in it may be missing: an XV-5080's patch's split keys, which the machine does not
 send.  An S-700's entries are numbered by their places in memory.  A
 JV-1080's and an XV's are under banks, one for each kind of area the file has anything of, named as the map names them
@@ -812,6 +814,16 @@ its records a DATA card's: 32 performances of 245 bytes from 0x100, 128 patches 
 of 2699 from 0xE900 **[seen]**.  A record is listed where its name is twelve printable characters, so a memory the
 machine has not written lists nothing.  Each reads as `syx` at the user performance, patch or rhythm set of its
 number.  The system is not read.
+
+**A JV-2080's** (`JV-2080`): 64 KB, read only as `jv2080:memory`, since a JV-1080's is the same size.  The JV-1080's
+records one list after another: 32 performances of 245 bytes from 0x11D, 128 patches of 401 from 0x1FBD, two rhythm
+sets of 2699 from 0xE83D **[seen]**.  A record packs the JV-2080's address map (`maps.md`) as a JV-1080's packs the
+JV-1080's: a patch's common keeps the clock source and category in its last eight bits, a performance's common the
+keyboard mode, clock source and EFX-B and EFX-C sources in its last ten, and a part its EFX select after its key
+range, the XP-80's parameters before it being in no record; those read as zero.  Listed and read as a JV-1080's, at
+the user places of their numbers.  Checked: the machine's memory after it has set up its factory sounds, read here,
+gives every one of the 92 542 values the machine answers for its user performances, patches and rhythm sets but
+the parts' XP-80 parameters, which it answers as fixed values.
 
 **An XV-5080's** (`XV-5080`) and **an XV-3080's** (`XV-3080`): 256 KB.  After the system, three lists one after
 another, each record in a place longer than it: 64 performances 1064 bytes apart, 128 patches 938 apart (an
