@@ -38,6 +38,7 @@ public:
 	size_t sample_at(size_t i, int key) const override;
 	syfs_key container() const override { return SYFS_CONTAINER_CUE; }
 	bool number(size_t i, syfs_key key, int64_t &value) const override;
+	bool volume_number(syfs_key key, int64_t &value) const override { return volume_ && volume_->volume_number(key, value); }
 
 private:
 	std::shared_ptr<const CueDisc> disc_;

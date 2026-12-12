@@ -191,6 +191,24 @@ syfs_key Fat::medium_of(const Image &im)
 	return SYFS_MEDIUM_DISK;
 }
 
+bool Fat::volume_number(syfs_key key, int64_t &value) const
+{
+	if (!g_.cluster)
+		return false;
+	switch (key) {
+	case SYFS_PROP_CLUSTER: value = g_.cluster; return true;
+	case SYFS_PROP_CAPACITY: value = int64_t(g_.clusters) * g_.cluster; return true;
+	case SYFS_PROP_FREE: {
+		int64_t free = 0;
+		for (uint32_t c = 2; c < g_.clusters + 2; c++)
+			free += !next(c);
+		value = free * g_.cluster;
+		return true;
+	}
+	default: return false;
+	}
+}
+
 uint32_t Fat::next(uint32_t c) const
 {
 	auto byte = [&](uint64_t at) -> int {

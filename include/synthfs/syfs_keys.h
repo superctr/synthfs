@@ -113,6 +113,9 @@ enum syfs_keys {
 	SYFS_PROP_CATEGORY = 0x4f2f4271,          //!< "category"
 	SYFS_PROP_BANK_SELECT = 0x56dc32d6,       //!< "bank-select"
 	SYFS_PROP_SHORT_NAME = 0x686ad60b,        //!< "short-name"
+	SYFS_PROP_CAPACITY = 0x6a18cf89,          //!< "capacity"
+	SYFS_PROP_FREE = 0x19b3eedb,              //!< "free"
+	SYFS_PROP_CLUSTER = 0x3fc1474d,           //!< "cluster"
 
 	SYFS_REL_CHILDREN = 0x67a9c9d2,           //!< "children"
 	SYFS_REL_USES = 0x61786085,               //!< "uses"
@@ -220,6 +223,9 @@ enum syfs_keys {
 	X(SYFS_PROP_CATEGORY, "prop", "category", "category") \
 	X(SYFS_PROP_BANK_SELECT, "prop", "bank-select", "bank select") \
 	X(SYFS_PROP_SHORT_NAME, "prop", "short-name", "short name") \
+	X(SYFS_PROP_CAPACITY, "prop", "capacity", "capacity") \
+	X(SYFS_PROP_FREE, "prop", "free", "free") \
+	X(SYFS_PROP_CLUSTER, "prop", "cluster", "cluster") \
 	X(SYFS_REL_CHILDREN, "rel", "children", "children") \
 	X(SYFS_REL_USES, "rel", "uses", "uses") \
 	X(SYFS_REL_ALL, "rel", "all", "all") \

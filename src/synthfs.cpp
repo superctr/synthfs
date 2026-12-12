@@ -95,7 +95,8 @@ Value integer(int64_t v) { return { SYFS_KIND_INT, v, {} }; }
 Value string(std::string_view v) { return { SYFS_KIND_STRING, 0, std::string(v) }; }
 Value key(syfs_key v) { return { SYFS_KIND_KEY, v, {} }; }
 
-constexpr syfs_key root_props[] = { SYFS_PROP_FORMAT, SYFS_PROP_MEDIUM, SYFS_PROP_CONTAINER, SYFS_PROP_LABEL };
+constexpr syfs_key root_props[] = { SYFS_PROP_FORMAT, SYFS_PROP_MEDIUM, SYFS_PROP_CONTAINER, SYFS_PROP_LABEL,
+	SYFS_PROP_CAPACITY, SYFS_PROP_FREE, SYFS_PROP_CLUSTER };
 constexpr syfs_key node_props[] = { SYFS_PROP_NAME, SYFS_PROP_TYPE, SYFS_PROP_NUMBER, SYFS_PROP_SIZE, SYFS_PROP_FORMAT,
 	SYFS_PROP_TAG, SYFS_PROP_EXPORTS };
 constexpr syfs_key wave_props[] = { SYFS_PROP_RATE, SYFS_PROP_CHANNELS, SYFS_PROP_BITS, SYFS_PROP_KEY, SYFS_PROP_FRAMES,
@@ -264,12 +265,15 @@ struct syfs_image {
 				if (!medium->label_known)
 					list();
 				return string(medium->label);
-			default:
+			default: {
 				identify();
 				for (const Medium::Prop &p : medium->props)
 					if (p.key == k)
 						return p.text ? string(p.string) : integer(p.number);
-				return {};
+				list();
+				int64_t own;
+				return medium->volume_number(k, own) ? integer(own) : Value {};
+			}
 			}
 		}
 		const Entry *e = entry(n);

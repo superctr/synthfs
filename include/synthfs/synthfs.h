@@ -85,7 +85,8 @@ syfs_image *syfs_open(const syfs_io *io, char *err, size_t err_size);
  * opened: SYFS_FORMAT_JV1080 with SYFS_MEDIUM_MEMORY, a JV-1080's memory of 64 KB, its bytes as the machine reads
  * them (docs/formats.md, "Battery memories").
  *
- * eturn NULL with why in err where the kind is none of these or the image cannot be one.
+ * 
+eturn NULL with why in err where the kind is none of these or the image cannot be one.
  */
 syfs_image *syfs_open_as(const syfs_io *io, syfs_key format, syfs_key medium, char *err, size_t err_size);
 
@@ -208,6 +209,8 @@ syfs_node syfs_at_key(syfs_image *im, syfs_node n, int key);
  * The root's are the image's: SYFS_PROP_FORMAT, SYFS_PROP_MEDIUM, SYFS_PROP_CONTAINER, SYFS_PROP_LABEL, the volume's
  * name where it is apart from the label (SYFS_PROP_VOLUME, an S-760's or S-770's disk's), and what
  * tells a board or card apart (SYFS_PROP_MODEL, _TITLE, _NUMBER, _ID, _DATE), none of which reads the image's lists.
+ * A FAT volume's root has its space as well, in bytes: SYFS_PROP_CAPACITY, _FREE (counted in the FAT when asked, so
+ * as the image stands, written changes included) and _CLUSTER.
  * Every other node has SYFS_PROP_NAME, _TYPE, _NUMBER, _SIZE and _FORMAT (the format of the volume it is in: one
  * disk may mix two), _TAG where the image gives it a code of its own, and _EXPORTS where its contents can be read; a
  * node with a wave has SYFS_PROP_RATE down to _MODE (docs/properties.md).

@@ -60,6 +60,8 @@ public:
 	//! A sound of a file that holds sounds (an XV-5080's .SVD), listed under the file.
 	bool data_sets(size_t i, std::vector<uint8_t> &out) const override;
 	bool writes() const override { return true; }
+	//! SYFS_PROP_CAPACITY, _FREE (clusters no chain holds, counted in the FAT as it stands) and _CLUSTER, in bytes.
+	bool volume_number(syfs_key key, int64_t &value) const override;
 	size_t create(size_t parent, syfs_key type, std::string_view name, uint64_t bytes, const Source &from,
 		std::string &why) override;
 	bool remove(size_t i, std::string &why) override;

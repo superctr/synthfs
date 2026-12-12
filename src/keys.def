@@ -101,6 +101,9 @@ prop EMPHASIS      emphasis
 prop CATEGORY      category
 prop BANK_SELECT   bank-select "bank select"
 prop SHORT_NAME    short-name  "short name"
+prop CAPACITY      capacity
+prop FREE          free
+prop CLUSTER       cluster
 
 rel CHILDREN       children
 rel USES           uses

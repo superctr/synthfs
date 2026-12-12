@@ -2636,6 +2636,72 @@ static void check_fat_whole(Sparse &img, uint64_t base)
 	CHECK(wrong == 0);
 }
 
+// ---- FAT: the volume's capacity, free space and cluster as the image stands, over every width
+static void test_fat_space()
+{
+	const uint64_t MB = 1 << 20;
+	char err[128];
+	struct Volume { uint64_t bytes; syfs_key medium; uint64_t base; int bits; };
+	for (Volume v : { Volume { 720 * 1024, SYFS_MEDIUM_FLOPPY, 0, 12 }, Volume { 1440 * 1024, SYFS_MEDIUM_FLOPPY, 0, 12 },
+		     Volume { 32 * MB, SYFS_MEDIUM_DISK, 63 * 512, 16 }, Volume { 600 * MB, SYFS_MEDIUM_DISK, 63 * 512, 32 } }) {
+		Sparse img(v.bytes);
+		syfs_io rw { &img, sparse_read, sparse_write, img.size };
+		CHECK(syfs_create(&rw, SYFS_FORMAT_FAT, v.medium, "SPACE", err, sizeof err));
+		// the geometry as the boot sector gives it
+		uint8_t bs[64];
+		img.get(v.base, bs, sizeof bs);
+		const uint32_t sector = bs[11] | bs[12] << 8, spc = bs[13], reserved = bs[14] | bs[15] << 8, fats = bs[16];
+		const uint32_t root = (bs[17] | bs[18] << 8) * 32 / sector;
+		const uint64_t total = (bs[19] | bs[20] << 8) ? (bs[19] | bs[20] << 8) : img.get32(v.base + 32);
+		const uint64_t fat = (bs[22] | bs[23] << 8) ? (bs[22] | bs[23] << 8) : img.get32(v.base + 36);
+		const uint64_t clusters = (total - reserved - fats * fat - root) / spc;
+		CHECK((v.bits == 12 ? clusters < 4085 : v.bits == 16 ? clusters >= 4085 && clusters < 65525 : clusters >= 65525));
+		const int64_t cluster = int64_t(sector) * spc;
+		syfs_image *fs = syfs_open(&rw, nullptr, 0);
+		CHECK(fs);
+		if (!fs)
+			continue;
+		// FAT32's root directory takes a cluster of the volume
+		const int64_t used = v.bits == 32 ? cluster : 0;
+		CHECK(num(fs, SYFS_ROOT, SYFS_PROP_CLUSTER) == cluster);
+		CHECK(num(fs, SYFS_ROOT, SYFS_PROP_CAPACITY) == int64_t(clusters) * cluster);
+		CHECK(num(fs, SYFS_ROOT, SYFS_PROP_FREE) == int64_t(clusters) * cluster - used);
+		const int64_t before = num(fs, SYFS_ROOT, SYFS_PROP_FREE);
+		auto clusters_of = [&](size_t bytes) { return int64_t((bytes + size_t(cluster) - 1) / size_t(cluster)) * cluster; };
+		// a file takes its clusters, an empty one none, a folder one, and removing gives them back
+		Bytes a = bytes_of(70000, 1), none;
+		const syfs_node fa = put_file(fs, SYFS_ROOT, "BIG.BIN", a);
+		CHECK(fa != SYFS_NO_NODE && num(fs, SYFS_ROOT, SYFS_PROP_FREE) == before - clusters_of(a.size()));
+		const syfs_node fe = put_file(fs, SYFS_ROOT, "EMPTY", none);
+		CHECK(fe != SYFS_NO_NODE && num(fs, SYFS_ROOT, SYFS_PROP_FREE) == before - clusters_of(a.size()));
+		const syfs_node d = syfs_import(fs, SYFS_ROOT, SYFS_TYPE_DIRECTORY, SYFS_AS_RAW, "FOLDER", nullptr);
+		CHECK(d != SYFS_NO_NODE && num(fs, SYFS_ROOT, SYFS_PROP_FREE) == before - clusters_of(a.size()) - cluster);
+		CHECK(syfs_remove(fs, fa) && syfs_remove(fs, d));
+		CHECK(num(fs, SYFS_ROOT, SYFS_PROP_FREE) == before);
+		CHECK(num(fs, SYFS_ROOT, SYFS_PROP_CAPACITY) == int64_t(clusters) * cluster);
+		// they are listed with the root's others, and the image is the same read again
+		int listed_keys = 0;
+		syfs_prop p;
+		for (size_t k = 0; syfs_prop_at(fs, SYFS_ROOT, k, &p); k++)
+			listed_keys += p.key == SYFS_PROP_CAPACITY || p.key == SYFS_PROP_FREE || p.key == SYFS_PROP_CLUSTER;
+		CHECK(listed_keys == 3);
+		close_image(fs);
+		fs = syfs_open(&rw, nullptr, 0);
+		CHECK(fs && num(fs, SYFS_ROOT, SYFS_PROP_FREE) == before);
+		if (fs)
+			close_image(fs);
+	}
+	// a volume with no FAT has none of them
+	Bytes b(30 * 2048, 0);
+	memcpy(&b[16 * 2048], "\1CD001", 6);
+	syfs_io io = io_of(b);
+	syfs_image *fs = syfs_open(&io, nullptr, 0);
+	int64_t v;
+	CHECK(fs && !syfs_get_int(fs, SYFS_ROOT, SYFS_PROP_FREE, &v) && !syfs_get_int(fs, SYFS_ROOT, SYFS_PROP_CAPACITY, &v));
+	if (fs)
+		close_image(fs);
+}
+
 static void test_fat_written()
 {
 	const uint64_t MB = 1 << 20;
@@ -4180,6 +4246,7 @@ int main()
 	test_fat();
 	test_format_fat();
 	test_format_s700();
+	test_fat_space();
 	test_fat_written();
 	test_s700_taken();
 	test_smartmedia();
