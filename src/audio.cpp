@@ -76,6 +76,10 @@ bool wav(const FileRead &read, uint64_t bytes, syfs::Sample &out, AudioLayout &l
 		}
 		at = body + size + (size & 1);
 	}
+	// integers and floating point have a frame of their channels' and sample size's bytes; the block align a file
+	// gives is advisory there (some writers get it wrong), and the only truth of the encodings that have no such size
+	if ((tag == 1 || tag == 3) && out.channels && out.bits >= 1 && out.bits <= 64)
+		block = out.channels * ((out.bits + 7) / 8);
 	if (!fmt || !data || !block)
 		return false;
 	out.frames /= block;

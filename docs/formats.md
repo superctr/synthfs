@@ -950,14 +950,16 @@ erased.
 ## WAV and AIFF files
 
 A file of a CD-ROM or a FAT volume is read as a WAV or an AIFF where its header says so, whatever its name.  **WAV**:
-`RIFF` … `WAVE`, then chunks (padded to even sizes): `fmt ` gives the rate (+4) and the bytes a frame (+12), `data`
+`RIFF` … `WAVE`, then chunks (padded to even sizes): `fmt ` gives the rate (+4) and the bytes a frame, `data`
 the frames (its size over the bytes a frame, no more than the file holds), and `smpl` the original key (MIDI unity
 note, +12, where at most 127) and, where its loop count (+28) is not zero, the first loop from +36: its type (+4; 0
 forward, 1 alternating, 2 backward, given as forward; the type is the mode), its start (+8) and its last frame (+12).
 The format tag (`fmt ` +0) tells the values: 1 integers (8-bit unsigned, 16, 24 and 32-bit signed, the channels (+2)
 side by side, little-endian), 3 floating point (32 and 64-bit); 0xFFFE (extensible) names one of them in the first
-halfword of its subformat (+24).  The sample size (+14) is given as the bits; each value takes the bytes a frame over
-the channels.  **AIFF** (and AIFC): `FORM` … `AIFF`, chunks big-endian: `COMM` the channels (+0), the frames (+2), the
+halfword of its subformat (+24).  The sample size (+14) is given as the bits.  For integers and floating point a frame is the channels times the
+sample size rounded up to bytes, whatever the block align (+12) says: the Roland V-Synth writes 2 for a stereo
+16-bit wave, where 4 is right, and a reader that trusts it reads the wave twice as long **[seen]**.  Only where
+the tag is another (a compressed encoding, which gives no frames) is the block align the bytes a frame.  **AIFF** (and AIFC): `FORM` … `AIFF`, chunks big-endian: `COMM` the channels (+0), the frames (+2), the
 sample size (+6), the rate as an 80-bit extended number (+8) and, on an AIFC, the compression type (+18), `SSND` the
 frames from its offset (+0) past its 8-byte head, `INST` the original key (+0) and the sustain loop (+8: its play
 mode, 1 forward, 2 forward-backward, the mode; its start and end markers' IDs), and `MARK` the markers' positions.  An

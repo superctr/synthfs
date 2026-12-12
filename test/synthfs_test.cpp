@@ -787,9 +787,11 @@ static int16_t expected(uint32_t k, uint32_t c)
 
 using PutValue = std::function<void(uint8_t *, int16_t)>;
 
-static Bytes wav_of(uint16_t tag, bool extensible, uint16_t bits, uint32_t width, const PutValue &put)
+// the block align given is the right one where align is negative
+static Bytes wav_of(uint16_t tag, bool extensible, uint16_t bits, uint32_t width, const PutValue &put,
+	uint32_t channels = 2, int align = -1)
 {
-	const uint32_t frames = 40, channels = 2, fmt = extensible ? 40 : 16, data = frames * channels * width;
+	const uint32_t frames = 40, fmt = extensible ? 40 : 16, data = frames * channels * width;
 	Bytes b(12 + 8 + fmt + 8 + data, 0);
 	memcpy(&b[0], "RIFF", 4);
 	put32(b, 4, uint32_t(b.size() - 8));
@@ -797,7 +799,7 @@ static Bytes wav_of(uint16_t tag, bool extensible, uint16_t bits, uint32_t width
 	memcpy(&b[12], "fmt ", 4);
 	put32(b, 16, fmt);
 	put16(b, 20, extensible ? 0xFFFE : tag), put16(b, 22, channels), put32(b, 24, 48000);
-	put32(b, 28, 48000 * channels * width), put16(b, 32, uint16_t(channels * width)), put16(b, 34, bits);
+	put32(b, 28, 48000 * channels * width), put16(b, 32, uint16_t(align < 0 ? channels * width : align)), put16(b, 34, bits);
 	if (extensible)
 		put16(b, 36, 22), put16(b, 38, bits), put16(b, 44, tag);
 	size_t at = 20 + fmt;
@@ -830,6 +832,23 @@ static Bytes aiff_of(const char *compression, uint16_t bits, uint32_t width, con
 	for (uint32_t k = 0; k < frames; k++)
 		for (uint32_t c = 0; c < channels; c++)
 			put(&b[at + 16 + (k * channels + c) * width], expected(k, c));
+	return b;
+}
+
+// an ISO 9660 disc holding the files, from sector 21 on
+static Bytes iso_of(const std::vector<std::pair<const char *, Bytes>> &files)
+{
+	Bytes b((21 + files.size()) * 2048, 0);
+	memcpy(&b[16 * 2048], "\1CD001", 6);
+	size_t root = 16 * 2048 + 156;
+	b[root + 2] = 20;
+	b[root + 11] = 0x08;
+	std::vector<std::pair<const char *, uint32_t>> dir;
+	for (size_t k = 0; k < files.size(); k++) {
+		dir.emplace_back(files[k].first, uint32_t(21 + k));
+		std::copy(files[k].second.begin(), files[k].second.end(), b.begin() + (21 + k) * 2048);
+	}
+	iso_dir(b, 20, 20, dir);
 	return b;
 }
 
@@ -877,17 +896,10 @@ static void test_encodings()
 		{ "FL32.AIF", aiff_of("fl32", 32, 4, f32(true)), 32, false },
 		{ "ULAW.WAV", wav_of(7, false, 8, 1, [](uint8_t *p, int16_t) { p[0] = 0xFF; }), 8, false },
 	};
-	Bytes b((21 + files.size()) * 2048, 0);
-	memcpy(&b[16 * 2048], "\1CD001", 6);
-	size_t root = 16 * 2048 + 156;
-	b[root + 2] = 20;
-	b[root + 11] = 0x08;
-	std::vector<std::pair<const char *, uint32_t>> dir;
-	for (size_t k = 0; k < files.size(); k++) {
-		dir.emplace_back(files[k].name, uint32_t(21 + k));
-		std::copy(files[k].b.begin(), files[k].b.end(), b.begin() + (21 + k) * 2048);
-	}
-	iso_dir(b, 20, 20, dir);
+	std::vector<std::pair<const char *, Bytes>> named;
+	for (const File &f : files)
+		named.emplace_back(f.name, f.b);
+	Bytes b = iso_of(named);
 	syfs_io io = io_of(b);
 	syfs_image *fs = syfs_open(&io, nullptr, 0);
 	CHECK(fs);
@@ -910,6 +922,74 @@ static void test_encodings()
 			fprintf(stderr, "%s read wrong\n", f.name);
 		CHECK(same);
 	}
+	close_image(fs);
+}
+
+// a WAV whose block align is wrong or missing reads by its channels and sample size; a compressed one by its block align
+static void test_wav_align()
+{
+	auto le = [](uint32_t width) {
+		return [=](uint8_t *p, int16_t v) {
+			for (uint32_t k = 0; k + 2 < width; k++)
+				p[k] = 0x5A;
+			p[width - 2] = uint8_t(v), p[width - 1] = uint8_t(uint16_t(v) >> 8);
+		};
+	};
+	auto eight = [](uint8_t *p, int16_t v) { p[0] = uint8_t((v >> 8) + 128); };
+	struct File {
+		std::string name;
+		uint32_t channels, bits, frames;
+		bool eight;
+		Bytes b;
+	};
+	std::vector<File> files;
+	for (uint32_t channels : { 1u, 2u })
+		for (uint32_t bits : { 8u, 16u, 24u }) {
+			const uint32_t width = bits / 8;
+			auto put = bits == 8 ? PutValue(eight) : PutValue(le(width));
+			// the right align, half of it (the V-Synth's stereo 16-bit), double, one value's bytes, and zero
+			for (int align : { -1, int(channels * width / 2), int(channels * width * 2), int(width), 0 }) {
+				if (align == 0 && bits != 16)
+					continue;
+				std::string name = (channels == 1 ? "M" : "S") + std::to_string(bits) + "A" + std::to_string(align + 1) + ".WAV";
+				files.push_back({ name, channels, bits, 40, bits == 8, wav_of(1, false, uint16_t(bits), width, put, channels, align) });
+			}
+		}
+	files.push_back({ "F32A2.WAV", 2, 32, 40, false, wav_of(3, true, 32, 4, [](uint8_t *p, int16_t v) {
+		float f = v / 32768.0f;
+		memcpy(p, &f, 4);
+	}, 2, 2) });
+	std::vector<std::pair<const char *, Bytes>> named;
+	for (const File &f : files)
+		named.emplace_back(f.name.c_str(), f.b);
+	// a compressed WAV: the block align is the bytes a frame, whatever the sample size says
+	Bytes adpcm = wav_of(2, false, 4, 1, [](uint8_t *, int16_t) {}, 2, 4);
+	named.emplace_back("ADPCM.WAV", adpcm);
+	Bytes b = iso_of(named);
+	syfs_io io = io_of(b);
+	syfs_image *fs = syfs_open(&io, nullptr, 0);
+	CHECK(fs);
+	if (!fs)
+		return;
+	for (const File &f : files) {
+		size_t i = find(fs, f.name.c_str());
+		syfs::Sample s;
+		bool ok = sample_info(fs, i, &s) && s.channels == f.channels && s.bits == f.bits && s.frames == f.frames
+			&& s.rate == 48000;
+		auto got = wave(fs, i, 3, 100, f.channels);
+		ok = ok && got.size() == size_t(f.channels) * 37;
+		for (uint32_t k = 0; ok && k < 37; k++)
+			for (uint32_t c = 0; c < f.channels; c++) {
+				int16_t want = expected(k + 3, c);
+				ok = ok && got[f.channels * k + c] == (f.eight ? int16_t(want & 0xFF00) : want);
+			}
+		if (!ok)
+			fprintf(stderr, "%s read wrong\n", f.name.c_str());
+		CHECK(ok);
+	}
+	syfs::Sample s;
+	CHECK(sample_info(fs, find(fs, "ADPCM.WAV"), &s) && s.frames == 40 * 2 * 1 / 4);
+	CHECK(wave(fs, find(fs, "ADPCM.WAV"), 0, 10, 2).empty());
 	close_image(fs);
 }
 
@@ -4096,6 +4176,7 @@ int main()
 	test_iso();
 	test_cue();
 	test_encodings();
+	test_wav_align();
 	test_fat();
 	test_format_fat();
 	test_format_s700();
