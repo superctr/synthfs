@@ -62,14 +62,15 @@ bool message_of(const uint8_t *p, size_t n, Message &out)
 	return out.machine;
 }
 
-// the exclusive messages of a Standard MIDI File's tracks, each whole as it is sent
+// The exclusive messages of a Standard MIDI File's tracks, each whole as it is sent.  A chunk's length may be anything,
+// so none is added to a place before it is known to be within the file
 Bytes messages_of_midi(const Bytes &f)
 {
 	Bytes out;
-	if (f.size() < 14)
+	if (f.size() < 14 || be32(&f[4]) > f.size() - 8)
 		return out;
-	for (size_t at = 8 + size_t(be32(&f[4])); at + 8 <= f.size();) {
-		const size_t size = be32(&f[at + 4]), end = std::min(f.size(), at + 8 + size);
+	for (size_t at = 8 + size_t(be32(&f[4])); f.size() - at >= 8;) {
+		const size_t end = at + 8 + std::min<size_t>(be32(&f[at + 4]), f.size() - at - 8);
 		const bool track = !memcmp(&f[at], "MTrk", 4);
 		size_t p = at + 8;
 		at = end;

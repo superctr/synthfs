@@ -4739,6 +4739,17 @@ static void test_korg_syx()
 	tune.resize(600);
 	syfs_io tio = io_of(tune);
 	CHECK(probe(&tio, &medium) == SYFS_NONE);
+	// a chunk whose length is anything at all, the header's and a track's: no place past the file is gone to, nor one
+	// before, which on a machine of 32 bits is a length added to one
+	for (size_t at : { size_t(4), midi.size() })
+		for (uint32_t length : { 0xFFFFFFF8u, 0xFFFFFFF0u, 0xFFFFFFFFu, 0x7FFFFFFFu, 0u }) {
+			Bytes b = midi;
+			b.insert(b.end(), { 'X', 'X', 'X', 'X', 0, 0, 0, 0 });
+			for (int k = 0; k < 4; k++)
+				b[at + (at > 4 ? 4 : 0) + size_t(k)] = uint8_t(length >> (24 - 8 * k));
+			syfs_io bio = io_of(b);
+			CHECK(probe(&bio, nullptr) == (at > 4 ? SYFS_FORMAT_SYX : SYFS_NONE));
+		}
 	// messages cut short, of a wrong length, or with a byte of eight bits: none of what they would have
 	for (size_t cut : { size_t(600), whole.size() - 1 }) {
 		Bytes b(whole.begin(), whole.begin() + ptrdiff_t(cut));
