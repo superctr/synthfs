@@ -83,7 +83,8 @@ syfs_image *syfs_open(const syfs_io *io, char *err, size_t err_size);
 /*!
  * A machine's battery memory carries nothing that tells whose it is: the host that keeps it knows.  The kinds
  * opened: SYFS_FORMAT_JV1080 with SYFS_MEDIUM_MEMORY, a JV-1080's memory of 64 KB, its bytes as the machine reads
- * them (docs/formats.md, "Battery memories").
+ * them; the other machines' are in docs/formats.md, "Battery memories".  SYFS_FORMAT_KORG_M1's and
+ * SYFS_FORMAT_KORG_01W's are told by syfs_open as well.
  *
  * 
 eturn NULL with why in err where the kind is none of these or the image cannot be one.

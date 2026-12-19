@@ -19,15 +19,6 @@ constexpr uint32_t BANK_WORDS = 1 << 20;
 
 }
 
-// the characters as the displays have them: ASCII but for a yen sign and two arrows
-std::string name_of(const uint8_t *p)
-{
-	std::string s;
-	for (int k = 0; k < 10; k++)
-		s += p[k] == 0x5C ? "\u00A5" : p[k] == 0x7E ? "\u2192" : p[k] == 0x7F ? "\u2190" : p[k] < 32 || p[k] > 127 ? " " : std::string(1, char(p[k]));
-	return trimmed(s);
-}
-
 syfs_key PcmCard::probe(const Image &im)
 {
 	uint8_t h[12];

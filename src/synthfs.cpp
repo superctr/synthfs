@@ -27,6 +27,7 @@ syfs_key disk(const Image &) { return SYFS_MEDIUM_DISK; }
 syfs_key floppy(const Image &) { return SYFS_MEDIUM_FLOPPY; }
 syfs_key card(const Image &) { return SYFS_MEDIUM_CARD; }
 syfs_key file(const Image &) { return SYFS_MEDIUM_FILE; }
+syfs_key memory(const Image &) { return SYFS_MEDIUM_MEMORY; }
 
 // tried in this order (docs/formats.md, "Telling them apart")
 template <class M>
@@ -51,6 +52,9 @@ constexpr Reader readers[] = {
 	reader<roland::Syx>(file),
 	reader<roland::Svd>(file),
 	reader<korg::PcmCard>(card),
+	reader<korg::MemoryCard>(card),
+	reader<korg::Syx>(file),
+	reader<korg::Memory>(memory),
 };
 
 const Reader *reader_of(const Image &im, syfs_key &format)
@@ -360,7 +364,7 @@ syfs_image *syfs_open(const syfs_io *io, char *err, size_t err_size)
 		Image image(*io);
 		uint8_t first[512];
 		// a file of exclusive messages may be: it is told first
-		if (!image.read(0, first, sizeof first) && roland::Syx::probe(image) == SYFS_NONE)
+		if (!image.read(0, first, sizeof first) && roland::Syx::probe(image) == SYFS_NONE && korg::Syx::probe(image) == SYFS_NONE)
 			return say(err, err_size, "the image is shorter than a sector"), nullptr;
 		syfs_key format = SYFS_NONE;
 		const Reader *r = reader_of(image, format);
@@ -383,13 +387,14 @@ syfs_image *syfs_open_as(const syfs_io *io, syfs_key format, syfs_key medium, ch
 {
 	if (!io || !io->read)
 		return say(err, err_size, "no reader given"), nullptr;
-	if (medium != SYFS_MEDIUM_MEMORY || (format != SYFS_FORMAT_JV80 && format != SYFS_FORMAT_JD990 && format != SYFS_FORMAT_JV1080 && format != SYFS_FORMAT_JV2080 && format != SYFS_FORMAT_XV5080 && format != SYFS_FORMAT_XV3080 && format != SYFS_FORMAT_FANTOM))
+	const bool korg = format == SYFS_FORMAT_KORG_M1 || format == SYFS_FORMAT_KORG_01W;
+	if (medium != SYFS_MEDIUM_MEMORY || (!korg && format != SYFS_FORMAT_JV80 && format != SYFS_FORMAT_JD990 && format != SYFS_FORMAT_JV1080 && format != SYFS_FORMAT_JV2080 && format != SYFS_FORMAT_XV5080 && format != SYFS_FORMAT_XV3080 && format != SYFS_FORMAT_FANTOM))
 		return say(err, err_size, "no image is opened as that"), nullptr;
-	if (!roland::Memory::fits(*io, format))
-		return say(err, err_size, "the image is not that machine's memory"), nullptr;
 	try {
+		if (!(korg ? korg::Memory::fits : roland::Memory::fits)(*io, format))
+			return say(err, err_size, "the image is not that machine's memory"), nullptr;
 		auto im = std::make_unique<syfs_image>();
-		im->medium = roland::Memory::open(*io, format);
+		im->medium = (korg ? korg::Memory::open : roland::Memory::open)(*io, format);
 		im->medium->medium = medium;
 		return im.release();
 	} catch (const std::bad_alloc &) {

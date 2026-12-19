@@ -28,6 +28,9 @@ Tried in this order:
 | System exclusive | file | `F0 41`, a device, the model ID of a model with a map and `12` at byte 0, 16 MB at most |
 | XV-5080, XV-3080, Fantom | file | `SVD1` at byte 2 and at byte 20 `XV88` (an XV's; a patch's record size tells which) or `NEXY` (a Fantom's), 16 MB at most (below, "XV-5080, XV-3080 and Fantom files") |
 | Korg M1, 01/W | card | a PCM card: `KORG 0F 00` in the first bytes, each XORed with one value, 1 MB at most (an M1's), or `KORG 1F 00` in the upper bytes of the first words, 16 MB at most (a 01/W's) (below, "Korg PCM cards") |
+| Korg M1, 01/W | card | a memory card: 32 KB, `KORG`, `10` to `12` and 0 or 1 (an M1's), or 32 or 64 KB, `KORG!`, a byte of bits 0 and 4 and `X-011 1990` (a 01/W's) |
+| System exclusive | file | `F0 42 3n`, `19` or `2B` and a function from `40` to `53` at byte 0, or a Standard MIDI File with such a message, 16 MB at most (below, "Korg exclusive messages") |
+| Korg M1, 01/W | memory | 64 KB: a battery memory, by its contents (below, "Battery memories") |
 
 A cue sheet is told first, by its text (below, "Cue sheets").  An image is 2048-byte sectors (`.iso`, `.cdr`) or raw 2352-byte ones (`.bin`), told by the sync pattern
 `00 FF×10 00` at byte 0; a raw sector's data is at +16 (mode 1) or +24 (mode 2, form 1).
@@ -849,6 +852,24 @@ its parts.  A flash never stored to lists nothing: the machine then plays its fa
 Checked: the machine started with a memory answers the same bytes for the user patches, rhythm sets, performances
 and multitimbres tried (four, three, three and three).
 
+**An M1's** (`Korg M1`) and **a 01/W's** (`Korg 01/W`): 64 KB, told by what is in them, so these open as any image
+does, and as `korg-m1:memory` and `korg-01w:memory`.
+
+A 01/W's is two banks, A in the even bytes and B in the odd, each laid out as a memory card's, with `FF` after
+`KORG!`.  The 01/W's sequencer has a memory of its own, which is not read: nothing in it tells whose it is.
+
+An M1's has no key.  It is told by its sounds: 100 combinations from 0x97B0 whose names are all of the machine's
+characters with one at least that shows and whose types are 0 to 4, and 100 programs from 0xC820 alike with
+oscillator modes 0 to 2; or, as the machine is set to keep more songs, 50 from 0xCBD0 and 50 from 0xE408.  A memory
+that the machine has not filled is none.  The songs' control data is at 0x4630 and the steps from 0x50D0, and read as
+the dump `48`.  Four drum kits of 300 bytes are from 0x1C0A **[seen]**: a key there has in the place of its sound's
+number where that sound's record is in the machine's own program, which differs from one version to the next, so the
+kits are listed and neither they nor the global data are given as `syx`.
+
+Checked: the memories of an M1, M1EX, M1R and M1REX after the same dump list its hundred combinations and programs,
+the programs and songs reading as the dump's bytes; a 01R/W's lists the two hundred and two hundred of a dump of its
+factory sounds.
+
 ## Korg PCM cards
 
 The cards of wave memory of the M1 and the 01/W: multisounds, which a program's oscillator names, and drum sounds,
@@ -889,6 +910,72 @@ over a card's within 3 cents on all but two of the cards of pitched sounds (7 an
 no more than the wave does elsewhere, but for the waves that have such steps themselves (single cycles of a square or
 saw) and a few loops of seven cards.  The machine itself has limits these images may pass (70 zones, 100 waves and 50
 multisounds on an M1): such a card lists here all the same.
+
+## Korg exclusive messages
+
+A file of an M1's or a 01/W's messages: `F0 42`, `3n` with the channel, the machine (`19` the M1, `2B` the 01/W), a
+function, its data and `F7`.  The messages may also be in a Standard MIDI File, as a sequencer keeps them, whole or in
+pieces: any track's are read, and a MIDI file with none of them is not told.  The format is `syx`, the entries'
+the machine's.
+
+After a function's own bytes, data is sent seven bytes in eight: first their top bits, the first byte's lowest.  The
+dumps read, with the machines' bytes as sent:
+
+| Function | What | M1 | 01/W |
+|---|---|---|---|
+| 40 | a program, the edit buffer's | 143 | 172 |
+| 49 | a combination, the edit buffer's | 124 | 128 |
+| 4C | all programs | 100 or 50 | 200, banks A and B |
+| 4D | all combinations | 100 or 50 | 200 |
+| 51 | global data | 21 and four drum kits, 30 keys of 7 bytes each | 21 |
+| 52 | drum kits | | four of 60 keys, A1 to B2 |
+| 48 | the songs and patterns | 1522 of control data, then 4 a step | 3462, then 16 a unit of four steps |
+| 50 | all of these | global, combinations, programs, songs | global, drums, combinations, programs, songs |
+
+4C, 4D, 51, 52, 48 and 50 have a byte first, whose bit 0 on an M1 says the card and bit 1 that there are 50 and 50;
+48 and 50 then the count of steps or units in two bytes of seven bits, the low first.  A message is read only where
+its length is right for its function; others (a request, a parameter change, another length) are passed over.
+
+A record starts with its name, 10 characters of ASCII but for `5C`, a yen sign, and `7E` and `7F`, arrows to the
+right and left; a zero is a blank.  The control data starts with ten songs, 96 bytes each on an M1 (the name at +20)
+and 272 on a 01/W (+37).
+
+Each dump is a bank of its entries: `Programs`, `Combinations`, `Drum Kits`, `Songs`, tagged `I` (internal) or `C`
+(card) on an M1 and `A` or `B` on a 01/W, the entries numbered within it; single dumps name no place, so they are a
+bank without a tag, in the file's order.  The global data is a `system` entry.
+
+**What an entry uses**: a combination's programs (an M1's type says how many of its eight timbres it has: single one,
+layer, split and velocity switch two, multi those not off; a 01/W's those on and internal), a song's (its tracks
+that play the machine's sound), and the drum kit a program of oscillator mode 2 names in the place of a multisound, in
+its own bank.  A program's number is in all of these 0 to 99 in the first bank (`I`, `A`) and 100 to 199 in the
+second (`C`, `B`).  Where two dumps of a file give one bank the last is used.
+
+**As `syx`**: a program or combination is its edit buffer's dump (40, 49), which a machine in that mode plays and
+its player may write where they like; no message of these writes a place by itself.  What only a whole dump carries
+reads as that dump: an M1's global data with its kits (51), a 01/W's `Drum Kits` (52) and global data (51), `Songs`
+(48).  A message has the channel its file had, the first where the source is no message.
+
+## Korg memory cards
+
+**An M1's** (MCR-03): 32 KB.  `KORG`, a byte for what it was formatted as, a version (0 or 1), ten characters of a
+name (zeros as the machine formats it).  `10`: 100 combinations from 0x4D9 and 100 programs after them (0x3549);
+`11`: 50 and 50 (0x1D11) and songs; `12`: songs alone.  With sounds the global data is at 0x10 and 0x1A and four kits
+of 30 keys are from 0x29; with songs their control data is at 0x7A0E, whose last halfword is the bytes of the steps,
+those from 0x3900, or 0x10 on a card of songs.
+
+The records are the messages'.  Saving to a card moves a combination's program numbers on by 100, to the card's own
+programs.  A kit's key has ten bytes there: its sound's number from 0 (a halfword, its top bit set for a PCM card's
+and all set for none), the key, the pan, the tune as cents and as the key it is played at, the level, a byte, the
+decay, a byte.  The global data reads as `syx` with the kits put back as the dump has them; checked, byte for byte,
+against the dump the card's kits came from.
+
+**A 01/W's** (SRC-512): 64 KB, or 32, each 32 KB a bank of its own, C and D.  `KORG!`, a byte, `X-011 1990`.  With bit 4
+of the byte clear the bank has two drum kits from 0x34, 100 combinations from 0xA84 and 100 programs from 0x3C84;
+set, a sequencer's memory, the control data at 0x7270.  The kits there are 22 bytes a key, with the sound's wave, and
+are listed only.
+
+A bank's songs are listed; a 01/W's are not given as a dump (the tracks' addresses are the memory's, which a dump
+counts from zero), nor related to programs.
 
 ## XV-5080, XV-3080 and Fantom files
 
@@ -1100,4 +1187,5 @@ own) and the system disks; a DJ-70's floppy, whose format was not read.
 - AKAI: the drum, effects, cue and take files' contents; the multis' and samples' other parameters.
 - E-mu discs: told apart only.
 - WAV and AIFF files: compressed encodings.
-- Korg's PCM cards: a zone's last four bytes and a wave's first two.
+- Korg: the programs', combinations' and songs' parameters; the sequence data itself; a 01/W's floppies, its
+  sequencer's memory, and its kits as a memory keeps them; a zone's last four bytes and a wave's first two.

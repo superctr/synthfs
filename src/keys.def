@@ -57,6 +57,9 @@ type RHYTHM_SET    rhythm-set  "rhythm set"
 type WAVE          wave
 type TRACK         track
 type SYSTEM        system
+type COMBINATION   combination
+type DRUM_KIT      drum-kit    "drum kit"
+type SONG          song
 type MULTISOUND    multisound
 type DRUM_SOUND    drum-sound  "drum sound"
 

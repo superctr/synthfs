@@ -69,6 +69,9 @@ enum syfs_keys {
 	SYFS_TYPE_WAVE = 0x29f017d4,              //!< "wave"
 	SYFS_TYPE_TRACK = 0x7b3d6c3c,             //!< "track"
 	SYFS_TYPE_SYSTEM = 0x491e0a9c,            //!< "system"
+	SYFS_TYPE_COMBINATION = 0x625ab240,       //!< "combination"
+	SYFS_TYPE_DRUM_KIT = 0x0ef32e34,          //!< "drum-kit"
+	SYFS_TYPE_SONG = 0x115d7a14,              //!< "song"
 	SYFS_TYPE_MULTISOUND = 0x6a231899,        //!< "multisound"
 	SYFS_TYPE_DRUM_SOUND = 0x18722def,        //!< "drum-sound"
 
@@ -187,6 +190,9 @@ enum syfs_keys {
 	X(SYFS_TYPE_WAVE, "type", "wave", "wave") \
 	X(SYFS_TYPE_TRACK, "type", "track", "track") \
 	X(SYFS_TYPE_SYSTEM, "type", "system", "system") \
+	X(SYFS_TYPE_COMBINATION, "type", "combination", "combination") \
+	X(SYFS_TYPE_DRUM_KIT, "type", "drum-kit", "drum kit") \
+	X(SYFS_TYPE_SONG, "type", "song", "song") \
 	X(SYFS_TYPE_MULTISOUND, "type", "multisound", "multisound") \
 	X(SYFS_TYPE_DRUM_SOUND, "type", "drum-sound", "drum sound") \
 	X(SYFS_CONTAINER_RAW, "container", "raw", "raw") \

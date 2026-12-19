@@ -34,18 +34,21 @@ patches may use one partial, two partials one sample.
 | `performance`, `partial` | S-760/S-770 |
 | `patch` | S-760/S-770 and S-550; a board's or card's, under its bank |
 | `sample` | S-760/S-770 and AKAI; a board's or card's wave's split, under the wave |
-| `program` | AKAI |
+| `program` | AKAI; Korg, under its bank |
 | `multi` | AKAI S3000: a multi, its parts' programs |
 | `other` | AKAI: a file of another type (drum inputs, effects, cue or take list, an operating system) |
 | `area`, `tone` | S-550: an area, a disk's worth of patches and tones; a tone, a wave and its settings |
 | `directory`, `file` | ISO 9660: a directory holding audio files, a WAV or AIFF file; FAT: any |
+| `combination` | Korg: a combination of programs, under its bank |
+| `drum-kit` | Korg: a drum kit, under its bank; unnamed on the machines, so named as they number it ("Drum Kit A1") |
+| `song` | Korg: one of the sequencer's ten songs |
 | `multisound` | a Korg PCM card: the sound a program's oscillator names; its samples, one a zone of keys, under it |
 | `drum-sound` | a Korg PCM card: the sound a drum kit's key names, with a wave itself |
-| `bank` | a board or card: its patches or rhythm sets in one record shape, named for the machines the shape is for; a system exclusive file: the areas of one kind ("User Patch") |
+| `bank` | a board or card: its patches or rhythm sets in one record shape, named for the machines the shape is for; a system exclusive file: the areas of one kind ("User Patch"); Korg: a dump's, card's or memory's programs, combinations, kits or songs |
 | `rhythm-set` | a board or card: a rhythm set (named only in the later shapes) |
 | `wave` | a board or card: the sound a patch's tone names; its samples, one a split of its keys, under it |
 | `track` | a cue sheet's disc: a track, audio (with a wave) or data |
-| `system` | a system exclusive file: a machine's system settings |
+| `system` | a system exclusive file: a machine's system settings; Korg: the global data |
 
 ## The image's properties
 
@@ -54,7 +57,7 @@ patches may use one partial, two partials one sample.
 | `format` | key | the format told, `none` where the library tells none |
 | `container` | key | `vhd` where the image is in a VHD, read through its sectors; `cue` where it is a cue sheet's disc; else `raw` |
 | `sectors` | int | a cue sheet's disc: its sectors, where the lead-out starts |
-| `medium` | key | `disk` (a hard disk's, MO's or CD-ROM's image), `floppy`, `card` (a PCM card's ROM, a DATA card's RAM), `board`, `smartmedia` (a SmartMedia card's pages), `file` (a file of exclusive messages, an XV's `.SVD`), `memory` (a machine's battery memory, opened by `syfs_open_as`) |
+| `medium` | key | `disk` (a hard disk's, MO's or CD-ROM's image), `floppy`, `card` (a PCM card's ROM, a DATA card's RAM), `board`, `smartmedia` (a SmartMedia card's pages), `file` (a file of exclusive messages, an XV's `.SVD`), `memory` (a machine's battery memory, opened by `syfs_open_as`; Korg's are told by `syfs_open` too) |
 | `label` | string | the image's own: an S-760/S-770 disk's system line, a floppy's kind line, an S-550 disk's title, an ISO 9660 volume's ID, a FAT volume's label, a board's name, a Korg card's; else empty |
 | `volume` | string | an S-760/S-770 disk's name, the twelve characters a machine's drive list shows; the label there is the system line |
 | `model` | string | a board or card of Roland's: the model it was sold as ("SR-JV80-08", "SO-PCM1-01", "SRX-07") |
@@ -73,7 +76,7 @@ patches may use one partial, two partials one sample.
 | `number` | int | its place in its list in the image, from 0 (the slot the machine numbers from 1) |
 | `size` | int | its bytes in the image: a sample's or tone's wave room, a file's length; 0 where unknown |
 | `format` | key | the format of the volume or area it is in (an AKAI disk mixes S1000 and S3000) |
-| `tag` | string | the image's own code, where it has one: an S-760/S-770 name's category (STR, PAD...), an AKAI file's type letter (p, s, x, d, q, t, m, c; an `other`'s type in hex), an S-550 area's category number, a bank's record shape (an SR-JV80's type, 2 to 5; an SRX's class and type, "4:6"), a wave's split's or a multisound's zone's keys ("60-64", the lowest and the highest it plays) |
+| `tag` | string | the image's own code, where it has one: an S-760/S-770 name's category (STR, PAD...), an AKAI file's type letter (p, s, x, d, q, t, m, c; an `other`'s type in hex), an S-550 area's category number, a bank's record shape (an SR-JV80's type, 2 to 5; an SRX's class and type, "4:6"), a wave's split's or a multisound's zone's keys ("60-64", the lowest and the highest it plays), a Korg bank's letter (an M1's `I` or `C`, a 01/W's `A` to `D`; none where the dump names no place) |
 | `bank-select` | int | an SRX board's bank of patches or rhythm sets: the bank select a machine chooses it by, MSB × 128 + LSB |
 | `category` | int | an SRX board's patch: its category, the number the machines' category lists give (0 none) |
 | `exports` | string | the conversions its contents are read in (`syfs_read`), a name each with a blank between; none where there are none |
@@ -112,7 +115,7 @@ What `syfs_read` gives of a node, by the names `exports` lists.
 | `raw` | a track: an audio track's sectors, a data track's user data; a FAT's or CD-ROM's file; an AKAI program, sample, multi or file of another type | the file's bytes as its volume keeps them, as far as its chain reads |
 | `wav` | a node with a wave | a WAV file of 16-bit values, the channels as stored, with a `smpl` chunk for the original key and the loop where the sample has either; zeros where the wave is cut short in the image |
 | `s16` | a node with a wave | the values alone, in the host's byte order |
-| `syx` | an S-760/S-770 disk's or floppy's performance, patch, partial or sample; a board's patch or rhythm set of the JV-880's or the JV-1080's shape, its patch of the JD-990's, an SRX board's of an XV-3080's or XV-5080's bank; a JV-880's, JV-1080's or JD-990's DATA card's or battery memory's performance, patch or rhythm set, a JV-2080's battery memory's (a JD-990's memory's patch where its program ROM follows it), an XV-5080's, XV-3080's or Fantom's battery memory's or `.SVD` file's, the file alone or on a FAT volume; an entry of a system exclusive file | its parameters as Roland Data Sets by its model's address map (`maps.md`, `formats.md`), ready to send or to keep as a `.syx` file |
+| `syx` | an S-760/S-770 disk's or floppy's performance, patch, partial or sample; a board's patch or rhythm set of the JV-880's or the JV-1080's shape, its patch of the JD-990's, an SRX board's of an XV-3080's or XV-5080's bank; a JV-880's, JV-1080's or JD-990's DATA card's or battery memory's performance, patch or rhythm set, a JV-2080's battery memory's (a JD-990's memory's patch where its program ROM follows it), an XV-5080's, XV-3080's or Fantom's battery memory's or `.SVD` file's, the file alone or on a FAT volume; an entry of a system exclusive file; Korg's program or combination as the edit buffer's dump, and what its machine dumps whole, the global data, the bank of songs, a 01/W's of drum kits (`formats.md`, "Korg exclusive messages") | its parameters as Roland Data Sets by its model's address map (`maps.md`, `formats.md`), or as Korg's own dumps, ready to send or to keep as a `.syx` file |
 
 Not yet: an S-760/S-770 or S-550 record's bytes; a board's patch of an SRX's Global and Fantom-S banks, or an S-550's, as system exclusive.
 
