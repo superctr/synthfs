@@ -967,7 +967,8 @@ lists here all the same.
 
 A file of an M1's or a 01/W's messages: `F0 42`, `3n` with the channel, the machine (`19` the M1, `2B` the 01/W), a
 function, its data and `F7`.  The messages may also be in a Standard MIDI File, as a sequencer keeps them, whole or in
-pieces: any track's are read, and a MIDI file with none of them is not told.  The format is `syx`, the entries'
+pieces: any track's are read, and a MIDI file with none of them is not told.  The real-time bytes a recording may have
+inside a message (`F8` to `FF`: a clock, active sensing) are not of it and passed over.  The format is `syx`, the entries'
 the machine's.
 
 After a function's own bytes, data is sent seven bytes in eight: first their top bits, the first byte's lowest.  The

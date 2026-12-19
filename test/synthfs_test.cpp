@@ -4739,6 +4739,17 @@ static void test_korg_syx()
 	tune.resize(600);
 	syfs_io tio = io_of(tune);
 	CHECK(probe(&tio, &medium) == SYFS_NONE);
+	// what a recording has between a dump's bytes, a clock and active sensing, is not the dump's
+	{
+		Bytes b = whole;
+		for (size_t at = 6; at < b.size(); at += 1009)
+			b.insert(b.begin() + ptrdiff_t(at), at % 2 ? 0xF8 : 0xFE);
+		CHECK(kinds_of(b, SYFS_FORMAT_SYX, SYFS_MEDIUM_FILE) == kinds);
+		syfs_io bio = io_of(b);
+		syfs_image *m = syfs_open(&bio, nullptr, 0);
+		CHECK(m && syx_of(m, find(m, "Prog9")) == korg_message(0x19, 0x40, {}, Bytes(programs.begin() + 9 * 143, programs.begin() + 10 * 143)));
+		close_image(m);
+	}
 	// a chunk whose length is anything at all, the header's and a track's: no place past the file is gone to, nor one
 	// before, which on a machine of 32 bits is a length added to one
 	for (size_t at : { size_t(4), midi.size() })

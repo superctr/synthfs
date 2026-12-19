@@ -62,9 +62,43 @@ bool message_of(const uint8_t *p, size_t n, Message &out)
 	return out.machine;
 }
 
+// The system real-time messages (a clock, active sensing) may come anywhere, inside another message too, and are not of it
+template <class F>
+void each_message(const uint8_t *bytes, size_t size, F &&found)
+{
+	constexpr uint8_t REAL_TIME = 0xF8;
+	for (size_t at = 0; at < size;) {
+		if (bytes[at] != EXCLUSIVE) {
+			at++;
+			continue;
+		}
+		size_t end = at + 1;
+		bool timed = false;
+		for (; end < size && (bytes[end] < 0x80 || bytes[end] >= REAL_TIME); end++)
+			timed = timed || bytes[end] >= REAL_TIME;
+		Message m;
+		if (end < size && timed) {
+			Bytes clean;
+			std::copy_if(bytes + at, bytes + end + 1, std::back_inserter(clean), [](uint8_t v) { return v < REAL_TIME; });
+			if (message_of(clean.data(), clean.size(), m))
+				found(m);
+		} else if (end < size && message_of(bytes + at, end + 1 - at, m))
+			found(m);
+		at = end;
+	}
+}
+
+bool any_message(const uint8_t *bytes, size_t size)
+{
+	bool any = false;
+	each_message(bytes, size, [&](const Message &) { any = true; });
+	return any;
+}
+
 // The exclusive messages of a Standard MIDI File's tracks, each whole as it is sent.  A chunk's length may be anything,
-// so none is added to a place before it is known to be within the file
-Bytes messages_of_midi(const Bytes &f)
+// so none is added to a place before it is known to be within the file.  With first, no more than up to the first event
+// that is a machine's message whole
+Bytes messages_of_midi(const Bytes &f, bool first = false)
 {
 	Bytes out;
 	if (f.size() < 14 || be32(&f[4]) > f.size() - 8)
@@ -100,6 +134,8 @@ Bytes messages_of_midi(const Bytes &f)
 					out.push_back(s);
 				if (s != 0xFF)
 					out.insert(out.end(), f.begin() + ptrdiff_t(p), f.begin() + ptrdiff_t(p + n));
+				if (first && s == EXCLUSIVE && any_message(&out[out.size() - n - 1], n + 1))
+					return out;
 				p += n;
 				status = 0;
 			} else if (s < 0x80 || s > 0xEF) {
@@ -111,24 +147,6 @@ Bytes messages_of_midi(const Bytes &f)
 		}
 	}
 	return out;
-}
-
-template <class F>
-void each_message(const Bytes &bytes, F &&found)
-{
-	for (size_t at = 0; at < bytes.size();) {
-		if (bytes[at] != EXCLUSIVE) {
-			at++;
-			continue;
-		}
-		size_t end = at + 1;
-		while (end < bytes.size() && bytes[end] < 0x80)
-			end++;
-		Message m;
-		if (end < bytes.size() && message_of(&bytes[at], end + 1 - at, m))
-			found(m);
-		at = end;
-	}
 }
 
 bool is_midi(const uint8_t *h)
@@ -377,9 +395,8 @@ syfs_key Syx::probe(const Image &im)
 	if (im.size() > MAX_SIZE || !im.read(0, h, sizeof h))
 		return SYFS_NONE;
 	if (is_midi(h)) {
-		bool any = false;
-		each_message(messages_of_midi(im.read(0, size_t(im.size()))), [&](const Message &) { any = true; });
-		return any ? SYFS_FORMAT_SYX : SYFS_NONE;
+		const Bytes sent = messages_of_midi(im.read(0, size_t(im.size())), true);
+		return any_message(sent.data(), sent.size()) ? SYFS_FORMAT_SYX : SYFS_NONE;
 	}
 	return h[0] == EXCLUSIVE && h[1] == KORG && (h[2] & 0xF0) == 0x30 && (h[3] == M1.id || h[3] == W01.id)
 		&& h[4] >= PROGRAM && h[4] <= LAST ? SYFS_FORMAT_SYX : SYFS_NONE;
@@ -398,7 +415,7 @@ void Syx::list()
 	if (bytes.size() >= 4 && is_midi(bytes.data()))
 		bytes = messages_of_midi(bytes);
 	std::map<std::pair<const Machine *, syfs_key>, std::pair<Bytes, uint8_t>> singles;
-	each_message(bytes, [&](const Message &msg) {
+	each_message(bytes.data(), bytes.size(), [&](const Message &msg) {
 		const Machine &m = *msg.machine;
 		const bool m1 = &m == &M1;
 		if (msg.function == PROGRAM || msg.function == COMBINATION) {
