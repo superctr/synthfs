@@ -89,6 +89,22 @@ private:
 	uint32_t sector_of(size_t block) const;
 };
 
+//! A floppy's sectors in their order, out of an HFE file's tracks (docs/formats.md, "HFE").
+class Hfe final : public Store {
+public:
+	//! The view over an HFE file, or null: with why where the store is one that is not read, else without.
+	static std::shared_ptr<const Store> over(const std::shared_ptr<const Store> &under, std::string &why);
+	uint64_t size() const override { return data_.size(); }
+	//! Reads as the machine's drive does: a sector missing or whose checksum does not hold is not read at all.
+	bool read(uint64_t offset, void *buf, size_t n) const override;
+
+private:
+	Hfe() = default;
+	uint32_t sector_ = 0;          //!< A sector's bytes.
+	std::vector<uint8_t> data_;
+	std::vector<bool> good_;       //!< By sector: whether it was read.
+};
+
 //! A store's bytes, each complemented.
 /*!
  * How a SmartMedia card's image is kept in a VHD: its erased pages, all ones, become the zeros a dynamic VHD leaves
@@ -160,9 +176,12 @@ private:
 //! An image's stores, the host's at the bottom.
 struct Stores {
 	std::shared_ptr<const Store> top;  //!< What a format reads.
-	//! The image out of its container: a VHD's sectors (a card's complemented back), else the host's bytes.
+	//! The image out of its container: a VHD's or an HFE file's sectors (a card's complemented back), else the host's
+	//! bytes.
 	std::shared_ptr<const Store> plain;
 	bool vhd = false;                  //!< A VHD underneath.
+	bool hfe = false;                  //!< An HFE file underneath.
+	std::string refused;               //!< Why the container is not read, where it is one known and is not.
 	bool raw = false;                  //!< Raw CD-ROM sectors underneath.
 	bool card = false;                 //!< A SmartMedia card's pages underneath.
 };

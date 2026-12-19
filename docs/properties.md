@@ -55,7 +55,7 @@ patches may use one partial, two partials one sample.
 | key | kind | |
 |---|---|---|
 | `format` | key | the format told, `none` where the library tells none |
-| `container` | key | `vhd` where the image is in a VHD, read through its sectors; `cue` where it is a cue sheet's disc; else `raw` |
+| `container` | key | `vhd` where the image is in a VHD, read through its sectors; `hfe` where it is a floppy in an HFE file, the same; `cue` where it is a cue sheet's disc; else `raw` |
 | `sectors` | int | a cue sheet's disc: its sectors, where the lead-out starts |
 | `medium` | key | `disk` (a hard disk's, MO's or CD-ROM's image), `floppy`, `card` (a PCM card's ROM, a DATA card's RAM), `board`, `smartmedia` (a SmartMedia card's pages), `file` (a file of exclusive messages, an XV's `.SVD`), `memory` (a machine's battery memory, opened by `syfs_open_as`; Korg's are told by `syfs_open` too) |
 | `label` | string | the image's own: an S-760/S-770 disk's system line, a floppy's kind line, an S-550 disk's title, an ISO 9660 volume's ID, a FAT volume's label, a board's name, a Korg card's; else empty |

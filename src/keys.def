@@ -65,6 +65,7 @@ type DRUM_SOUND    drum-sound  "drum sound"
 
 container RAW      raw
 container VHD      vhd         "VHD"
+container HFE      hfe         "HFE"
 container CUE      cue         "cue sheet"
 
 loop FORWARD       forward

@@ -27,7 +27,7 @@ using Bytes = std::vector<uint8_t>;
 static size_t mem_read(void *user, uint64_t offset, void *buf, size_t n)
 {
 	auto *b = static_cast<Bytes *>(user);
-	if (offset >= b->size())
+	if (offset >= b->size() || !n)
 		return 0;
 	n = std::min<size_t>(n, b->size() - offset);
 	memcpy(buf, b->data() + offset, n);
@@ -4217,6 +4217,224 @@ static void test_syx_jd990()
 	}
 }
 
+// ---- floppies in HFE files
+
+struct Damage {
+	std::vector<uint32_t> missing, bad;  // sectors with no data, and whose checksum is wrong
+	uint32_t turn = 0;                   // cells each track starts later by
+};
+
+// a track's cells, sixteen a byte, as the file has them: the first cell the low bit of a byte
+class Cells {
+public:
+	void byte(uint8_t v)
+	{
+		uint32_t cells = last_;
+		for (int k = 7; k >= 0; k--) {
+			const uint32_t bit = v >> k & 1;
+			cells = cells << 2 | (!bit && !(cells & 1)) << 1 | bit;
+		}
+		put(uint16_t(cells));
+	}
+	void summed(uint8_t v)
+	{
+		crc_ = uint16_t(crc_ ^ v << 8);
+		for (int k = 0; k < 8; k++)
+			crc_ = uint16_t(crc_ << 1 ^ (crc_ & 0x8000 ? 0x1021 : 0));
+		byte(v);
+	}
+	void mark(uint8_t v)
+	{
+		for (int k = 0; k < 12; k++)
+			byte(0);
+		crc_ = 0xCDB4;
+		for (int k = 0; k < 3; k++)
+			put(0x4489);
+		summed(v);
+	}
+	void sum(bool wrong = false)
+	{
+		const uint16_t c = wrong ? uint16_t(crc_ ^ 1) : crc_;
+		byte(uint8_t(c >> 8)), byte(uint8_t(c));
+	}
+	void gap(int n)
+	{
+		while (n--)
+			byte(0x4E);
+	}
+	// size bytes, the first cell turn cells in
+	Bytes bytes(size_t size, uint32_t turn) const
+	{
+		Bytes out(size);
+		CHECK(cells_.size() <= size);
+		for (size_t k = 0; k < size; k++) {
+			const unsigned v = unsigned(k < cells_.size() ? cells_[k] : 0xAA) << turn % 8;
+			out[(k + turn / 8) % size] |= uint8_t(v);
+			out[(k + turn / 8 + 1) % size] |= uint8_t(v >> 8);
+		}
+		return out;
+	}
+
+private:
+	void put(uint16_t cells)
+	{
+		uint16_t turned = 0;
+		for (int k = 0; k < 16; k++)
+			turned = uint16_t(turned | (cells >> (15 - k) & 1) << k);
+		cells_.push_back(uint8_t(turned)), cells_.push_back(uint8_t(turned >> 8));
+		last_ = cells & 1;
+	}
+	Bytes cells_;
+	uint32_t last_ = 0;
+	uint16_t crc_ = 0;
+};
+
+static Bytes hfe_of(const Bytes &image, uint32_t sides, uint32_t per_track, uint32_t code, const Damage &d = {})
+{
+	const uint32_t size = 128u << code, cylinders = uint32_t(image.size() / size / per_track / sides);
+	const uint32_t side = (per_track * (size + 110) + 200) * 2, blocks = (side + 255) / 256;
+	Bytes out(1024 + size_t(cylinders) * blocks * 512, 0xFF);
+	const uint8_t head[] = { 'H', 'X', 'C', 'P', 'I', 'C', 'F', 'E', 0, uint8_t(cylinders), uint8_t(sides), 0, 250, 0, 0, 0, 0, 1, 1, 0 };
+	std::copy(std::begin(head), std::end(head), out.begin());
+	auto has = [](const std::vector<uint32_t> &v, uint32_t k) { return std::find(v.begin(), v.end(), k) != v.end(); };
+	for (uint32_t c = 0; c < cylinders; c++) {
+		const uint32_t first = 2 + c * blocks;
+		put16(out, 512 + 4 * c, uint16_t(first)), put16(out, 514 + 4 * c, uint16_t(2 * side));
+		for (uint32_t s = 0; s < sides; s++) {
+			Cells t;
+			t.gap(40);
+			for (uint32_t k = 0; k < per_track; k++) {
+				// every second sector first, then the rest
+				const uint32_t n = k * 2 < per_track ? k * 2 : (k - (per_track + 1) / 2) * 2 + 1;
+				const uint32_t sector = (c * sides + s) * per_track + n;
+				t.mark(0xFE);
+				for (uint32_t v : { c, s, n + 1, code })
+					t.summed(uint8_t(v));
+				t.sum(), t.gap(22);
+				if (has(d.missing, sector))
+					continue;
+				t.mark(k % 2 ? 0xF8 : 0xFB);
+				for (uint32_t b = 0; b < size; b++)
+					t.summed(image[size_t(sector) * size + b]);
+				t.sum(has(d.bad, sector)), t.gap(20);
+			}
+			const Bytes cells = t.bytes(side, d.turn * 997 % (side * 8));
+			for (uint32_t b = 0; b < side; b++)
+				out[size_t(first) * 512 + b / 256 * 512 + s * 256 + b % 256] = cells[b];
+		}
+	}
+	return out;
+}
+
+static size_t mem_write(void *user, uint64_t offset, const void *buf, size_t n)
+{
+	auto *b = static_cast<Bytes *>(user);
+	if (offset + n > b->size())
+		b->resize(size_t(offset + n));
+	memcpy(b->data() + offset, buf, n);
+	return n;
+}
+
+static std::string refusal(Bytes b)
+{
+	char why[128] = "";
+	syfs_io io = io_of(b);
+	syfs_image *fs = syfs_open(&io, why, sizeof why);
+	CHECK(!fs);
+	close_image(fs);
+	return why;
+}
+
+static void test_hfe()
+{
+	// every format's floppies tell as they do raw: FAT on 2DD, an S-760's on 2HD, and 1024-byte sectors
+	Bytes fat(737280), s760(1474560);
+	syfs_io fio { &fat, mem_read, mem_write, fat.size() }, sio { &s760, mem_read, mem_write, s760.size() };
+	CHECK(syfs_create(&fio, SYFS_FORMAT_FAT, SYFS_MEDIUM_FLOPPY, "HFE", nullptr, 0));
+	CHECK(syfs_create(&sio, SYFS_FORMAT_S760, SYFS_MEDIUM_FLOPPY, nullptr, nullptr, 0));
+	Bytes plain(819200);
+	for (size_t k = 0; k < plain.size(); k++)
+		plain[k] = uint8_t(k * 7 + k / 1024);
+	struct { const Bytes &image; uint32_t per_track, code; syfs_key format; } const disks[] = {
+		{ fat, 9, 2, SYFS_FORMAT_FAT }, { s760, 18, 2, SYFS_FORMAT_S760 }, { plain, 5, 3, SYFS_NONE },
+	};
+	for (const auto &d : disks)
+		for (uint32_t turn : { 0u, 13u }) {
+			Bytes h = hfe_of(d.image, 2, d.per_track, d.code, { {}, {}, turn });
+			syfs_io io { &h, mem_read, mem_write, h.size() };
+			syfs_image *fs = syfs_open(&io, nullptr, 0);
+			CHECK(fs && format_of(fs) == d.format && num(fs, SYFS_ROOT, SYFS_PROP_CONTAINER) == SYFS_CONTAINER_HFE);
+			CHECK(d.format == SYFS_NONE || medium_of(fs) == SYFS_MEDIUM_FLOPPY);
+			CHECK(d.format != SYFS_FORMAT_FAT || std::string(label_of(fs)) == "HFE");
+			// its sectors as an io, which is not written, whatever the host's is
+			syfs_io out;
+			Bytes got(d.image.size());
+			CHECK(syfs_image_io(fs, &out) && !out.write && out.size == d.image.size());
+			CHECK(out.read(out.user, 0, got.data(), got.size()) == got.size() && got == d.image);
+			CHECK(syfs_import(fs, SYFS_ROOT, SYFS_TYPE_DIRECTORY, SYFS_NONE, "DIR", nullptr) == SYFS_NO_NODE);
+			close_image(fs);
+			Bytes raw;
+			syfs_io to { &raw, nullptr, mem_write, 0 };
+			CHECK(syfs_convert(&io, &to, SYFS_CONTAINER_RAW, nullptr, 0) == d.image.size() && raw == d.image);
+		}
+	// a sector that is missing, or bad, is not read, and the others are; a disk of it is not converted
+	for (bool missing : { false, true }) {
+		Bytes h = hfe_of(fat, 2, 9, 2, { missing ? std::vector<uint32_t> { 100 } : std::vector<uint32_t> {},
+			missing ? std::vector<uint32_t> {} : std::vector<uint32_t> { 100 } });
+		syfs_io io = io_of(h), out;
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		CHECK(fs && format_of(fs) == SYFS_FORMAT_FAT && syfs_image_io(fs, &out) && out.size == fat.size());
+		Bytes got(1024);
+		CHECK(!out.read(out.user, 100 * 512 + 511, got.data(), 1) && !out.read(out.user, 99 * 512, got.data(), 1024));
+		CHECK(out.read(out.user, 99 * 512, got.data(), 512) == 512 && out.read(out.user, 101 * 512, got.data(), 1024) == 1024);
+		close_image(fs);
+		Bytes raw;
+		char why[128] = "";
+		syfs_io to { &raw, nullptr, mem_write, 0 };
+		CHECK(!syfs_convert(&io, &to, SYFS_CONTAINER_RAW, why, sizeof why) && std::string(why) == "a sector is missing or damaged");
+	}
+	// what is left of another format past the end is not the disk's
+	Bytes beyond = hfe_of(fat, 2, 9, 2);
+	const Bytes other = hfe_of(Bytes(82 * 2 * 8 * 512), 2, 8, 2);
+	{
+		const size_t from = beyond.size() / 512;
+		beyond.insert(beyond.end(), other.begin() + 1024, other.begin() + 1024 + 4 * (other.size() - 1024) / 82);
+		beyond[9] = 82;
+		for (uint32_t c = 0; c < 2; c++)
+			put16(beyond, 512 + 4 * (80 + c), uint16_t(from + c * ((other.size() - 1024) / 82 / 512))), put16(beyond, 514 + 4 * (80 + c), 16384);
+		syfs_io io = io_of(beyond), out;
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		CHECK(fs && syfs_image_io(fs, &out) && out.size == fat.size());
+		close_image(fs);
+	}
+	// what is not read says why
+	const Bytes good = hfe_of(fat, 2, 9, 2);
+	auto with = [&](size_t at, uint8_t v) { Bytes b = good; b[at] = v; return b; };
+	CHECK(refusal(with(8, 1)) == "an HFE file of a version other than 1");
+	Bytes v3 = good;
+	memcpy(&v3[0], "HXCHFEV3", 8);
+	CHECK(refusal(v3) == "an HFE file of a version other than 1");
+	for (uint8_t encoding : { 1, 2, 3, 255 })
+		CHECK(refusal(with(11, encoding)) == "an HFE file whose tracks are not IBM MFM");
+	CHECK(refusal(with(10, 3)) == "an HFE file with no tracks" && refusal(with(9, 0)) == "an HFE file with no tracks");
+	CHECK(refusal(Bytes(good.begin(), good.begin() + 1024)) == "an HFE file with no sectors");
+	// cut short: the tracks that are there
+	Bytes cut(good.begin(), good.begin() + ptrdiff_t(good.size() / 2));
+	syfs_io cio = io_of(cut), out;
+	syfs_image *fs = syfs_open(&cio, nullptr, 0);
+	CHECK(fs && syfs_image_io(fs, &out) && out.size < fat.size() && out.size > fat.size() / 3 && format_of(fs) == SYFS_FORMAT_FAT);
+	close_image(fs);
+	// and anything at all in the header and the list, of a disk of four cylinders
+	cut = hfe_of(Bytes(fat.begin(), fat.begin() + 4 * 9216), 2, 9, 2);
+	for (size_t at = 8; at < 528; at += at == 25 ? 487 : 1)
+		for (uint8_t v : { 0, 1, 0x7F, 0xFF }) {
+			Bytes b = cut;
+			b[at] = v;
+			syfs_io io = io_of(b);
+			close_image(syfs_open(&io, nullptr, 0));
+		}
+}
+
 // ---- Korg's M1 and 01/W
 
 // eight bytes for seven, the top bits first
@@ -4696,6 +4914,7 @@ int main()
 	test_syx_jd990();
 	test_korg_syx();
 	test_korg_memories();
+	test_hfe();
 	test_korg_pcm();
 	test_s550_floppy();
 	test_boards();

@@ -29,8 +29,8 @@ Images synthfs can open and list:
 - **Audio CDs** as cue sheets
 - **WAV** and **AIFF** files
 
-Images can be plain (`.iso`, `.img`, `.cdr`), raw CD sectors (`.bin`), cue sheets (`.cue`), VHD (fixed or dynamic)
-or SmartMedia card dumps.
+Images can be plain (`.iso`, `.img`, `.cdr`), raw CD sectors (`.bin`), cue sheets (`.cue`), VHD (fixed or dynamic),
+floppies in HFE files (version 1, MFM) or SmartMedia card dumps.
 
 ## Features
 
@@ -48,7 +48,7 @@ or SmartMedia card dumps.
 	- FAT floppies (720 KB, 1.44 MB) and hard disks (FAT16, FAT32)
 	- S-760/S-770 hard disks and floppies, formatted as the machines format them
 	- SmartMedia cards
-- Converting raw images to dynamic VHD and back.
+- Converting raw images to dynamic VHD and back, and HFE floppies to raw images.
 - Images shared between programs: a VHD may be written by two processes at once.
 
 ## Building
@@ -76,6 +76,7 @@ synthfs wav disc.iso out/           # every sample as a WAV file
 synthfs shell disc.iso              # browse the image like a file tree
 synthfs scan *.iso                  # one line per image
 synthfs convert disk.img disk.vhd   # raw image to dynamic VHD
+synthfs convert disk.hfe disk.img   # HFE floppy to raw image
 ```
 
 `synthfs help` lists every command.

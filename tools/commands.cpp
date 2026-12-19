@@ -724,7 +724,7 @@ const std::vector<Command> table = {
 	{ "scan", "lr", NO_IMAGE, 1, -1, "[-l|-r] IMAGE...", "Each image's line, and with -l or -r its nodes as ls gives them.",
 		scan },
 	{ "convert", "", NO_IMAGE, 2, 2, "IN OUT",
-		"An image into another container: a raw image into a dynamic VHD where OUT ends .vhd, else a VHD's\n"
+		"An image into another container: a raw image into a dynamic VHD where OUT ends .vhd, else a VHD's or HFE's\n"
 		"sectors out into a raw image.  Never over a file already there.", convert },
 	{ "create", "m:l:f", NO_IMAGE, 3, 3, "[-m MEDIUM] [-l LABEL] [-f] FORMAT SIZE FILE",
 		"An empty volume of SIZE bytes (or K, M) made: FORMAT fat, s760 or s770, or none with -m smartmedia for a\n"

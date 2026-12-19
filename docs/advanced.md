@@ -37,11 +37,13 @@ syfs_close(im);
 
 - Plain images (`.iso`, `.cdr`, `.img`) and raw sector ones (`.bin`) both read.
 - A VHD (fixed or dynamic) is read through its sectors.
+- A floppy in an HFE file is read through its sectors, whatever its format, and not written.  A sector missing or
+  damaged is not read: what lies in it is left out.
 - A cue sheet is opened by path only.  Its audio tracks are nodes with waves; its data track is read as an image of
   its own.
 - A SmartMedia card's image is read through its logical sectors.
 - `syfs_convert` copies a raw image into a dynamic VHD, leaving out blocks of zeros (and a SmartMedia card's erased
-  pages), or a VHD back into a raw image.
+  pages), or a VHD or HFE file back into a raw image.
 - A host that runs a machine from an image reads and writes it through `syfs_image_io`: the image out of its
   container, as an io of its own.  A dynamic VHD grows as its blocks are first written.
 - A board or card made by Roland tells what it was sold as (`SYFS_PROP_MODEL`, `SYFS_PROP_TITLE`).
@@ -138,7 +140,8 @@ Reading:
 
 Changing a FAT volume (and `transfer` into an S-760/S-770 disk): `add`, `mkdir`, `rm`, `mv`, `transfer`, `set`.
 
-Images: `scan IMAGE...` prints one line per image, `convert IN OUT` makes a VHD of a raw image or a raw image of a VHD,
+Images: `scan IMAGE...` prints one line per image, `convert IN OUT` makes a VHD of a raw image or a raw image of a VHD or
+HFE file,
 `create` makes an empty volume.
 
 A node is named by a path of names (`/SUB/B.TXT`), or `TYPE:NUMBER` where names are shared (`patch:3`).  A battery

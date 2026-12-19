@@ -362,6 +362,8 @@ syfs_image *syfs_open(const syfs_io *io, char *err, size_t err_size)
 		return say(err, err_size, "no reader given"), nullptr;
 	try {
 		Image image(*io);
+		if (!image.refused().empty())
+			return say(err, err_size, image.refused().c_str()), nullptr;
 		uint8_t first[512];
 		// a file of exclusive messages may be: it is told first
 		if (!image.read(0, first, sizeof first) && roland::Syx::probe(image) == SYFS_NONE && korg::Syx::probe(image) == SYFS_NONE)
@@ -369,7 +371,7 @@ syfs_image *syfs_open(const syfs_io *io, char *err, size_t err_size)
 		syfs_key format = SYFS_NONE;
 		const Reader *r = reader_of(image, format);
 		auto im = std::make_unique<syfs_image>();
-		im->writable = io->write != nullptr;
+		im->writable = io->write && !image.hfe();
 		im->medium = r ? r->open(*io, format) : std::make_unique<Medium>(*io, SYFS_NONE);
 		if (r)
 			im->medium->medium = r->medium(image);
@@ -566,6 +568,8 @@ uint64_t syfs_convert(const syfs_io *from, const syfs_io *to, syfs_key container
 	try {
 		const Stores stores = stores_of(*from);
 		const Store &plain = *stores.plain;
+		if (!stores.refused.empty())
+			return say(err, err_size, stores.refused.c_str()), 0;
 		std::string why;
 		if (container == SYFS_CONTAINER_VHD) {
 			// a card's image complemented, in blocks small enough to leave out most of what a card in use still
@@ -582,7 +586,7 @@ uint64_t syfs_convert(const syfs_io *from, const syfs_io *to, syfs_key container
 		for (uint64_t at = 0; at < plain.size();) {
 			size_t k = size_t(std::min<uint64_t>(buf.size(), plain.size() - at));
 			if (!plain.read(at, buf.data(), k))
-				return say(err, err_size, "the image could not be read"), 0;
+				return say(err, err_size, stores.hfe ? "a sector is missing or damaged" : "the image could not be read"), 0;
 			if (to->write(to->user, at, buf.data(), k) != k)
 				return say(err, err_size, "the image could not be written"), 0;
 			at += k;

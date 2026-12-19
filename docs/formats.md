@@ -36,7 +36,7 @@ A cue sheet is told first, by its text (below, "Cue sheets").  An image is 2048-
 `00 FF×10 00` at byte 0; a raw sector's data is at +16 (mode 1) or +24 (mode 2, form 1).
 
 An image in a VHD is read through its sectors (below, "VHD") before anything else is told, so whatever follows
-holds for what a VHD contains as for a raw image.
+holds for what a VHD contains as for a raw image.  A floppy in an HFE file likewise (below, "HFE").
 
 A SmartMedia card's image is read through its logical sectors (below, "SmartMedia cards"), and what they hold is
 told as any disk's is; its medium is `smartmedia` whatever the format, `none` for a card not formatted.
@@ -723,6 +723,37 @@ other may have added blocks, or this very one, meanwhile.  The entry being writt
 one to a block not yet whole.  Writes into blocks that are there go where they go on a raw image, held by no one.
 
 Not read: differencing disks, the 511-byte footer of the oldest files, VHDX.
+
+## HFE
+
+A floppy's tracks as the HxC floppy emulator keeps them (the SD Card HxC floppy emulator HFE file format, revision
+1.1), a container: the image is the disk's sectors behind it, in the order of cylinder, side and sector, and whatever
+floppy format is told from a raw image is told from it.  It is only read.
+
+**Telling it**: `HXCPICFE` at byte 0.  Read are files of version 1 (a zero at +8) whose tracks are IBM MFM (a zero at
++11).  Any other (a version 2 or 3, the last with `HXCHFEV3`, FM, an Amiga's or another encoding, a file with no
+tracks or no sector on any of them) is refused with a message.
+
+The count of cylinders is at +9, of sides at +10, and the track list's block of 512 bytes at +18 (a halfword).  The list
+has two halfwords a cylinder: its first block, and its length in bytes, both sides'.  A track is 512-byte blocks, the
+first half of each side 0's and the second side 1's; the last is short by as much on each side.  A byte's low bit is
+its first cell.  The rates and speeds the header gives are not needed and not looked at.
+
+A sector is found by three `A1` bytes with a clock left out (the cells `4489`), then `FE`, the cylinder, side, number
+and size and a CRC; and the next such mark within 128 bytes, `FB` or `F8`, with its data and a CRC.  Both CRCs are the
+CCITT's, from 0xFFFF over the marks too.  A track is read round: a sector may run past its end into its start.  A
+sector's cylinder and side are where its track is, not what its header says.
+
+**The geometry** is the sectors': the first number, the last and the size that most tracks have (9 of 512 bytes from 1
+on a 2DD disk, 18 on a 2HD one, 10 or 5 of 1024); as many sides as have such a track; and cylinders to the last with
+one, so that what another format left past the disk's end is not taken for it.
+
+**A sector missing** (no header, a header whose CRC does not hold, no data after it, another size) **or bad** (its data's
+CRC does not hold) is in its place and cannot be read, as a machine's drive gives none of it: what a format
+keeps there is not listed or not read, and the rest is.  `syfs_convert` of such a disk to a raw image fails, and
+`syfs_image_io` gives none of that sector's bytes.  Where a track has a number twice, the one that is good counts.
+
+Checked: 100 disks' sectors are, byte for byte, another decoder's; two have a sector whose CRC does not hold.
 
 ## Roland DATA cards
 

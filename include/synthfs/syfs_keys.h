@@ -77,6 +77,7 @@ enum syfs_keys {
 
 	SYFS_CONTAINER_RAW = 0x43ff12f1,          //!< "raw"
 	SYFS_CONTAINER_VHD = 0x1214ab35,          //!< "vhd"
+	SYFS_CONTAINER_HFE = 0x63b23432,          //!< "hfe"
 	SYFS_CONTAINER_CUE = 0x65561300,          //!< "cue"
 
 	SYFS_LOOP_FORWARD = 0x345fa81a,           //!< "forward"
@@ -197,6 +198,7 @@ enum syfs_keys {
 	X(SYFS_TYPE_DRUM_SOUND, "type", "drum-sound", "drum sound") \
 	X(SYFS_CONTAINER_RAW, "container", "raw", "raw") \
 	X(SYFS_CONTAINER_VHD, "container", "vhd", "VHD") \
+	X(SYFS_CONTAINER_HFE, "container", "hfe", "HFE") \
 	X(SYFS_CONTAINER_CUE, "container", "cue", "cue sheet") \
 	X(SYFS_LOOP_FORWARD, "loop", "forward", "forward") \
 	X(SYFS_LOOP_ALTERNATE, "loop", "alternate", "alternate") \

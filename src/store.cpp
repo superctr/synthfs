@@ -241,6 +241,9 @@ Stores stores_of(const syfs_io &io)
 		s.vhd = true;
 		if (SmartMedia::is_complemented(*host))
 			host = std::make_shared<const Complement>(host);
+	} else if (auto hfe = Hfe::over(host, s.refused)) {
+		host = hfe;
+		s.hfe = true;
 	}
 	s.top = s.plain = host;
 	if (auto raw = RawSectors::over(host)) {

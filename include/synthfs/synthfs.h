@@ -71,8 +71,8 @@ typedef struct syfs_image syfs_image;
 /*!
  * The format and the medium are told from the first sectors, which is cheap (a scan of many images asks for no
  * more); what the image holds is read when a node, or a disk's label, is first asked for.  A VHD's sectors (fixed
- * or dynamic; SYFS_PROP_CONTAINER tells), a raw CD-ROM image's sectors and a SmartMedia card's pages are read
- * through (the medium SYFS_MEDIUM_SMARTMEDIA).  An image of no format the library tells opens with format SYFS_NONE
+ * or dynamic; SYFS_PROP_CONTAINER tells), a floppy's in an HFE file (whose tracks are all read here), a raw CD-ROM
+ * image's and a SmartMedia card's pages (the medium SYFS_MEDIUM_SMARTMEDIA) are read through.  An image of no format the library tells opens with format SYFS_NONE
  * and no nodes.
  *
  * \return NULL with why in err where it cannot be read.
@@ -113,7 +113,8 @@ const char *syfs_error(const syfs_image *im);
 
 //! The image out of its container, as an io of its own: for a host that reads and writes the medium itself.
 /*!
- * A VHD's sectors (a card's own image, of one kept in a VHD), else the image's bytes as they lie.  A write to a
+ * A VHD's sectors (a card's own image, of one kept in a VHD), an HFE file's (out->write is then NULL, and a sector
+ * missing or damaged is not read), else the image's bytes as they lie.  A write to a
  * dynamic VHD adds the blocks it needs to the file, through the io the image was opened with; out->write is NULL
  * where that had none.  A write of whole bytes inside the image is done whole or fails: nothing is written short.
  * The io stays good until syfs_close.  What was read of the image's lists is not read anew after a write.  Where the
@@ -142,11 +143,11 @@ int syfs_image_io(syfs_image *im, syfs_io *out);
  */
 int syfs_create(const syfs_io *io, syfs_key format, syfs_key medium, const char *label, char *err, size_t err_size);
 
-//! Copies an image into another container: a raw image into a VHD, or a VHD's sectors out into a raw image.
+//! Copies an image into another container: a raw image into a VHD, or a VHD's or HFE file's sectors out into a raw image.
 /*!
  * What is copied is the image out of its container, byte for byte: nothing of a format is read.  to is written from
  * its start; its size is not looked at.  A SmartMedia card's image is kept complemented in a VHD, so that its erased
- * pages are left out, and comes back out as it went in.
+ * pages are left out, and comes back out as it went in.  An HFE file with a sector missing or damaged is not copied.
  *
  * \param container SYFS_CONTAINER_VHD for a dynamic VHD (the 2 MB blocks holding only zeros left out; the image must
  *                  be whole 512-byte sectors), or SYFS_CONTAINER_RAW.

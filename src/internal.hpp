@@ -72,6 +72,10 @@ public:
 	const Store &plain() const { return *stores_.plain; }
 	//! Whether the image is in a VHD, read through its sectors.
 	bool vhd() const { return stores_.vhd; }
+	//! Whether the image is in an HFE file, read through its sectors, which are not written.
+	bool hfe() const { return stores_.hfe; }
+	//! Why the image's container is not read, where it is one known and is not; else empty.
+	const std::string &refused() const { return stores_.refused; }
 	//! Whether the image is a SmartMedia card's, read through its logical sectors.
 	bool card() const { return stores_.card; }
 
@@ -145,7 +149,10 @@ public:
 	//! Gives entry i another parent (syfs::NONE: the top).
 	virtual bool move(size_t, size_t, std::string &why) { return why = "the format is not written", false; }
 	//! What the image is kept in.
-	virtual syfs_key container() const { return image.vhd() ? SYFS_CONTAINER_VHD : SYFS_CONTAINER_RAW; }
+	virtual syfs_key container() const
+	{
+		return image.vhd() ? SYFS_CONTAINER_VHD : image.hfe() ? SYFS_CONTAINER_HFE : SYFS_CONTAINER_RAW;
+	}
 	//! A property of entry i's that is its format's own, an integer; false where it has none of the key.
 	virtual bool number(size_t, syfs_key, int64_t &) const { return false; }
 	//! A property of the volume's own, an integer, read when asked and so as the image stands; false where it has none.
