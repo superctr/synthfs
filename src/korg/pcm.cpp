@@ -33,9 +33,9 @@ syfs_key PcmCard::probe(const Image &im)
 	return m1 ? SYFS_FORMAT_KORG_M1 : w01 ? SYFS_FORMAT_KORG_01W : SYFS_NONE;
 }
 
-std::unique_ptr<Medium> PcmCard::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> PcmCard::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<PcmCard>(io, format);
+	return std::make_unique<PcmCard>(im, format);
 }
 
 // an M1's tables are the card's bytes; a 01/W's only those of the words' upper halves, so an offset there is a word's

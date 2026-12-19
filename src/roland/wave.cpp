@@ -188,7 +188,7 @@ bool record_of(const Socket &s, bool srx, uint64_t at, Record &r)
 
 }
 
-WaveRom::WaveRom(const syfs_io &io, syfs_key format) : Medium(io, format) {}
+WaveRom::WaveRom(const Image &im, syfs_key format) : Medium(im, format) {}
 
 WaveRom::~WaveRom() = default;
 
@@ -674,9 +674,9 @@ bool WaveRom::data_sets(size_t i, std::vector<uint8_t> &out) const
 		&& syx::packed(older ? "jv880" : "jv1080", patch ? "User Patch" : "User Rhythm", e.number, 0x10, rec, out);
 }
 
-std::unique_ptr<Medium> WaveRom::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> WaveRom::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<WaveRom>(io, format);
+	return std::make_unique<WaveRom>(im, format);
 }
 
 // A DATA card: sixteen bytes of key, sixteen of text, then the card's memory as the machine keeps it
@@ -751,9 +751,9 @@ bool DataCard::data_sets(size_t i, std::vector<uint8_t> &out) const
 		e.number, 0x10, rec, out);
 }
 
-std::unique_ptr<Medium> DataCard::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> DataCard::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<DataCard>(io, format);
+	return std::make_unique<DataCard>(im, format);
 }
 
 // A JV-1080's battery memory: the system in the first 256 bytes, then the performances, the patches and the rhythm
@@ -961,9 +961,9 @@ bool Memory::data_sets(size_t i, std::vector<uint8_t> &out) const
 	return false;
 }
 
-std::unique_ptr<Medium> Memory::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> Memory::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<Memory>(io, format);
+	return std::make_unique<Memory>(im, format);
 }
 
 }

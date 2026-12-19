@@ -185,9 +185,9 @@ bool S700Floppy::data_sets(size_t i, std::vector<uint8_t> &out) const
 	return !rec.empty() && s700::data_sets(format, e.kind, e.number, rec, nullptr, out);
 }
 
-std::unique_ptr<Medium> S700Floppy::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> S700Floppy::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<S700Floppy>(io, format);
+	return std::make_unique<S700Floppy>(im, format);
 }
 
 }

@@ -360,7 +360,7 @@ std::unique_ptr<Medium> Cue::open(std::string_view text, const std::string &dir,
 }
 
 Cue::Cue(std::shared_ptr<const CueDisc> disc, const syfs_io &io, const Volume &volume)
-	: Medium(io, SYFS_FORMAT_CDDA), disc_(std::move(disc))
+	: Medium(Image(io), SYFS_FORMAT_CDDA), disc_(std::move(disc))
 {
 	if (disc_->data != NONE && volume)
 		volume_ = volume(io);

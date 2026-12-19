@@ -11,7 +11,7 @@ class Iso9660 final : public Medium {
 public:
 	using Medium::Medium;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	void list() override;
 	bool sample(size_t i, syfs::Sample &out) const override;
 	uint64_t raw_size(size_t i) const override { return entries[i].kind == SYFS_TYPE_FILE ? entries[i].bytes : 0; }

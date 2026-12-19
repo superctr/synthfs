@@ -19,7 +19,7 @@ namespace {
 
 struct Reader {
 	syfs_key (*probe)(const Image &im);
-	std::unique_ptr<Medium> (*open)(const syfs_io &io, syfs_key format);
+	std::unique_ptr<Medium> (*open)(const Image &im, syfs_key format);
 	syfs_key (*medium)(const Image &im);
 };
 
@@ -374,7 +374,7 @@ syfs_image *syfs_open(const syfs_io *io, char *err, size_t err_size)
 		const Reader *r = reader_of(image, format);
 		auto im = std::make_unique<syfs_image>();
 		im->writable = io->write && !image.hfe();
-		im->medium = r ? r->open(*io, format) : std::make_unique<Medium>(*io, SYFS_NONE);
+		im->medium = r ? r->open(image, format) : std::make_unique<Medium>(image, SYFS_NONE);
 		if (r)
 			im->medium->medium = r->medium(image);
 		if (image.card())
@@ -395,10 +395,11 @@ syfs_image *syfs_open_as(const syfs_io *io, syfs_key format, syfs_key medium, ch
 	if (medium != SYFS_MEDIUM_MEMORY || (!korg && format != SYFS_FORMAT_JV80 && format != SYFS_FORMAT_JD990 && format != SYFS_FORMAT_JV1080 && format != SYFS_FORMAT_JV2080 && format != SYFS_FORMAT_XV5080 && format != SYFS_FORMAT_XV3080 && format != SYFS_FORMAT_FANTOM))
 		return say(err, err_size, "no image is opened as that"), nullptr;
 	try {
-		if (!(korg ? korg::Memory::fits : roland::Memory::fits)(*io, format))
+		const Image image(*io);
+		if (!(korg ? korg::Memory::fits(image, format) : roland::Memory::fits(*io, format)))
 			return say(err, err_size, "the image is not that machine's memory"), nullptr;
 		auto im = std::make_unique<syfs_image>();
-		im->medium = (korg ? korg::Memory::open : roland::Memory::open)(*io, format);
+		im->medium = (korg ? korg::Memory::open : roland::Memory::open)(image, format);
 		im->medium->medium = medium;
 		return im.release();
 	} catch (const std::bad_alloc &) {
@@ -448,7 +449,7 @@ syfs_image *syfs_open_path(const char *path, char *err, size_t err_size)
 					const Reader *r = reader_of(image, format);
 					if (!r)
 						return nullptr;
-					auto m = r->open(track, format);
+					auto m = r->open(image, format);
 					m->medium = r->medium(image);
 					return m;
 				};

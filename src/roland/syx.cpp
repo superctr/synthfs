@@ -379,9 +379,9 @@ bool Syx::data_sets(size_t i, std::vector<uint8_t> &out) const
 	return !r.pieces.empty();
 }
 
-std::unique_ptr<Medium> Syx::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> Syx::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<Syx>(io, format);
+	return std::make_unique<Syx>(im, format);
 }
 
 }

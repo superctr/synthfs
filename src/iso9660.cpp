@@ -94,9 +94,9 @@ size_t Iso9660::wave(size_t i, const syfs::Sample &, uint64_t first, int16_t *ou
 		entries[i].bytes, first, out, frames);
 }
 
-std::unique_ptr<Medium> Iso9660::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> Iso9660::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<Iso9660>(io, format);
+	return std::make_unique<Iso9660>(im, format);
 }
 
 }

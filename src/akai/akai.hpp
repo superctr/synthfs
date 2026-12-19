@@ -43,7 +43,7 @@ class S1000Disk final : public S1000 {
 public:
 	using S1000::S1000;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	void list() override;
 };
 
@@ -52,7 +52,7 @@ class S1000Floppy final : public S1000 {
 public:
 	using S1000::S1000;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	void list() override;
 };
 
@@ -61,7 +61,7 @@ class S900 final : public Medium {
 public:
 	using Medium::Medium;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	void list() override;
 	std::vector<size_t> refs(size_t i) const override;
 	size_t sample_at(size_t i, int key) const override;

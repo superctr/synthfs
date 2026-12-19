@@ -435,9 +435,9 @@ size_t Fat::wave(size_t i, const syfs::Sample &, uint64_t first, int16_t *out, s
 		first, out, frames);
 }
 
-std::unique_ptr<Medium> Fat::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> Fat::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<Fat>(io, format);
+	return std::make_unique<Fat>(im, format);
 }
 
 }

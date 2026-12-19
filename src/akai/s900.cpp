@@ -196,9 +196,9 @@ syfs_key S900::probe(const Image &im)
 	return files ? SYFS_FORMAT_AKAI_S900 : SYFS_NONE;
 }
 
-std::unique_ptr<Medium> S900::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> S900::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<S900>(io, format);
+	return std::make_unique<S900>(im, format);
 }
 
 }

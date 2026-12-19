@@ -571,9 +571,9 @@ size_t S700Disk::adopt(const Medium &from, size_t i, size_t parent, std::string 
 	return numbered_[level][at[level][from.entries[i].number]];
 }
 
-std::unique_ptr<Medium> S700Disk::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> S700Disk::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<S700Disk>(io, format);
+	return std::make_unique<S700Disk>(im, format);
 }
 
 // the record's first half, which is memory's; on an S-760's disk a performance's extended record, the record's last

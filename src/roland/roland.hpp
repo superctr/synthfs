@@ -65,7 +65,7 @@ class S700Disk final : public Medium {
 public:
 	using Medium::Medium;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	void list() override;
 	std::vector<size_t> refs(size_t i) const override;
 	bool sample(size_t i, syfs::Sample &out) const override;
@@ -91,7 +91,7 @@ class S700Floppy final : public Medium {
 public:
 	using Medium::Medium;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	void list() override;
 	std::vector<size_t> refs(size_t i) const override;
 	bool sample(size_t i, syfs::Sample &out) const override;
@@ -125,7 +125,7 @@ class S550Disk final : public S550 {
 public:
 	using S550::S550;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	void list() override;
 };
 
@@ -134,7 +134,7 @@ class S550Floppy final : public S550 {
 public:
 	using S550::S550;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	void list() override;
 
 protected:
@@ -150,7 +150,7 @@ class DataCard final : public Medium {
 public:
 	using Medium::Medium;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	//! The card's name, a JV-1080's.
 	void identify() override;
 	void list() override;
@@ -164,7 +164,7 @@ public:
 	using Medium::Medium;
 	//! Whether an image can be a memory of the format.
 	static bool fits(const syfs_io &io, syfs_key format);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	void list() override;
 	bool data_sets(size_t i, std::vector<uint8_t> &out) const override;
 
@@ -182,10 +182,10 @@ class Socket;
 //! An SR-JV80 board or SO-PCM1 card, or an SRX board, as dumped.
 class WaveRom final : public Medium {
 public:
-	WaveRom(const syfs_io &io, syfs_key format);
+	WaveRom(const Image &im, syfs_key format);
 	~WaveRom() override;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	//! A card or a board, by its size and name.
 	static syfs_key medium_of(const Image &im);
 	//! The board's name, and what it was sold as where it is one of Roland's.
@@ -229,7 +229,7 @@ class Svd final : public Medium {
 public:
 	using Medium::Medium;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	void list() override;
 	bool data_sets(size_t i, std::vector<uint8_t> &out) const override;
 };
@@ -261,7 +261,7 @@ class Syx final : public Medium {
 public:
 	using Medium::Medium;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	void list() override;
 	std::vector<size_t> refs(size_t i) const override;
 	bool data_sets(size_t i, std::vector<uint8_t> &out) const override;

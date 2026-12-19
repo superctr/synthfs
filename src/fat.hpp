@@ -48,7 +48,7 @@ class Fat final : public Medium {
 public:
 	using Medium::Medium;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	//! A floppy where the volume is bare and of a floppy's size, else a disk.
 	static syfs_key medium_of(const Image &im);
 	void list() override;

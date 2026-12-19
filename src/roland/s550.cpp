@@ -218,14 +218,14 @@ size_t S550::wave(size_t i, const syfs::Sample &, uint64_t first, int16_t *out, 
 	return done;
 }
 
-std::unique_ptr<Medium> S550Disk::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> S550Disk::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<S550Disk>(io, format);
+	return std::make_unique<S550Disk>(im, format);
 }
 
-std::unique_ptr<Medium> S550Floppy::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> S550Floppy::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<S550Floppy>(io, format);
+	return std::make_unique<S550Floppy>(im, format);
 }
 
 }

@@ -101,9 +101,9 @@ syfs_key Floppy::probe(const Image &im)
 	return im.size() == SECTORS * SECTOR && im.read(0, h, sizeof h) && !memcmp(h, BOOT, sizeof h) ? SYFS_FORMAT_KORG_01W : SYFS_NONE;
 }
 
-std::unique_ptr<Medium> Floppy::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> Floppy::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<Floppy>(io, format);
+	return std::make_unique<Floppy>(im, format);
 }
 
 // The two files, each where the disk has any of its parts.  What is in a sector that cannot be read is left out
@@ -205,9 +205,9 @@ syfs_key AllData::probe(const Image &im)
 	return SYFS_FORMAT_KORG_01W;
 }
 
-std::unique_ptr<Medium> AllData::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> AllData::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<AllData>(io, format);
+	return std::make_unique<AllData>(im, format);
 }
 
 void AllData::list()

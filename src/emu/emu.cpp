@@ -16,9 +16,9 @@ syfs_key Disk::probe(const Image &im)
 	return SYFS_NONE;
 }
 
-std::unique_ptr<Medium> Disk::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> Disk::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<Disk>(io, format);
+	return std::make_unique<Disk>(im, format);
 }
 
 }

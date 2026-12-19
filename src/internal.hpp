@@ -89,7 +89,7 @@ private:
  */
 class Medium {
 public:
-	Medium(const syfs_io &io, syfs_key format) : image(io), format(format) {}
+	Medium(const Image &im, syfs_key format) : image(im), format(format) {}
 	virtual ~Medium() = default;
 	Medium(const Medium &) = delete;
 	Medium &operator=(const Medium &) = delete;

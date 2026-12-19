@@ -139,9 +139,9 @@ syfs_key MemoryCard::probe(const Image &im)
 	return card_bank(h) ? SYFS_FORMAT_KORG_01W : SYFS_NONE;
 }
 
-std::unique_ptr<Medium> MemoryCard::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> MemoryCard::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<MemoryCard>(io, format);
+	return std::make_unique<MemoryCard>(im, format);
 }
 
 void MemoryCard::identify()
@@ -214,14 +214,14 @@ syfs_key Memory::probe(const Image &im)
 	return w01_memory(mem) ? SYFS_FORMAT_KORG_01W : m1_layout_of(mem) ? SYFS_FORMAT_KORG_M1 : SYFS_NONE;
 }
 
-bool Memory::fits(const syfs_io &io, syfs_key format)
+bool Memory::fits(const Image &im, syfs_key format)
 {
-	return probe(Image(io)) == format;
+	return probe(im) == format;
 }
 
-std::unique_ptr<Medium> Memory::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> Memory::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<Memory>(io, format);
+	return std::make_unique<Memory>(im, format);
 }
 
 void Memory::list()

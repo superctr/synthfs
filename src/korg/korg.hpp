@@ -14,7 +14,7 @@ class PcmCard final : public Medium {
 public:
 	using Medium::Medium;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	//! The name in the card's header.
 	void identify() override;
 	void list() override;
@@ -147,7 +147,7 @@ class Syx final : public Sounds {
 public:
 	using Sounds::Sounds;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	void list() override;
 };
 
@@ -156,7 +156,7 @@ class MemoryCard final : public Sounds {
 public:
 	using Sounds::Sounds;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	//! The name in an M1's card's header.
 	void identify() override;
 	void list() override;
@@ -167,7 +167,7 @@ class Floppy final : public Sounds {
 public:
 	using Sounds::Sounds;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	void list() override;
 	uint64_t raw_size(size_t i) const override;
 	bool raw(size_t i, uint64_t offset, void *buf, size_t n) const override;
@@ -183,7 +183,7 @@ class AllData final : public Sounds {
 public:
 	using Sounds::Sounds;
 	static syfs_key probe(const Image &im);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	void list() override;
 };
 
@@ -194,8 +194,8 @@ public:
 	//! Told by what is in it, where the machine has written it.
 	static syfs_key probe(const Image &im);
 	//! Whether an image can be a memory of the format.
-	static bool fits(const syfs_io &io, syfs_key format);
-	static std::unique_ptr<Medium> open(const syfs_io &io, syfs_key format);
+	static bool fits(const Image &im, syfs_key format);
+	static std::unique_ptr<Medium> open(const Image &im, syfs_key format);
 	void list() override;
 };
 

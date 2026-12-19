@@ -4336,6 +4336,19 @@ static size_t mem_write(void *user, uint64_t offset, const void *buf, size_t n)
 	return n;
 }
 
+// a host's image that counts how often it is asked for its third block, an HFE file's first track
+struct Counted {
+	Bytes &b;
+	int first = 0;
+};
+
+static size_t counted_read(void *user, uint64_t offset, void *buf, size_t n)
+{
+	auto *c = static_cast<Counted *>(user);
+	c->first += offset == 1024;
+	return mem_read(&c->b, offset, buf, n);
+}
+
 static std::string refusal(Bytes b)
 {
 	char why[128] = "";
@@ -4406,6 +4419,15 @@ static void test_hfe()
 		syfs_io io = io_of(beyond), out;
 		syfs_image *fs = syfs_open(&io, nullptr, 0);
 		CHECK(fs && syfs_image_io(fs, &out) && out.size == fat.size());
+		close_image(fs);
+	}
+	// the tracks are read once an open, whatever is asked of it then
+	{
+		Bytes h = hfe_of(fat, 2, 9, 2);
+		Counted c { h };
+		syfs_io io { &c, counted_read, nullptr, h.size() };
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		CHECK(fs && entries_of(fs).empty() && c.first == 1);
 		close_image(fs);
 	}
 	// what is not read says why

@@ -384,9 +384,9 @@ syfs_key Syx::probe(const Image &im)
 		&& h[4] >= PROGRAM && h[4] <= LAST ? SYFS_FORMAT_SYX : SYFS_NONE;
 }
 
-std::unique_ptr<Medium> Syx::open(const syfs_io &io, syfs_key format)
+std::unique_ptr<Medium> Syx::open(const Image &im, syfs_key format)
 {
-	return std::make_unique<Syx>(io, format);
+	return std::make_unique<Syx>(im, format);
 }
 
 // Each dump that has the bytes its function has; any other message is passed over.  The programs and combinations of
