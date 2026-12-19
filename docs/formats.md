@@ -906,9 +906,9 @@ An M1's has no key.  It is told by its sounds: 100 combinations from 0x97B0 whos
 characters with one at least that shows and whose types are 0 to 4, and 100 programs from 0xC820 alike with
 oscillator modes 0 to 2; or, as the machine is set to keep more songs, 50 from 0xCBD0 and 50 from 0xE408.  A memory
 that the machine has not filled is none.  The songs' control data is at 0x4630 and the steps from 0x50D0, and read as
-the dump `48`.  Four drum kits of 300 bytes are from 0x1C0A **[seen]**: a key there has in the place of its sound's
-number where that sound's record is in the machine's own program, which differs from one version to the next, so the
-kits are listed and neither they nor the global data are given as `syx`.
+the dump `48`.  Four drum kits of 300 bytes are from 0x1C0A **[seen]**: a key there does not have its sound's number
+but another reference to it, which is not resolved, so the kits are listed and neither they nor the global data are
+given as `syx`.
 
 Checked: the memories of an M1, M1EX, M1R and M1REX after the same dump list its hundred combinations and programs,
 the programs and songs reading as the dump's bytes; a 01R/W's gives, byte for byte, the two hundred combinations, two
@@ -956,7 +956,7 @@ over a card's within 3 cents on all but two of the cards of pitched sounds (7 an
 at a loop's end and the one after repeat the loop's first two on every looped wave of six cards (1056) and 99 of the
 seventh's 103, so the loop joins where it is read to.  The M1's cards have no such words; of their 1070 looped waves
 56 step further at the join than 1.2 times the most they do elsewhere.  44 of these are single cycles of a wave that has
-such a step itself, the start of one being the end of the one before.  The other twelve, on six of the TSD cards, are
+such a step itself, the start of one being the end of the one before.  The other twelve, on six of the cards, are
 loops of 10 to 235 words whose length is the period of the zone's key, or two or four of them, within 2.5 %: the step
 is the cards' own.
 
@@ -1047,9 +1047,9 @@ song's 17 tracks, of the hundred patterns, and the end, halfwords that count blo
 the machine, where the steps start, and the machine moves them all to start there when it is sent a dump.  So the steps
 are as many blocks as the end is above the first, and the dump is the control data as it lies and those.
 
-A machine's `Drum Kits` read as the dump `52`, its `Global` as `51` and `Songs` as `48`.  What a kit's number
-for the machine's 120th sound and on is, and a card's, and that a dump may start its addresses anywhere, are known from
-the machine's program alone; all else here is checked against dumps as told under "Battery memories" and "Korg
+A machine's `Drum Kits` read as the dump `52`, its `Global` as `51` and `Songs` as `48`.  Not checked against
+a real card, disk or dump: what a kit's number for the machine's 120th sound and on is, and for a card's, and that a dump
+may start its addresses anywhere.  All else here is checked against dumps as told under "Battery memories" and "Korg
 01/W floppies".
 
 ## Korg 01/W floppies
@@ -1096,8 +1096,8 @@ them.  The
 other 98 have the records' names there, all 200 and 200 in each file.  103 files have sounds and two songs, without a step
 in them; the raw image has two files with songs of its own.  The raw image's two files have the programs,
 combinations and drum kits of a dump of the same sounds, byte for byte, and its file B the songs of a machine's memory;
-the two disks' empty songs give the dump `48` of a machine with none.  None has a MIDI data file: how one lies is known
-from the machine's program alone.
+the two disks' empty songs give the dump `48` of a machine with none.  None has a MIDI data file: how one lies is not
+checked against a real one.
 
 ## Korg memory cards
 
@@ -1119,8 +1119,8 @@ set, a sequencer's memory, the control data at 0x7270 and the steps from 0x10 (a
 
 A card's songs read as the dump `48`, and are not related to programs, since whose they are is not known.  The drum kits
 of a card with two banks of sounds read as the dump `52`, which puts the card's C1 to D2 at A1 to B2; the two of a
-single bank are listed only, since a dump has four.  No image of a 01/W's card was at hand: how it lies is known from
-the machine's program alone.
+single bank are listed only, since a dump has four.  No image of a 01/W's card was at hand: how it lies is not
+checked against a real one.
 
 ## XV-5080, XV-3080 and Fantom files
 
