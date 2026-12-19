@@ -27,7 +27,8 @@ using Bytes = std::vector<uint8_t>;
 static size_t mem_read(void *user, uint64_t offset, void *buf, size_t n)
 {
 	auto *b = static_cast<Bytes *>(user);
-	if (offset >= b->size() || !n)
+	CHECK(buf && n);
+	if (offset >= b->size())
 		return 0;
 	n = std::min<size_t>(n, b->size() - offset);
 	memcpy(buf, b->data() + offset, n);

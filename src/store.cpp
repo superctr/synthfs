@@ -13,7 +13,7 @@ bool HostStore::read(uint64_t offset, void *buf, size_t n) const
 		length();
 	if (!io_.read || offset > size_ || n > size_ - offset)
 		return false;
-	return io_.read(io_.user, offset, buf, n) == n;
+	return !n || io_.read(io_.user, offset, buf, n) == n;
 }
 
 bool HostStore::write(uint64_t offset, const void *buf, size_t n) const
