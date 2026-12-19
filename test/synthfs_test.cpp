@@ -5196,6 +5196,36 @@ static void test_korg_floppy()
 		CHECK(sector == 15 ? find(fs, "Global") == NONE : sector == 36 ? !exports(fs, find(fs, "File A"), "syx") : !exports(fs, find(fs, "File B"), "syx"));
 		close_image(fs);
 	}
+	// a file is sent as what it is whole: not where the directory of its sounds (sector 15) or of its songs (16) cannot be
+	// read, nor with one bank of two or a place that is none, though what is there is listed; but as it is where the
+	// disk has only its sounds or only its songs
+	auto file_a = [&](Bytes d, const std::vector<uint32_t> &bad) {
+		Bytes h = hfe_of(d, 2, 9, 2, { {}, bad });
+		syfs_io io = io_of(h);
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		const size_t a = find(fs, "File A");
+		CHECK(fs && a != NONE);
+		std::map<syfs_key, size_t> kinds;
+		for (const auto &e : entries_of(fs))
+			kinds[e.kind] += e.parent != NONE && (e.parent == a || entry_at(fs, e.parent)->parent == a);
+		Bytes all = exports(fs, a, "syx") ? syx_of(fs, a) : Bytes {};
+		close_image(fs);
+		return std::tuple<Bytes, size_t, size_t> { all, kinds[SYFS_TYPE_PROGRAM], kinds[SYFS_TYPE_SONG] };
+	};
+	const auto gone = [&](size_t type, size_t k) { Bytes d = disk; d[(14 + type) * 512 + 0x60 + 32 * k] = 0; return d; };
+	const auto lost = [&](size_t type, size_t k) { Bytes d = disk; d[(14 + type) * 512 + 11 + 3 * k] = 0; return d; };
+	const Bytes both = std::get<0>(file_a(disk, {}));
+	const Bytes sounds_alone = std::get<0>(file_a(gone(2, 1), {}));
+	Bytes neither = gone(1, 0);
+	neither[15 * 512 + 0x60 + 32] = 0;
+	const Bytes songs_alone = std::get<0>(file_a(neither, {}));
+	CHECK(!sounds_alone.empty() && !songs_alone.empty() && both.size() == sounds_alone.size() + songs_alone.size());
+	CHECK(std::equal(sounds_alone.begin(), sounds_alone.end(), both.begin()) && std::equal(songs_alone.rbegin(), songs_alone.rend(), both.rbegin()));
+	using Left = std::tuple<Bytes, size_t, size_t>;
+	CHECK((file_a(disk, { 15 }) == Left { {}, 0, 10 }) && (file_a(disk, { 16 }) == Left { {}, 200, 0 }));
+	CHECK((file_a(gone(1, 0), {}) == Left { {}, 100, 10 }) && (file_a(gone(1, 1), {}) == Left { {}, 100, 10 }));
+	CHECK((file_a(lost(1, 1), {}) == Left { {}, 100, 10 }) && (file_a(lost(2, 1), {}) == Left { {}, 200, 0 }));
+	CHECK((file_a(disk, { 14, 17 }) == Left { both, 200, 10 }));
 	// a directory and songs of anything at all
 	for (uint32_t at = 14 * 512; at < 18 * 512; at += at % 512 < 24 ? 1 : 8)
 		for (uint8_t v : { 0, 80, 0xFF }) {

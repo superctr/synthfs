@@ -1080,7 +1080,9 @@ command of its own, so a disk may have any of the three.
 Each is a volume, `File A` and `File B`, with the banks, programs, combinations, kits, global data and songs a memory or a
 dump has, related within it, and `MIDI Data`, a file, whose bytes read as `raw` and, where they start and end as
 exclusive messages, as `syx`.  A volume as `syx` is the dumps that fill a machine with it: its global data (51), drum
-kits (52), combinations (4D), programs (4C) and, where it has any, songs (48); none where a part of it cannot be read.
+kits (52), combinations (4D), programs (4C) and, where it has any, songs (48).  It is none where a part of it cannot be
+read, where the directory of its sounds or of its songs cannot, so that there may be more, or where one of its two banks
+is there without the other.
 A disk has no name.  What lies in a sector that cannot be read is left out: a combination or a program in it is not listed.
 
 Checked on 100 disks and a raw image of another.  Two of the hundred have a sector that cannot be read, with five

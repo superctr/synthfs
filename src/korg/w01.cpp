@@ -78,17 +78,24 @@ constexpr uint32_t NEGATED = 27;
 // The sector of the files of a type, read
 struct Floppy::Directory {
 	Directory(const Image &im, Type type) : type(type), sector(im.read((DIRECTORY + type) * SECTOR, SECTOR)) {}
-	// the byte a file starts at, or 0 where it is not there
-	uint64_t find(std::string_view name) const
+	// a file: whether it is there, or may be where the directory cannot be read, and the byte it starts at, 0 where that
+	// is not known
+	struct File {
+		bool there = false;
+		uint64_t at = 0;
+		bool lost() const { return there && !at; }
+	};
+	File find(std::string_view name) const
 	{
-		const uint32_t files = sector.empty() ? 0 : std::min<uint32_t>(sector[0], (SECTOR - FILES) / FILE);
+		if (sector.empty())
+			return { true, 0 };
+		const uint32_t files = std::min<uint32_t>(sector[0], (SECTOR - FILES) / FILE);
 		for (uint32_t k = 0; k < files; k++) {
 			const uint8_t *f = &sector[FILES + k * FILE], *e = &sector[EXTENTS - 1 + 3 * k];
-			if (f[0] && trimmed({ reinterpret_cast<const char *>(f + 2), NAME }) == name && !memcmp(f + 2 + NAME, TYPES[type], 3)
-				&& e[0] < SIDES && e[2] && e[2] <= PER_TRACK)
-				return uint64_t((e[1] * SIDES + e[0]) * PER_TRACK + e[2] - 1) * SECTOR;
+			if (f[0] && trimmed({ reinterpret_cast<const char *>(f + 2), NAME }) == name && !memcmp(f + 2 + NAME, TYPES[type], 3))
+				return { true, e[0] < SIDES && e[2] && e[2] <= PER_TRACK ? uint64_t((e[1] * SIDES + e[0]) * PER_TRACK + e[2] - 1) * SECTOR : 0 };
 		}
-		return 0;
+		return {};
 	}
 	Type type;
 	Bytes sector;
@@ -106,7 +113,8 @@ std::unique_ptr<Medium> Floppy::open(const Image &im, syfs_key format)
 	return std::make_unique<Floppy>(im, format);
 }
 
-// The two files, each where the disk has any of its parts.  What is in a sector that cannot be read is left out
+// The two files, each where the disk has any of its parts.  What is in a sector that cannot be read is left out, and the
+// file is then given no message: what is sent is all it has, or nothing
 void Floppy::list()
 {
 	const Machine &m = machine_of(format);
@@ -114,46 +122,49 @@ void Floppy::list()
 	label_known = true;
 	for (uint32_t file = 0; file < 2; file++) {
 		const std::string name = std::string("FILE-") + char('A' + file);
-		const uint64_t a = sounds.find(name), b = sounds.find(name + "B"), s = sequences.find(name), d = midi.find(name);
-		if (!(a && b) && !s && !d)
+		const Directory::File banks[2] = { sounds.find(name), sounds.find(name + "B") }, songs = sequences.find(name);
+		const uint64_t s = songs.at, d = midi.find(name).at;
+		if (!banks[0].at && !banks[1].at && !s && !d)
 			continue;
 		under(syfs::NONE, file);
 		const size_t volume = place(m, SYFS_TYPE_VOLUME, file, std::string("File ") + char('A' + file), 0, 0x30, {});
 		under(volume, file);
-		Bytes whole;
-		if (a && b) {
-			Bytes banks[2];
+		// a disk saves the two banks together, so one alone is half of what there was
+		bool whole = banks[0].there == banks[1].there && !banks[0].lost() && !banks[1].lost() && !songs.lost();
+		Bytes message;
+		if (banks[0].at || banks[1].at) {
+			Bytes data[2];
 			std::vector<bool> there[2];
 			for (int k = 0; k < 2; k++)
 				for (uint32_t at = 0; at < w01::BANK; at += SECTOR) {
-					Bytes part = image.read((k ? b : a) + at, SECTOR);
+					Bytes part = banks[k].at ? image.read(banks[k].at + at, SECTOR) : Bytes {};
 					there[k].push_back(!part.empty());
 					part.resize(SECTOR);
-					banks[k].insert(banks[k].end(), part.begin(), part.end());
+					data[k].insert(data[k].end(), part.begin(), part.end());
 				}
-			for (Bytes &k : banks)
+			for (Bytes &k : data)
 				for (uint32_t p = 0; p < w01::COUNT; p++) {
 					uint8_t &v = k[w01::PROGRAMS_AT + p * m.program + NEGATED];
 					v = uint8_t(-v);
 				}
-			whole = w01_banks(banks[0], banks[1], [&](uint32_t bank, uint32_t at, uint32_t count) {
+			message = w01_banks(data[0], data[1], [&](uint32_t bank, uint32_t at, uint32_t count) {
 				for (uint32_t k = at / SECTOR; k <= (at + count - 1) / SECTOR; k++)
 					if (!there[bank][k])
 						return false;
 				return true;
 			});
+			whole = whole && !message.empty();
 		}
-		const Bytes control = s ? image.read(s, m.control) : Bytes {};
-		if (!control.empty()) {
-			const Bytes sequence = w01_songs(control.data(), [&](uint8_t *to, size_t n) { return image.read(s + STEPS_AT, to, n); });
-			// what is sent is all the file has, or nothing
-			if (sequence.empty() || (a && b && whole.empty()))
-				whole.clear();
-			else
-				whole.insert(whole.end(), sequence.begin(), sequence.end());
-		} else if (s)
-			whole.clear();
-		records_[volume].message = whole;
+		if (s) {
+			const Bytes control = image.read(s, m.control);
+			Bytes sequence;
+			if (!control.empty())
+				sequence = w01_songs(control.data(), [&](uint8_t *to, size_t n) { return image.read(s + STEPS_AT, to, n); });
+			whole = whole && !sequence.empty();
+			message.insert(message.end(), sequence.begin(), sequence.end());
+		}
+		if (whole)
+			records_[volume].message = message;
 		if (d) {
 			const Bytes count = image.read(d, 2);
 			Bytes data = count.empty() ? Bytes {} : image.read(d + 2, std::min<uint32_t>(le16(count.data()), MIDI_SIZE - 2));
