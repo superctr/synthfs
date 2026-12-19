@@ -734,7 +734,8 @@ floppy format is told from a raw image is told from it.  It is only read.
 
 **Telling it**: `HXCPICFE` at byte 0.  Read are files of version 1 (a zero at +8) whose tracks are IBM MFM (a zero at
 +11).  Any other (a version 2 or 3, the last with `HXCHFEV3`, FM, an Amiga's or another encoding, a file with no
-tracks or no sector on any of them) is refused with a message.
+tracks or no sector on any of them) is refused with a message, and so is one whose sectors' numbers and size are more
+than the cells of its tracks can hold.
 
 The count of cylinders is at +9, of sides at +10, and the track list's block of 512 bytes at +18 (a halfword).  The list
 has two halfwords a cylinder: its first block, and its length in bytes, both sides'.  A track is 512-byte blocks, the
@@ -744,7 +745,8 @@ its first cell.  The rates and speeds the header gives are not needed and not lo
 A sector is found by three `A1` bytes with a clock left out (the cells `4489`), then `FE`, the cylinder, side, number
 and size and a CRC; and the next such mark within 128 bytes, `FB` or `F8`, with its data and a CRC.  Both CRCs are the
 CCITT's, from 0xFFFF over the marks too.  A track is read round: a sector may run past its end into its start.  A
-sector's cylinder and side are where its track is, not what its header says.
+sector's cylinder and side are where its track is, not what its header says.  Of a track, no more data is looked at than
+four times what its cells can hold, however many marks say that it starts there.
 
 **The geometry** is the sectors': the first number, the last and the size that most tracks have (9 of 512 bytes from 1
 on a 2DD disk, 18 on a 2HD one, 10 or 5 of 1024); as many sides as have such a track; and cylinders to the last with

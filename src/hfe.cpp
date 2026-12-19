@@ -99,7 +99,8 @@ struct Sector {
 using Sectors = std::map<uint8_t, Sector>;  // by the number in the header
 
 // Every sector whose header holds.  One with no data after it, or data whose checksum does not hold, is there and not
-// good; where a number comes twice the good one is kept, and the first of two
+// good; where a number comes twice the good one is kept, and the first of two.  Data is read until it comes to four
+// times what the cells can hold
 Sectors sectors_of(const std::vector<uint8_t> &cells)
 {
 	Sectors out;
@@ -108,7 +109,7 @@ Sectors sectors_of(const std::vector<uint8_t> &cells)
 	const Track t(cells);
 	uint64_t last = 0;
 	Sector *open = nullptr;
-	size_t opened = 0;
+	size_t opened = 0, left = 2 * cells.size();
 	for (size_t at = 0; at < t.bits() + 48 + t.FARTHEST; at++) {
 		if (at % 8 == 0) {
 			// a sync that ends in this byte has the whole of the one before in it
@@ -132,8 +133,10 @@ Sectors sectors_of(const std::vector<uint8_t> &cells)
 					open = &s->second, opened = at;
 			}
 		} else if ((mark == DATA_MARK || mark == DELETED_MARK) && open) {
-			if (at - opened <= t.FARTHEST) {
-				open->data.resize(size_t(128) << open->code);
+			const size_t size = size_t(128) << open->code;
+			if (at - opened <= t.FARTHEST && size <= left) {
+				left -= size;
+				open->data.resize(size);
 				open->good = t.bytes(mark_at + 16, mark, open->data.data(), open->data.size());
 			}
 			open = nullptr;
@@ -169,8 +172,19 @@ std::shared_ptr<const Store> Hfe::over(const std::shared_ptr<const Store> &under
 		why = "an HFE file with no tracks";
 		return nullptr;
 	}
-	std::vector<Sectors> tracks(size_t(cylinders) * 2);
-	std::map<Shape, unsigned> shapes;
+	// the sides of a track as the list has it, its place and its length: cylinders may share one
+	struct Faces {
+		std::vector<uint8_t> cells[2];
+		Sectors sectors[2];
+	};
+	std::map<std::pair<uint64_t, size_t>, Faces> read;
+	static const Sectors none;
+	std::vector<const Sectors *> tracks(size_t(cylinders) * 2, &none);
+	struct Found {
+		unsigned tracks = 0;
+		size_t longest = 0;  // the most cells of one, in bytes
+	};
+	std::map<Shape, Found> shapes;
 	for (unsigned c = 0; c < cylinders; c++) {
 		uint8_t e[4];
 		if (!under->read(list + 4 * c, e, sizeof e))
@@ -178,42 +192,53 @@ std::shared_ptr<const Store> Hfe::over(const std::shared_ptr<const Store> &under
 		// the two sides by turns, 256 bytes of each, the last of each shorter
 		const uint64_t at = le16(e) * BLOCK;
 		const size_t length = le16(e + 2) / 2;
-		std::vector<uint8_t> cells[2];
-		for (size_t done = 0; done < length; done += SIDE) {
+		const auto [found, added] = read.try_emplace({ at, length });
+		Faces &faces = found->second;
+		for (size_t done = 0; added && done < length; done += SIDE) {
 			const size_t n = std::min(SIDE, length - done);
 			uint8_t part[SIDE];
 			for (unsigned s = 0; s < sides; s++)
 				if (under->read(at + 2 * done + s * SIDE, part, n))
-					cells[s].insert(cells[s].end(), part, part + n);
+					faces.cells[s].insert(faces.cells[s].end(), part, part + n);
 		}
 		for (unsigned s = 0; s < sides; s++) {
-			Sectors &t = tracks[2 * c + s] = sectors_of(cells[s]);
-			if (!t.empty())
-				shapes[{ t.begin()->first, t.rbegin()->first, t.begin()->second.code }]++;
+			if (added)
+				faces.sectors[s] = sectors_of(faces.cells[s]);
+			const Sectors &t = *(tracks[2 * c + s] = &faces.sectors[s]);
+			if (t.empty())
+				continue;
+			Found &f = shapes[{ t.begin()->first, t.rbegin()->first, t.begin()->second.code }];
+			f.tracks++;
+			f.longest = std::max(f.longest, faces.cells[s].size());
 		}
 	}
 	if (shapes.empty()) {
 		why = "an HFE file with no sectors";
 		return nullptr;
 	}
-	const Shape shape = std::max_element(shapes.begin(), shapes.end(),
-		[](const auto &a, const auto &b) { return a.second < b.second; })->first;
+	const auto &[shape, most] = *std::max_element(shapes.begin(), shapes.end(),
+		[](const auto &a, const auto &b) { return a.second.tracks < b.second.tracks; });
+	const uint32_t per_track = uint32_t(shape.last - shape.first + 1);
+	// a byte is sixteen cells
+	if ((size_t(per_track) << shape.code) * 128 > most.longest / 2) {
+		why = "an HFE file whose tracks cannot hold the sectors they number";
+		return nullptr;
+	}
 	// the disk ends with the last cylinder that is like the most: what is left of another format past it is not its
 	unsigned used = 0, faces = 1;
 	for (size_t k = 0; k < tracks.size(); k++) {
-		const Sectors &t = tracks[k];
+		const Sectors &t = *tracks[k];
 		if (!t.empty() && Shape { t.begin()->first, t.rbegin()->first, t.begin()->second.code } == shape)
 			used = unsigned(k / 2 + 1), faces = std::max(faces, unsigned(k % 2 + 1));
 	}
 	std::shared_ptr<Hfe> disk(new Hfe);
 	disk->sector_ = uint32_t(128) << shape.code;
-	const uint32_t per_track = uint32_t(shape.last - shape.first + 1);
 	const uint32_t total = used * faces * per_track;
 	disk->data_.assign(size_t(total) * disk->sector_, 0);
 	disk->good_.assign(total, false);
 	for (uint32_t k = 0; k < total; k++) {
 		const uint32_t track = k / per_track;
-		const Sectors &t = tracks[track / faces * 2 + track % faces];
+		const Sectors &t = *tracks[track / faces * 2 + track % faces];
 		const auto s = t.find(uint8_t(shape.first + k % per_track));
 		if (s == t.end() || !s->second.good || s->second.code != shape.code)
 			continue;

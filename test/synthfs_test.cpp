@@ -4327,6 +4327,20 @@ static Bytes hfe_of(const Bytes &image, uint32_t sides, uint32_t per_track, uint
 	return out;
 }
 
+// an HFE file of cylinders that all have one track, of one side's cells, after a list of two blocks
+static Bytes hfe_of_track(const Cells &t, size_t side, uint32_t cylinders)
+{
+	const size_t blocks = (side + 255) / 256;
+	Bytes out(1536 + blocks * 512), cells = t.bytes(side, 0);
+	const uint8_t head[] = { 'H', 'X', 'C', 'P', 'I', 'C', 'F', 'E', 0, uint8_t(cylinders), 1, 0, 250, 0, 0, 0, 0, 1, 1, 0 };
+	std::copy(std::begin(head), std::end(head), out.begin());
+	for (uint32_t c = 0; c < cylinders; c++)
+		put16(out, 512 + 4 * c, 3), put16(out, 514 + 4 * c, uint16_t(2 * side));
+	for (size_t b = 0; b < side; b++)
+		out[1536 + b / 256 * 512 + b % 256] = cells[b];
+	return out;
+}
+
 static size_t mem_write(void *user, uint64_t offset, const void *buf, size_t n)
 {
 	auto *b = static_cast<Bytes *>(user);
@@ -4336,16 +4350,17 @@ static size_t mem_write(void *user, uint64_t offset, const void *buf, size_t n)
 	return n;
 }
 
-// a host's image that counts how often it is asked for its third block, an HFE file's first track
+// a host's image that counts how often it is asked for bytes from one place
 struct Counted {
 	Bytes &b;
-	int first = 0;
+	uint64_t at;
+	int times = 0;
 };
 
 static size_t counted_read(void *user, uint64_t offset, void *buf, size_t n)
 {
 	auto *c = static_cast<Counted *>(user);
-	c->first += offset == 1024;
+	c->times += offset == c->at;
 	return mem_read(&c->b, offset, buf, n);
 }
 
@@ -4424,10 +4439,54 @@ static void test_hfe()
 	// the tracks are read once an open, whatever is asked of it then
 	{
 		Bytes h = hfe_of(fat, 2, 9, 2);
-		Counted c { h };
+		Counted c { h, 1024 };
 		syfs_io io { &c, counted_read, nullptr, h.size() };
 		syfs_image *fs = syfs_open(&io, nullptr, 0);
-		CHECK(fs && entries_of(fs).empty() && c.first == 1);
+		CHECK(fs && entries_of(fs).empty() && c.times == 1);
+		close_image(fs);
+	}
+	// nor is a track that many cylinders share read again for each
+	auto sector = [](Cells &t, uint8_t number, uint8_t code, int data) {
+		t.mark(0xFE);
+		for (uint8_t v : { uint8_t(0), uint8_t(0), number, code })
+			t.summed(v);
+		t.sum();
+		if (data < 0)
+			return;
+		t.gap(4), t.mark(0xFB);
+		for (int k = 0; k < data; k++)
+			t.summed(number);
+		t.sum();
+	};
+	{
+		Cells t;
+		for (uint8_t n : { 1, 2, 3 })
+			sector(t, n, 0, 128);
+		Bytes h = hfe_of_track(t, 2048, 200);
+		Counted c { h, 1536 };
+		syfs_io io { &c, counted_read, nullptr, h.size() }, out;
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		CHECK(fs && c.times == 1 && syfs_image_io(fs, &out) && out.size == 200 * 3 * 128);
+		close_image(fs);
+	}
+	// sectors numbered past what a track can hold: 2 GB, were they believed
+	{
+		Cells t;
+		sector(t, 0, 6, -1), sector(t, 255, 6, -1);
+		CHECK(refusal(hfe_of_track(t, 256, 255)) == "an HFE file whose tracks cannot hold the sectors they number");
+	}
+	// headers of one sector, 8 KB, whose data is not it: the whole one after them is found, but not past many times
+	// the track
+	for (int claims : { 2, 20 }) {
+		Cells t;
+		for (int k = 0; k < claims; k++)
+			sector(t, 1, 6, 0);
+		sector(t, 1, 6, 8192);
+		Bytes h = hfe_of_track(t, 32000, 1), got(8192);
+		syfs_io io = io_of(h), out;
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		CHECK((fs && syfs_image_io(fs, &out) && out.size == 8192 && out.read(out.user, 0, got.data(), 8192) == 8192 && got == Bytes(8192, 1))
+			== (claims == 2));
 		close_image(fs);
 	}
 	// what is not read says why
