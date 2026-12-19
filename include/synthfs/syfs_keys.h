@@ -39,6 +39,8 @@ enum syfs_keys {
 	SYFS_FORMAT_FANTOM = 0x7e0a03fe,          //!< "fantom"
 	SYFS_FORMAT_JD990 = 0x4d4411e7,           //!< "jd990"
 	SYFS_FORMAT_JD800 = 0x35c58f21,           //!< "jd800"
+	SYFS_FORMAT_KORG_M1 = 0x53ada23d,         //!< "korg-m1"
+	SYFS_FORMAT_KORG_01W = 0x525c0341,        //!< "korg-01w"
 
 	SYFS_MEDIUM_DISK = 0x456040a4,            //!< "disk"
 	SYFS_MEDIUM_FLOPPY = 0x5e75f89b,          //!< "floppy"
@@ -67,6 +69,8 @@ enum syfs_keys {
 	SYFS_TYPE_WAVE = 0x29f017d4,              //!< "wave"
 	SYFS_TYPE_TRACK = 0x7b3d6c3c,             //!< "track"
 	SYFS_TYPE_SYSTEM = 0x491e0a9c,            //!< "system"
+	SYFS_TYPE_MULTISOUND = 0x6a231899,        //!< "multisound"
+	SYFS_TYPE_DRUM_SOUND = 0x18722def,        //!< "drum-sound"
 
 	SYFS_CONTAINER_RAW = 0x43ff12f1,          //!< "raw"
 	SYFS_CONTAINER_VHD = 0x1214ab35,          //!< "vhd"
@@ -155,6 +159,8 @@ enum syfs_keys {
 	X(SYFS_FORMAT_FANTOM, "format", "fantom", "Fantom") \
 	X(SYFS_FORMAT_JD990, "format", "jd990", "JD-990") \
 	X(SYFS_FORMAT_JD800, "format", "jd800", "JD-800") \
+	X(SYFS_FORMAT_KORG_M1, "format", "korg-m1", "Korg M1") \
+	X(SYFS_FORMAT_KORG_01W, "format", "korg-01w", "Korg 01/W") \
 	X(SYFS_MEDIUM_DISK, "medium", "disk", "disk") \
 	X(SYFS_MEDIUM_FLOPPY, "medium", "floppy", "floppy") \
 	X(SYFS_MEDIUM_CARD, "medium", "card", "card") \
@@ -181,6 +187,8 @@ enum syfs_keys {
 	X(SYFS_TYPE_WAVE, "type", "wave", "wave") \
 	X(SYFS_TYPE_TRACK, "type", "track", "track") \
 	X(SYFS_TYPE_SYSTEM, "type", "system", "system") \
+	X(SYFS_TYPE_MULTISOUND, "type", "multisound", "multisound") \
+	X(SYFS_TYPE_DRUM_SOUND, "type", "drum-sound", "drum sound") \
 	X(SYFS_CONTAINER_RAW, "container", "raw", "raw") \
 	X(SYFS_CONTAINER_VHD, "container", "vhd", "VHD") \
 	X(SYFS_CONTAINER_CUE, "container", "cue", "cue sheet") \

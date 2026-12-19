@@ -196,7 +196,7 @@ syfs::Sample blank_sample();
 //! A sample's points kept within its frames, the loop within the frames played.
 void clamp_points(syfs::Sample &s);
 
-// Each format is a Medium subclass, in its maker's directory and namespace (src/roland, src/akai, src/emu), or here
+// Each format is a Medium subclass, in its maker's directory and namespace (src/roland, src/korg...), or here
 // for ISO 9660, with two static members: probe, whether an image is one (the format, else SYFS_NONE), and open,
 // an image of it opened, not yet listed.
 

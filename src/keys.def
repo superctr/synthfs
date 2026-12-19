@@ -27,6 +27,8 @@ format XV3080      xv3080      "XV-3080"
 format FANTOM      fantom      "Fantom"
 format JD990       jd990       "JD-990"
 format JD800       jd800       "JD-800"
+format KORG_M1     korg-m1     "Korg M1"
+format KORG_01W    korg-01w    "Korg 01/W"
 
 medium DISK        disk
 medium FLOPPY      floppy
@@ -55,6 +57,8 @@ type RHYTHM_SET    rhythm-set  "rhythm set"
 type WAVE          wave
 type TRACK         track
 type SYSTEM        system
+type MULTISOUND    multisound
+type DRUM_SOUND    drum-sound  "drum sound"
 
 container RAW      raw
 container VHD      vhd         "VHD"

@@ -39,6 +39,8 @@ patches may use one partial, two partials one sample.
 | `other` | AKAI: a file of another type (drum inputs, effects, cue or take list, an operating system) |
 | `area`, `tone` | S-550: an area, a disk's worth of patches and tones; a tone, a wave and its settings |
 | `directory`, `file` | ISO 9660: a directory holding audio files, a WAV or AIFF file; FAT: any |
+| `multisound` | a Korg PCM card: the sound a program's oscillator names; its samples, one a zone of keys, under it |
+| `drum-sound` | a Korg PCM card: the sound a drum kit's key names, with a wave itself |
 | `bank` | a board or card: its patches or rhythm sets in one record shape, named for the machines the shape is for; a system exclusive file: the areas of one kind ("User Patch") |
 | `rhythm-set` | a board or card: a rhythm set (named only in the later shapes) |
 | `wave` | a board or card: the sound a patch's tone names; its samples, one a split of its keys, under it |
@@ -53,7 +55,7 @@ patches may use one partial, two partials one sample.
 | `container` | key | `vhd` where the image is in a VHD, read through its sectors; `cue` where it is a cue sheet's disc; else `raw` |
 | `sectors` | int | a cue sheet's disc: its sectors, where the lead-out starts |
 | `medium` | key | `disk` (a hard disk's, MO's or CD-ROM's image), `floppy`, `card` (a PCM card's ROM, a DATA card's RAM), `board`, `smartmedia` (a SmartMedia card's pages), `file` (a file of exclusive messages, an XV's `.SVD`), `memory` (a machine's battery memory, opened by `syfs_open_as`) |
-| `label` | string | the image's own: an S-760/S-770 disk's system line, a floppy's kind line, an S-550 disk's title, an ISO 9660 volume's ID, a FAT volume's label, a board's name; else empty |
+| `label` | string | the image's own: an S-760/S-770 disk's system line, a floppy's kind line, an S-550 disk's title, an ISO 9660 volume's ID, a FAT volume's label, a board's name, a Korg card's; else empty |
 | `volume` | string | an S-760/S-770 disk's name, the twelve characters a machine's drive list shows; the label there is the system line |
 | `model` | string | a board or card of Roland's: the model it was sold as ("SR-JV80-08", "SO-PCM1-01", "SRX-07") |
 | `title` | string | a board or card of Roland's: its title ("Keyboards of the 60s and 70s") |
@@ -71,7 +73,7 @@ patches may use one partial, two partials one sample.
 | `number` | int | its place in its list in the image, from 0 (the slot the machine numbers from 1) |
 | `size` | int | its bytes in the image: a sample's or tone's wave room, a file's length; 0 where unknown |
 | `format` | key | the format of the volume or area it is in (an AKAI disk mixes S1000 and S3000) |
-| `tag` | string | the image's own code, where it has one: an S-760/S-770 name's category (STR, PAD...), an AKAI file's type letter (p, s, x, d, q, t, m, c; an `other`'s type in hex), an S-550 area's category number, a bank's record shape (an SR-JV80's type, 2 to 5; an SRX's class and type, "4:6"), a wave's split's keys ("60-64", the lowest and the highest it plays) |
+| `tag` | string | the image's own code, where it has one: an S-760/S-770 name's category (STR, PAD...), an AKAI file's type letter (p, s, x, d, q, t, m, c; an `other`'s type in hex), an S-550 area's category number, a bank's record shape (an SR-JV80's type, 2 to 5; an SRX's class and type, "4:6"), a wave's split's or a multisound's zone's keys ("60-64", the lowest and the highest it plays) |
 | `bank-select` | int | an SRX board's bank of patches or rhythm sets: the bank select a machine chooses it by, MSB × 128 + LSB |
 | `category` | int | an SRX board's patch: its category, the number the machines' category lists give (0 none) |
 | `exports` | string | the conversions its contents are read in (`syfs_read`), a name each with a blank between; none where there are none |
@@ -86,14 +88,14 @@ A track of a cue sheet's disc has these too:
 | `emphasis` | int | an audio track: 1 where it is recorded with pre-emphasis |
 
 A node with a wave (a sample, a tone, a WAV or AIFF file, an audio track, a board's wave, which answers as the split it plays at key
-60) has these too.  Points are frames from the first frame stored, the ends exclusive.
+60, as a multisound does) has these too.  Points are frames from the first frame stored, the ends exclusive.
 
 | key | kind | |
 |---|---|---|
 | `rate` | int | Hz |
 | `channels` | int | values a frame: 1 for the samplers' own formats, a WAV's or AIFF's own count |
 | `bits` | int | each value's bits as stored (12 or 16 on the samplers; 16 for a board's sample, which is coded); read as 16 whatever they are |
-| `key` | int | the original key, MIDI number; -1 unknown (a board's sample's fine tune is in the rate) |
+| `key` | int | the original key, MIDI number; -1 unknown (a board's sample's fine tune is in the rate, and a multisound's zone's) |
 | `frames` | int | the frames stored |
 | `start`, `end` | int | the frames played |
 | `loop` | key | `none`, `forward` (`loop-start` to `loop-end` over and over) or `alternate` (back and forth between them) |

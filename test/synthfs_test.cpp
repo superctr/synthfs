@@ -3142,7 +3142,7 @@ static void test_keys()
 	formats += !strcmp(cls, "format");
 	SYFS_KEYS(X)
 #undef X
-	CHECK(formats == 26 && syfs_format_at(0) == SYFS_FORMAT_S550 && syfs_format_at(formats - 1) == SYFS_FORMAT_JD800
+	CHECK(formats == 28 && syfs_format_at(0) == SYFS_FORMAT_S550 && syfs_format_at(formats - 1) == SYFS_FORMAT_KORG_01W
 		&& syfs_format_at(formats) == SYFS_NONE);
 	CHECK(!strcmp(syfs_name(SYFS_NONE), "none") && !syfs_name(syfs_key_of("no such name")));
 	CHECK(syfs_key_of("rhythm-set") == SYFS_TYPE_RHYTHM_SET && !strcmp(syfs_title(SYFS_TYPE_RHYTHM_SET), "rhythm set"));
@@ -4217,6 +4217,120 @@ static void test_syx_jd990()
 	}
 }
 
+// ---- Korg's M1 and 01/W
+
+static std::vector<std::string> names_used(syfs_image *fs, size_t i)
+{
+	std::vector<std::string> out;
+	std::vector<syfs_node> n(syfs_list(fs, syfs_node(i + 1), SYFS_REL_USES, nullptr, 0));
+	syfs_list(fs, syfs_node(i + 1), SYFS_REL_USES, n.data(), n.size());
+	for (syfs_node u : n) {
+		syfs_info info;
+		syfs_node_info(fs, u, &info);
+		out.push_back(info.name);
+	}
+	return out;
+}
+
+using Names = std::vector<std::string>;
+
+static void join(Bytes &to, const Bytes &more)
+{
+	to.insert(to.end(), more.begin(), more.end());
+}
+
+// a PCM card of a ramp, word n being n - 100: two multisounds, the second of single-cycle waves, and two drum sounds,
+// the second of no wave
+static Bytes korg_pcm(bool w01)
+{
+	constexpr uint32_t WORDS = 6000, MULTI = 4000, DRUM = 4100, ZONES = 4200, WAVES = 4300;
+	Bytes b(WORDS * 2);
+	for (uint32_t k = 0; k < WORDS; k++)
+		put16(b, 2 * k, uint16_t(k - 100));
+	// a byte of the tables: an M1's card's bytes, a 01/W's its words' upper ones
+	auto put = [&](uint32_t word, const Bytes &d) {
+		for (size_t k = 0; k < d.size(); k++)
+			b[w01 ? 2 * (word + k) + 1 : 2 * word + k] = d[k];
+	};
+	auto entry = [](uint32_t at, uint32_t n, uint32_t v) { return Bytes { uint8_t(at), uint8_t(at >> 8), 0, 0, uint8_t(n), 0, uint8_t(v), 0 }; };
+	Bytes head { 'K', 'O', 'R', 'G', uint8_t(w01 ? 0x1F : 0x0F), 0, 'T', 'e', 's', 't', ' ', 'C', 'a', 'r', 'd', 0x7F };
+	join(head, entry(MULTI, 2, 1)), join(head, entry(DRUM, 2, 0)), join(head, entry(ZONES, 4, 0)), join(head, entry(WAVES, 2, 0));
+	put(0, head);
+	put(MULTI, { 0, 0, 0, 3, 'S', 't', 'r', 'i', 'n', 'g', 's', ' ', ' ', ' ', 3, 0, 2, 1, 'S', 'a', 'w', ' ', ' ', ' ', ' ', ' ', ' ', ' ' });
+	put(DRUM, { 0, 0, 'K', 'i', 'c', 'k', ' ', ' ', ' ', ' ', ' ', ' ', 9, 0, 'N', 'o', 'n', 'e', ' ', ' ', ' ', ' ', ' ', ' ' });
+	// keys up to 59; up to 50, which none of them can reach; up to 127, a quarter tone flat
+	put(ZONES, { 0, 0, 59, 5, 0, 48, 0, 0, 0, 0, 1, 0, 50, 5, 0, 48, 0, 0, 0, 0, 1, 0, 127, 5, uint8_t(-50), 0x80 | 72, 0, 0, 0, 0,
+		1, 0, 127, 5, 20, 35, 0, 0, 0, 0 });
+	// 0: words 100 to 299, no loop though its record has one; 1: from 400, its loop from 350 to 449
+	put(WAVES, { 0, 0, 100, 0, 0, 0, 200, 0, 0, 0, 44, 1, 0, 0, 0, 0, 0x90, 1, 0, 0, 0x5E, 1, 0, 4, 0xC2, 1, 0, 0 });
+	if (!w01)
+		for (uint8_t &v : b)
+			v ^= 0x5A;
+	return b;
+}
+
+static void test_korg_pcm()
+{
+	for (bool w01 : { false, true }) {
+		Bytes b = korg_pcm(w01);
+		syfs_io io = io_of(b);
+		syfs_key medium;
+		CHECK(probe(&io, &medium) == (w01 ? SYFS_FORMAT_KORG_01W : SYFS_FORMAT_KORG_M1) && medium == SYFS_MEDIUM_CARD);
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		CHECK(fs && std::string(label_of(fs)) == "Test Card\u2190" && count_of(fs) == 2 + 3 + 2);
+		if (!fs)
+			continue;
+		const auto &e = entries_of(fs);
+		CHECK(e[0].kind == SYFS_TYPE_MULTISOUND && !strcmp(e[0].name, "Strings") && e[1].parent == 0 && e[1].kind == SYFS_TYPE_SAMPLE);
+		CHECK(!strcmp(e[1].tag, "0-59") && !strcmp(e[2].tag, "60-127") && e[2].number == 2 && e[3].kind == SYFS_TYPE_MULTISOUND);
+		CHECK((names_used(fs, 0) == Names { "Strings", "Strings" }) && e[5].kind == SYFS_TYPE_DRUM_SOUND);
+		CHECK(syfs_at_key(fs, 1, 40) == 2 && syfs_at_key(fs, 1, 100) == 3 && syfs_at_key(fs, 6, 40) == 6);
+		// the first zone: one pass, at its own rate
+		CHECK(num(fs, 2, SYFS_PROP_RATE) == 31250 && num(fs, 2, SYFS_PROP_KEY) == 48 && num(fs, 2, SYFS_PROP_FRAMES) == 200);
+		CHECK(num(fs, 2, SYFS_PROP_LOOP) == SYFS_NONE);
+		int16_t v[400];
+		CHECK(syfs_read(fs, 2, SYFS_AS_S16, 0, v, sizeof v) == 400 && v[0] == 0 && v[199] == 199);
+		// the last: from its start, then the loop whole, which starts before it
+		CHECK(num(fs, 3, SYFS_PROP_RATE) == 30360 && num(fs, 3, SYFS_PROP_KEY) == 72 && num(fs, 3, SYFS_PROP_FRAMES) == 150);
+		CHECK(num(fs, 3, SYFS_PROP_LOOP) == SYFS_LOOP_FORWARD && num(fs, 3, SYFS_PROP_LOOP_START) == 50 && num(fs, 3, SYFS_PROP_LOOP_END) == 150);
+		CHECK(syfs_read(fs, 3, SYFS_AS_S16, 0, v, sizeof v) == 300 && v[0] == 300 && v[49] == 349 && v[50] == 250 && v[149] == 349);
+		CHECK(num(fs, 1, SYFS_PROP_FRAMES) == 150 && num(fs, 3, SYFS_PROP_SIZE) == 200);
+		// the second multisound is the first single-cycle one, so its waves are where they are
+		CHECK(syfs_read(fs, 5, SYFS_AS_S16, 0, v, sizeof v) == 300 && v[0] == 300);
+		CHECK(num(fs, 6, SYFS_PROP_KEY) == -1 && num(fs, 6, SYFS_PROP_FRAMES) == 200 && !exports(fs, 6, "wav") && exports(fs, 5, "wav"));
+		close_image(fs);
+		// the first made single-cycle as well: the second's set is then 1020 words on, an M1's alone
+		const size_t first = 0x16, kind = 4000 * 2;
+		const uint8_t mask = w01 ? 0 : 0x5A;
+		b[w01 ? 2 * first + 1 : first] = mask, b[w01 ? kind + 5 : kind + 2] = uint8_t(2 ^ mask);
+		syfs_image *two = syfs_open(&io, nullptr, 0);
+		CHECK(two && syfs_read(two, 5, SYFS_AS_S16, 0, v, 2) == 2 && v[0] == (w01 ? 300 : 1320));
+		close_image(two);
+		// cut anywhere it lists what is left and reads no word past the end
+		for (size_t cut = 0; cut < b.size(); cut += 211) {
+			Bytes part(b.begin(), b.begin() + ptrdiff_t(cut));
+			syfs_io pio = io_of(part);
+			syfs_image *p = syfs_open(&pio, nullptr, 0);
+			CHECK((p != nullptr) == (cut >= 512));
+			if (p)
+				CHECK(entries_of(p).size() <= 7);
+			close_image(p);
+		}
+	}
+	// tables that say more than there is, at every place of the header and the records
+	for (bool w01 : { false, true })
+		for (uint32_t word : { 8u, 12u, 4000u, 4100u, 4200u, 4300u })
+			for (uint32_t k = 0; k < 40; k++) {
+				Bytes b = korg_pcm(w01);
+				b[2 * word + k] ^= 0xFF;
+				syfs_io io = io_of(b);
+				syfs_image *fs = syfs_open(&io, nullptr, 0);
+				CHECK(fs);
+				entries_of(fs);
+				close_image(fs);
+			}
+}
+
 int main()
 {
 	test_keys();
@@ -4234,6 +4348,7 @@ int main()
 	test_syx_fantom();
 	test_syx_jv880();
 	test_syx_jd990();
+	test_korg_pcm();
 	test_s550_floppy();
 	test_boards();
 	test_data_cards();

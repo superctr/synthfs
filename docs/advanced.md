@@ -155,7 +155,7 @@ just scan DIR       # every image under DIR, one line each
 ## Layout
 
 `src/` holds the interface (`synthfs.cpp`, with the order formats are tried in), the names (`keys.def`), the image
-reader and ISO 9660.  Each maker has a directory and a namespace (`src/roland`, `src/akai`, `src/emu`) declaring its
+reader and ISO 9660.  Each maker has a directory and a namespace (`src/roland`, `src/akai`, `src/emu`, `src/korg`) declaring its
 formats in one header, each a class with a static `probe` and `open`.
 
 ## Later

@@ -6,6 +6,7 @@
 #include "audio.hpp"
 #include "cue.hpp"
 #include "iso9660.hpp"
+#include "korg/korg.hpp"
 #include "roland/roland.hpp"
 
 #include <cstdio>
@@ -49,6 +50,7 @@ constexpr Reader readers[] = {
 	reader<Fat>(Fat::medium_of),
 	reader<roland::Syx>(file),
 	reader<roland::Svd>(file),
+	reader<korg::PcmCard>(card),
 };
 
 const Reader *reader_of(const Image &im, syfs_key &format)

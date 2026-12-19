@@ -20,6 +20,7 @@ Images synthfs can open and list:
 - **Roland XV-5080, XV-3080 and Fantom** `.SVD` files
 - **JV-880, JV-1080, JV-2080, JD-990, XV-5080, XV-3080 and Fantom** battery memory dumps
 - **Roland system exclusive** files (`.syx`)
+- **Korg M1 and 01/W** PCM cards (also `.m1` files), with multisounds, drum sounds and their waves
 - **AKAI S900, S1000, S3000**: S1000 and S3000 disks and floppies, S900 floppies, with programs, samples and multis
 - **E-mu EIII, E-IV, Emax II** discs (recognized only)
 - **ISO 9660** CD-ROMs and **FAT12/16/32** disks and floppies
@@ -91,6 +92,6 @@ Created by superctr 2026.
 
 ### Disclaimers
 
-This project is not affiliated with Roland Corporation, AKAI or E-mu Systems.
+This project is not affiliated with Roland Corporation, Korg, AKAI or E-mu Systems.
 
 AI disclosure: Anthropic's Claude models were used in this project.

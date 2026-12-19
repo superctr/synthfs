@@ -27,6 +27,7 @@ Tried in this order:
 | FAT | floppy, disk | a FAT boot sector at byte 0, or an MBR whose first FAT partition starts with one (below) |
 | System exclusive | file | `F0 41`, a device, the model ID of a model with a map and `12` at byte 0, 16 MB at most |
 | XV-5080, XV-3080, Fantom | file | `SVD1` at byte 2 and at byte 20 `XV88` (an XV's; a patch's record size tells which) or `NEXY` (a Fantom's), 16 MB at most (below, "XV-5080, XV-3080 and Fantom files") |
+| Korg M1, 01/W | card | a PCM card: `KORG 0F 00` in the first bytes, each XORed with one value, 1 MB at most (an M1's), or `KORG 1F 00` in the upper bytes of the first words, 16 MB at most (a 01/W's) (below, "Korg PCM cards") |
 
 A cue sheet is told first, by its text (below, "Cue sheets").  An image is 2048-byte sectors (`.iso`, `.cdr`) or raw 2352-byte ones (`.bin`), told by the sync pattern
 `00 FF×10 00` at byte 0; a raw sector's data is at +16 (mode 1) or +24 (mode 2, form 1).
@@ -848,6 +849,47 @@ its parts.  A flash never stored to lists nothing: the machine then plays its fa
 Checked: the machine started with a memory answers the same bytes for the user patches, rhythm sets, performances
 and multitimbres tried (four, three, three and three).
 
+## Korg PCM cards
+
+The cards of wave memory of the M1 and the 01/W: multisounds, which a program's oscillator names, and drum sounds,
+which a drum kit's key names.  An M1's card has 16-bit words, low byte first; a 01/W's has 16-bit words on 68 pins,
+16 MB at most.  Both start with `KORG`, a byte that tells the machine (`0F` the M1's, `1F` the 01/W's), a zero and
+the card's name (10 characters).  In an M1's card these and the tables below are the image's bytes, two to a word; in
+a 01/W's only the upper byte of each word is of them, so there an offset counts words.
+
+An M1's card is also kept as a `.m1` file, made for a RAM board in the card's place: the same image, as long as it
+needs to be, every byte of it XORed with one value, which the first byte gives (`K` in the clear) **[seen]**.  Those
+run up to 932 KB, past the 512 KB a card's pins address.
+
+From +0x10 there are entries of eight bytes: a table's address in words (a long), its count (a halfword) and a
+halfword that is a number of the table's own.
+
+| Entry | Table | A record |
+|---|---|---|
+| 0 | multisounds | 14 bytes: its first zone, a kind, its count of zones, the name (10) |
+| 1 | drum sounds | 12 bytes: its wave, the name (10) |
+| 2 | zones | 10 bytes: its wave, the highest key, a byte (5 in all here), the tune in cents, the key it plays untransposed at (top bit: at any key), four bytes not read |
+| 3 | waves | 14 bytes: two bytes not read, the start (a long), the loop (three bytes) and a byte whose bit 2 says it is looped, the end (three bytes) and on a 01/W's the bank, 1 M words each |
+
+A wave's addresses are words of the card.  It plays from its start to the word before its end, and a looped one then
+from its loop to the word before its end again, with no offset anywhere; without the bit it plays once, whatever loop
+address the record has.  The rate is 31250 Hz at the zone's key, both machines'.  A zone's keys start after the zone
+before's highest and it is the first that reaches a key that plays it, so one whose highest key is not above those
+before it is never heard and is not listed (two multisounds of one card have such) **[seen]**.
+
+A multisound of kind 2 is made of single-cycle waves, an M1's only: its zones' waves are the same for every such
+multisound of the card, and the words of each lie 1020 on from those of the one before.  Entry 0's own number is the
+first multisound that is of the kind.  Such a wave is an octave's table of 512 words, 256, down to 4.
+
+Many waves start after their loop's start (every single-cycle one does, half a cycle in): the sample is then given as
+it plays, the words from the start and then the loop whole.  A zone's tune is in its sample's `rate`.
+
+Checked on 51 of the M1's and seven of the 01/W's: a looped wave's pitch at its zone's key is that key's, the median
+over a card's within 3 cents on all but two of the cards of pitched sounds (7 and 10 cents), and a loop's join steps
+no more than the wave does elsewhere, but for the waves that have such steps themselves (single cycles of a square or
+saw) and a few loops of seven cards.  The machine itself has limits these images may pass (70 zones, 100 waves and 50
+multisounds on an M1): such a card lists here all the same.
+
 ## XV-5080, XV-3080 and Fantom files
 
 The file an XV-5080 or XV-3080 saves its user memory in (`\ROLAND\SOUND_nn.SVD`, on a card or a disk): a halfword,
@@ -1058,3 +1100,4 @@ own) and the system disks; a DJ-70's floppy, whose format was not read.
 - AKAI: the drum, effects, cue and take files' contents; the multis' and samples' other parameters.
 - E-mu discs: told apart only.
 - WAV and AIFF files: compressed encodings.
+- Korg's PCM cards: a zone's last four bytes and a wave's first two.

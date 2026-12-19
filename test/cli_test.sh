@@ -63,6 +63,19 @@ check '"$synthfs" ls jd.card | grep -q "^  patch          1  Card Strings"'
 check '"$synthfs" export jd.card -t syx -o jd.syx "Card Strings" > /dev/null && "$synthfs" ls jd.syx | grep -q "^  bank           1  Card Patch"'
 check '[ $(wc -c < jd.syx) = $((486 + 8 * 11)) ]'
 
+# an M1's PCM card, every byte XORed with one value: a drum sound of four words, written as a WAV file
+{
+	printf 'KORG\x0f\x00Drums     '
+	printf '\0\0\0\0\0\0\0\0\x1c\0\0\0\x01\0\0\0\0\0\0\0\0\0\0\0\x22\0\0\0\x01\0\0\0'
+	printf '\x01\0\x02\0\x03\0\x04\0''\0\0Kick      ''\0\0\x18\0\0\0\x1c\0\0\0\x1c\0\0\0'
+	head -c 600 /dev/zero
+} > drums.raw
+python3 -c "import sys; sys.stdout.buffer.write(bytes(b ^ 0x5a for b in open('drums.raw', 'rb').read()))" > drums.m1
+for f in drums.raw drums.m1; do
+	check '"$synthfs" scan $f | grep -q "^Korg M1  *card   1 drum sound  $f  Drums$"'
+	check '[ "$("$synthfs" export $f -t s16 Kick | od -An -tx1 | tr -d " ")" = 0100020003000400 ]'
+done
+
 if [ $failures != 0 ]; then
 	echo "$failures failed" >&2
 	exit 1
