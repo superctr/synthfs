@@ -1082,7 +1082,11 @@ dump has, related within it, and `MIDI Data`, a file, whose bytes read as `raw` 
 exclusive messages, as `syx`.  A volume as `syx` is the dumps that fill a machine with it: its global data (51), drum
 kits (52), combinations (4D), programs (4C) and, where it has any, songs (48).  It is none where a part of it cannot be
 read, where the directory of its sounds or of its songs cannot, so that there may be more, or where one of its two banks
-is there without the other.
+is there without the other.  A name with a byte whose top bit is set is none a record
+was saved with, but the format's filler: a bank of no other names, or a first one without `KORG!`, is as one that is
+not there, and a single record so named, or all ten songs where one is, is left out.  Blank names are kept, and control
+characters in them, since good disks have both.
+
 A disk has no name.  What lies in a sector that cannot be read is left out: a combination or a program in it is not listed.
 
 Checked on 100 disks and a raw image of another.  Two of the hundred have a sector that cannot be read, with five

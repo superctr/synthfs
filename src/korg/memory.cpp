@@ -9,7 +9,7 @@ namespace syfs::korg {
 
 namespace w01 {
 namespace {
-constexpr char KEY[] = "KORG!", SYSTEM[] = "X-011 1990";
+constexpr char SYSTEM[] = "X-011 1990";
 constexpr uint8_t SONGS = 0x10, INTERNAL = 0xFF;
 constexpr uint32_t FIRST_STEP = 0x1120;  // the block the machine counts the steps' first as
 }

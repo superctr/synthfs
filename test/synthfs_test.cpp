@@ -5226,6 +5226,13 @@ static void test_korg_floppy()
 	CHECK((file_a(gone(1, 0), {}) == Left { {}, 100, 10 }) && (file_a(gone(1, 1), {}) == Left { {}, 100, 10 }));
 	CHECK((file_a(lost(1, 1), {}) == Left { {}, 100, 10 }) && (file_a(lost(2, 1), {}) == Left { {}, 200, 0 }));
 	CHECK((file_a(disk, { 14, 17 }) == Left { both, 200, 10 }));
+	// a bank, songs or a program that the format's filler is in the place of; a program with a blank name is one
+	auto filled = [&](size_t at, size_t n, uint8_t v) { Bytes d = disk; std::fill_n(d.begin() + ptrdiff_t(at), n, v); return d; };
+	CHECK((file_a(filled(36 * 512, 0x8000, 0xAA), {}) == Left { {}, 100, 10 }) && (file_a(filled(108 * 512, 0x8000, 0xAA), {}) == Left { {}, 100, 10 }));
+	CHECK((file_a(filled(36 * 512, 1, 0xAA), {}) == Left { {}, 100, 10 }) && (file_a(filled(1017 * 512, 0xD90, 0xAA), {}) == Left { {}, 200, 0 }));
+	CHECK((file_a(filled(108 * 512 + 0x3C84 + 172, 172, 0xAA), {}) == Left { {}, 199, 10 }));
+	const auto blank = file_a(filled(108 * 512 + 0x3C84 + 172, 10, ' '), {});
+	CHECK(std::get<0>(blank).size() == both.size() && std::get<1>(blank) == 200);
 	// a directory and songs of anything at all
 	for (uint32_t at = 14 * 512; at < 18 * 512; at += at % 512 < 24 ? 1 : 8)
 		for (uint8_t v : { 0, 80, 0xFF }) {

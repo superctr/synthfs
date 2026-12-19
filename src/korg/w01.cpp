@@ -46,6 +46,11 @@ bool named(const uint8_t *p)
 	return seen;
 }
 
+bool written(const uint8_t *p)
+{
+	return std::all_of(p, p + 10, [](uint8_t c) { return c < 128; });
+}
+
 // The control data ends with the address of every song's seventeen tracks and of the hundred patterns, in their order,
 // and the end: each the number of a block of sixteen bytes, the first one's where the steps start
 bool steps(const uint8_t *control, uint32_t &bytes)
@@ -135,13 +140,20 @@ void Floppy::list()
 		if (banks[0].at || banks[1].at) {
 			Bytes data[2];
 			std::vector<bool> there[2];
-			for (int k = 0; k < 2; k++)
+			for (int k = 0; k < 2; k++) {
 				for (uint32_t at = 0; at < w01::BANK; at += SECTOR) {
 					Bytes part = banks[k].at ? image.read(banks[k].at + at, SECTOR) : Bytes {};
 					there[k].push_back(!part.empty());
 					part.resize(SECTOR);
 					data[k].insert(data[k].end(), part.begin(), part.end());
 				}
+				// a place never saved to has the format's filler, and no bank
+				bool saved = false;
+				for (uint32_t n = 0; n < w01::COUNT; n++)
+					saved = saved || w01::written(&data[k][w01::PROGRAMS_AT + n * m.program]) || w01::written(&data[k][w01::COMBINATIONS_AT + n * m.combination]);
+				if (!saved || (!k && there[0][0] && memcmp(&data[0][0], w01::KEY, 5)))
+					there[k].assign(there[k].size(), false);
+			}
 			for (Bytes &k : data)
 				for (uint32_t p = 0; p < w01::COUNT; p++) {
 					uint8_t &v = k[w01::PROGRAMS_AT + p * m.program + NEGATED];
@@ -158,7 +170,10 @@ void Floppy::list()
 		if (s) {
 			const Bytes control = image.read(s, m.control);
 			Bytes sequence;
-			if (!control.empty())
+			bool saved = !control.empty();
+			for (uint32_t n = 0; saved && n < 10; n++)
+				saved = w01::written(&control[n * m.song + m.song_name]);
+			if (saved)
 				sequence = w01_songs(control.data(), [&](uint8_t *to, size_t n) { return image.read(s + STEPS_AT, to, n); });
 			whole = whole && !sequence.empty();
 			message.insert(message.end(), sequence.begin(), sequence.end());

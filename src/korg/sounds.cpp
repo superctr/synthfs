@@ -255,9 +255,12 @@ Bytes Sounds::w01_banks(const Bytes &a, const Bytes &b, const w01::There &there)
 		Bytes all;
 		for (uint32_t which = 0; which < 2; which++) {
 			const uint8_t *from = banks[which]->data() + k.at;
-			records(W01, k.kind, places[which], from, BANK, 0x30, [&](uint32_t n) { return read(which, k.at + n * k.size, k.size); });
+			records(W01, k.kind, places[which], from, BANK, 0x30, [&](uint32_t n) {
+				const bool ok = read(which, k.at + n * k.size, k.size) && w01::written(from + n * k.size);
+				whole = whole && ok;
+				return ok;
+			});
 			all.insert(all.end(), from, from + BANK * k.size);
-			whole = whole && read(which, k.at, BANK * k.size);
 		}
 		const Bytes m = message(W01, 0x30, k.function, { 0 }, all);
 		sounds.insert(sounds.end(), m.begin(), m.end());

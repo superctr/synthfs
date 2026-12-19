@@ -55,6 +55,7 @@ const Machine &machine_of(syfs_key format);
 
 //! A 01/W's records as it keeps them itself: a bank of 32 KB, alike in its memory, its cards and on its disks.
 namespace w01 {
+inline constexpr char KEY[] = "KORG!";                    //!< At the start of a bank, but of a disk's second.
 inline constexpr uint32_t BANK = 0x8000, COUNT = 100;       //!< A bank's bytes; its programs and its combinations.
 inline constexpr uint32_t KITS_AT = 0x34, KIT = 60 * 22, COMBINATIONS_AT = 0xA84, PROGRAMS_AT = 0x3C84;
 inline constexpr uint32_t STEPS_AT = 0x10, CONTROL_AT = 0x7270;  //!< A sequencer memory's.
@@ -66,6 +67,8 @@ Bytes global(const uint8_t *bank);
 Bytes kits(const uint8_t *bank);
 //! Whether a name is one the machine's panel can write, seen at all.
 bool named(const uint8_t *p);
+//! Whether a name is of the machine's characters, if only blanks: where nothing was saved a byte has its top bit set.
+bool written(const uint8_t *p);
 //! The bytes of steps the songs' control data says there are; false where its addresses are not in order.
 bool steps(const uint8_t *control, uint32_t &bytes);
 }
@@ -95,7 +98,8 @@ protected:
 	size_t kits(const Machine &m, const Place &p, const uint8_t *data, uint32_t count, uint32_t size, char first = 'A');
 	//! A 01/W's two banks, A and B, with their drum kits and global data.
 	/*!
-	 * \return The messages that fill a machine with them, or none where any of it was not read.
+	 * A record whose name is not written is left out.
+	 * \return The messages that fill a machine with them, or none where any of it was not read or left out.
 	 */
 	Bytes w01_banks(const Bytes &a, const Bytes &b, const w01::There &there = {});
 	//! A 01/W's songs from the control data as the machine keeps it, and the steps, which read gives n of.
