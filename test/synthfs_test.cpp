@@ -4223,6 +4223,7 @@ static void test_syx_jd990()
 struct Damage {
 	std::vector<uint32_t> missing, bad;  // sectors with no data, and whose checksum is wrong
 	uint32_t turn = 0;                   // cells each track starts later by
+	std::vector<uint32_t> headless {};   // sectors whose header's checksum is wrong
 };
 
 // a track's cells, sixteen a byte, as the file has them: the first cell the low bit of a byte
@@ -4311,7 +4312,7 @@ static Bytes hfe_of(const Bytes &image, uint32_t sides, uint32_t per_track, uint
 				t.mark(0xFE);
 				for (uint32_t v : { c, s, n + 1, code })
 					t.summed(uint8_t(v));
-				t.sum(), t.gap(22);
+				t.sum(has(d.headless, sector)), t.gap(22);
 				if (has(d.missing, sector))
 					continue;
 				t.mark(k % 2 ? 0xF8 : 0xFB);
@@ -4422,10 +4423,47 @@ static void test_hfe()
 		syfs_io to { &raw, nullptr, mem_write, 0 };
 		CHECK(!syfs_convert(&io, &to, SYFS_CONTAINER_RAW, why, sizeof why) && std::string(why) == "a sector is missing or damaged");
 	}
-	// what is left of another format past the end is not the disk's
-	Bytes beyond = hfe_of(fat, 2, 9, 2);
-	const Bytes other = hfe_of(Bytes(82 * 2 * 8 * 512), 2, 8, 2);
+	// headers that cannot be read in the last cylinder, on each of its sides: the disk is no shorter for it, and is not
+	// converted
 	{
+		for (uint32_t sides : { 1u, 2u }) {
+			const Bytes d(fat.begin(), fat.begin() + 368640 * sides);
+			const uint32_t first = uint32_t(d.size() / 512) - 9 * sides, last = first + 9 * sides - 1;
+			std::vector<uint32_t> all;
+			for (uint32_t k = first; k <= last; k++)
+				all.push_back(k);
+			for (const std::vector<uint32_t> &headless : { std::vector<uint32_t> { first, last - 8 }, { first + 8, last }, { first, first + 1, last, last - 1 },
+					std::vector<uint32_t>(all.begin(), all.end() - 1), all }) {
+				Bytes h = hfe_of(d, sides, 9, 2, { {}, {}, 0, headless });
+				syfs_io io = io_of(h), out;
+				syfs_image *fs = syfs_open(&io, nullptr, 0);
+				CHECK(fs && num(fs, SYFS_ROOT, SYFS_PROP_CONTAINER) == SYFS_CONTAINER_HFE && syfs_image_io(fs, &out) && out.size == d.size());
+				Bytes got(512);
+				for (uint32_t k : all)
+					CHECK((out.read(out.user, k * 512, got.data(), 512) == 512) == (std::find(headless.begin(), headless.end(), k) == headless.end()));
+				close_image(fs);
+				Bytes raw;
+				char why[128] = "";
+				syfs_io to { &raw, nullptr, mem_write, 0 };
+				CHECK(!syfs_convert(&io, &to, SYFS_CONTAINER_RAW, why, sizeof why) && std::string(why) == "a sector is missing or damaged");
+			}
+		}
+	}
+	// a disk of one side, its file's other side blank or not there
+	{
+		const Bytes one(fat.begin(), fat.begin() + 368640);
+		Bytes h = hfe_of(one, 1, 9, 2), raw;
+		for (uint8_t sides : { 1, 2 }) {
+			h[10] = sides;
+			raw.clear();
+			syfs_io io = io_of(h), to { &raw, nullptr, mem_write, 0 };
+			CHECK(syfs_convert(&io, &to, SYFS_CONTAINER_RAW, nullptr, 0) == one.size() && raw == one);
+		}
+	}
+	// what is left of another format past the end is not the disk's, though a sector of it be bad
+	for (bool bad : { false, true }) {
+		Bytes beyond = hfe_of(fat, 2, 9, 2);
+		const Bytes other = hfe_of(Bytes(82 * 2 * 8 * 512), 2, 8, 2, { {}, bad ? std::vector<uint32_t> { 3, 8 } : std::vector<uint32_t> {} });
 		const size_t from = beyond.size() / 512;
 		beyond.insert(beyond.end(), other.begin() + 1024, other.begin() + 1024 + 4 * (other.size() - 1024) / 82);
 		beyond[9] = 82;
@@ -4435,6 +4473,9 @@ static void test_hfe()
 		syfs_image *fs = syfs_open(&io, nullptr, 0);
 		CHECK(fs && syfs_image_io(fs, &out) && out.size == fat.size());
 		close_image(fs);
+		Bytes raw;
+		syfs_io to { &raw, nullptr, mem_write, 0 };
+		CHECK(syfs_convert(&io, &to, SYFS_CONTAINER_RAW, nullptr, 0) == fat.size() && raw == fat);
 	}
 	// the tracks are read once an open, whatever is asked of it then
 	{
@@ -4500,12 +4541,19 @@ static void test_hfe()
 		CHECK(refusal(with(11, encoding)) == "an HFE file whose tracks are not IBM MFM");
 	CHECK(refusal(with(10, 3)) == "an HFE file with no tracks" && refusal(with(9, 0)) == "an HFE file with no tracks");
 	CHECK(refusal(Bytes(good.begin(), good.begin() + 1024)) == "an HFE file with no sectors");
-	// cut short: the tracks that are there
-	Bytes cut(good.begin(), good.begin() + ptrdiff_t(good.size() / 2));
-	syfs_io cio = io_of(cut), out;
-	syfs_image *fs = syfs_open(&cio, nullptr, 0);
-	CHECK(fs && syfs_image_io(fs, &out) && out.size < fat.size() && out.size > fat.size() / 3 && format_of(fs) == SYFS_FORMAT_FAT);
-	close_image(fs);
+	// cut short, by half and by less than a cylinder: the disk's size is what the list says, what is there is read
+	Bytes cut;
+	for (size_t size : { good.size() / 2, good.size() - 20000 }) {
+		cut.assign(good.begin(), good.begin() + ptrdiff_t(size));
+		syfs_io cio = io_of(cut), out;
+		syfs_image *fs = syfs_open(&cio, nullptr, 0);
+		CHECK(fs && syfs_image_io(fs, &out) && out.size == fat.size() && format_of(fs) == SYFS_FORMAT_FAT);
+		Bytes got(300 * 512), raw;
+		CHECK(out.read(out.user, 0, got.data(), got.size()) == got.size() && !out.read(out.user, fat.size() - 512, got.data(), 512));
+		close_image(fs);
+		syfs_io to { &raw, nullptr, mem_write, 0 };
+		CHECK(!syfs_convert(&cio, &to, SYFS_CONTAINER_RAW, nullptr, 0));
+	}
 	// and anything at all in the header and the list, of a disk of four cylinders
 	cut = hfe_of(Bytes(fat.begin(), fat.begin() + 4 * 9216), 2, 9, 2);
 	for (size_t at = 8; at < 528; at += at == 25 ? 487 : 1)
@@ -5091,6 +5139,12 @@ static void test_korg_floppy()
 		songs[37] = 'B', songs[16] = 1, songs[77] = 101, join(songs, w01_steps);
 		CHECK(syx_of(fs, b) == of_device(korg_message(0x2B, 0x48, { 0, 2, 0 }, songs), 0x30));
 		close_image(fs);
+	}
+	// its last cylinder damaged, or the file cut short there, it is told all the same
+	{
+		Bytes h = hfe_of(disk, 2, 9, 2, { {}, {}, 0, { 1430, 1439 } }), cut(wrapped.begin(), wrapped.end() - 20000);
+		for (Bytes *d : { &h, &cut })
+			CHECK(kinds_of(*d, SYFS_FORMAT_KORG_01W, SYFS_MEDIUM_FLOPPY)[SYFS_TYPE_PROGRAM] == 200);
 	}
 	// a sector of bank A's that cannot be read: the combinations in it and what takes them all are not there
 	for (const auto &[sector, programs, combinations] : { std::tuple<uint32_t, size_t, size_t> { 36 + 6, 200, 195 }, { 108 + 63, 197, 200 }, { 36 + 40, 197, 200 } }) {

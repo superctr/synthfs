@@ -750,7 +750,10 @@ four times what its cells can hold, however many marks say that it starts there.
 
 **The geometry** is the sectors': the first number, the last and the size that most tracks have (9 of 512 bytes from 1
 on a 2DD disk, 18 on a 2HD one, 10 or 5 of 1024); as many sides as have such a track; and cylinders to the last with
-one, so that what another format left past the disk's end is not taken for it.
+one, so that what another format left past the disk's end is not taken for it.  A last cylinder that is damaged counts
+all the same: one with a sector that fits where the others' headers cannot be read, with headers of which none can, or
+that the file ends before.  Tracks whose sectors are all there, from the first number on but to another last, are
+another format's.  A last cylinder with no mark left on it cannot be told from one never formatted, and is not counted.
 
 **A sector missing** (no header, a header whose CRC does not hold, no data after it, another size) **or bad** (its data's
 CRC does not hold) is in its place and cannot be read, as a machine's drive gives none of it: what a format

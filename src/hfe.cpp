@@ -98,18 +98,27 @@ struct Sector {
 };
 using Sectors = std::map<uint8_t, Sector>;  // by the number in the header
 
+// one side of a cylinder
+struct Side {
+	std::vector<uint8_t> cells;
+	Sectors sectors;
+	bool lost = false;  // there is a sector on it whose header cannot be read
+};
+
 // Every sector whose header holds.  One with no data after it, or data whose checksum does not hold, is there and not
 // good; where a number comes twice the good one is kept, and the first of two.  Data is read until it comes to four
-// times what the cells can hold
-Sectors sectors_of(const std::vector<uint8_t> &cells)
+// times what the cells can hold.  A header whose checksum does not hold, or data after another sector's with no header of
+// its own, tells of one that is lost
+void decode(Side &side)
 {
-	Sectors out;
-	if (cells.empty())
-		return out;
-	const Track t(cells);
+	if (side.cells.empty())
+		return;
+	const Track t(side.cells);
+	Sectors &out = side.sectors;
 	uint64_t last = 0;
 	Sector *open = nullptr;
-	size_t opened = 0, left = 2 * cells.size();
+	size_t opened = 0, left = 2 * side.cells.size();
+	bool headed = true;
 	for (size_t at = 0; at < t.bits() + 48 + t.FARTHEST; at++) {
 		if (at % 8 == 0) {
 			// a sync that ends in this byte has the whole of the one before in it
@@ -127,14 +136,18 @@ Sectors sectors_of(const std::vector<uint8_t> &cells)
 		if (mark == ID_MARK && at < t.bits() + 48) {
 			uint8_t h[4];
 			open = nullptr;
-			if (t.bytes(mark_at + 16, mark, h, sizeof h) && h[3] <= SIZES) {
+			headed = t.bytes(mark_at + 16, mark, h, sizeof h);
+			side.lost = side.lost || !headed;
+			if (headed && h[3] <= SIZES) {
 				auto [s, added] = out.try_emplace(h[2], Sector { h[3], false, {} });
 				if (added || (!s->second.good && s->second.code == h[3]))
 					open = &s->second, opened = at;
 			}
-		} else if ((mark == DATA_MARK || mark == DELETED_MARK) && open) {
-			const size_t size = size_t(128) << open->code;
-			if (at - opened <= t.FARTHEST && size <= left) {
+		} else if (mark == DATA_MARK || mark == DELETED_MARK) {
+			side.lost = side.lost || (!headed && at < t.bits());
+			headed = false;
+			const size_t size = open ? size_t(128) << open->code : 0;
+			if (open && at - opened <= t.FARTHEST && size <= left) {
 				left -= size;
 				open->data.resize(size);
 				open->good = t.bytes(mark_at + 16, mark, open->data.data(), open->data.size());
@@ -142,14 +155,36 @@ Sectors sectors_of(const std::vector<uint8_t> &cells)
 			open = nullptr;
 		}
 	}
-	return out;
 }
 
 // a track's numbers and sizes: the first number, the last, the size code; the same on most of a disk
 struct Shape {
 	uint8_t first, last, code;
 	auto operator<=>(const Shape &) const = default;
+	// a sector of these on a track
+	const Sector *of(const Sectors &t, uint8_t number) const
+	{
+		const auto s = t.find(number);
+		return number >= first && number <= last && s != t.end() && s->second.code == code ? &s->second : nullptr;
+	}
 };
+
+Shape shape_of(const Sectors &t)
+{
+	return { t.begin()->first, t.rbegin()->first, t.begin()->second.code };
+}
+
+// Whether a track that is not of the disk's shape is of the disk all the same: it has a sector that fits, the others not
+// readable, or headers of which none is.  Where nothing on it is lost and its numbers run on from the disk's first,
+// another format left it
+bool damaged(const Side &side, const Shape &disk)
+{
+	const Sectors &t = side.sectors;
+	if (t.empty())
+		return side.lost;
+	const bool fits = std::any_of(t.begin(), t.end(), [&](const auto &s) { return disk.of(t, s.first); });
+	return fits && (side.lost || t.begin()->first > disk.first || size_t(t.rbegin()->first - t.begin()->first) + 1 != t.size());
+}
 
 }
 
@@ -172,44 +207,46 @@ std::shared_ptr<const Store> Hfe::over(const std::shared_ptr<const Store> &under
 		why = "an HFE file with no tracks";
 		return nullptr;
 	}
-	// the sides of a track as the list has it, its place and its length: cylinders may share one
-	struct Faces {
-		std::vector<uint8_t> cells[2];
-		Sectors sectors[2];
+	// a track as the list has it, by its place and its length: cylinders may share one
+	struct Cylinder {
+		Side side[2];
+		bool cut = false;  // the file ends before it does
 	};
-	std::map<std::pair<uint64_t, size_t>, Faces> read;
-	static const Sectors none;
-	std::vector<const Sectors *> tracks(size_t(cylinders) * 2, &none);
+	std::map<std::pair<uint64_t, size_t>, Cylinder> read;
+	static const Cylinder gone { {}, true };
+	std::vector<const Cylinder *> tracks(cylinders, &gone);
 	struct Found {
 		unsigned tracks = 0;
 		size_t longest = 0;  // the most cells of one, in bytes
 	};
 	std::map<Shape, Found> shapes;
-	for (unsigned c = 0; c < cylinders; c++) {
+	for (const Cylinder *&track : tracks) {
 		uint8_t e[4];
-		if (!under->read(list + 4 * c, e, sizeof e))
+		if (!under->read(list + 4 * uint64_t(&track - tracks.data()), e, sizeof e))
 			break;
 		// the two sides by turns, 256 bytes of each, the last of each shorter
 		const uint64_t at = le16(e) * BLOCK;
 		const size_t length = le16(e + 2) / 2;
 		const auto [found, added] = read.try_emplace({ at, length });
-		Faces &faces = found->second;
+		Cylinder &c = found->second;
+		track = &c;
 		for (size_t done = 0; added && done < length; done += SIDE) {
 			const size_t n = std::min(SIDE, length - done);
 			uint8_t part[SIDE];
 			for (unsigned s = 0; s < sides; s++)
 				if (under->read(at + 2 * done + s * SIDE, part, n))
-					faces.cells[s].insert(faces.cells[s].end(), part, part + n);
+					c.side[s].cells.insert(c.side[s].cells.end(), part, part + n);
+				else
+					c.cut = c.cut || done + n < length;
 		}
-		for (unsigned s = 0; s < sides; s++) {
+		for (Side &side : c.side) {
 			if (added)
-				faces.sectors[s] = sectors_of(faces.cells[s]);
-			const Sectors &t = *(tracks[2 * c + s] = &faces.sectors[s]);
-			if (t.empty())
+				decode(side);
+			if (side.sectors.empty())
 				continue;
-			Found &f = shapes[{ t.begin()->first, t.rbegin()->first, t.begin()->second.code }];
+			Found &f = shapes[shape_of(side.sectors)];
 			f.tracks++;
-			f.longest = std::max(f.longest, faces.cells[s].size());
+			f.longest = std::max(f.longest, side.cells.size());
 		}
 	}
 	if (shapes.empty()) {
@@ -224,13 +261,15 @@ std::shared_ptr<const Store> Hfe::over(const std::shared_ptr<const Store> &under
 		why = "an HFE file whose tracks cannot hold the sectors they number";
 		return nullptr;
 	}
-	// the disk ends with the last cylinder that is like the most: what is left of another format past it is not its
-	unsigned used = 0, faces = 1;
-	for (size_t k = 0; k < tracks.size(); k++) {
-		const Sectors &t = *tracks[k];
-		if (!t.empty() && Shape { t.begin()->first, t.rbegin()->first, t.begin()->second.code } == shape)
-			used = unsigned(k / 2 + 1), faces = std::max(faces, unsigned(k % 2 + 1));
-	}
+	// The disk ends with the last cylinder that is like the most, or would be were it whole: what is left of another
+	// format past it is not its
+	auto whole = [&](const Side &side) { return !side.sectors.empty() && shape_of(side.sectors) == shape; };
+	const unsigned faces = std::any_of(tracks.begin(), tracks.end(), [&](const Cylinder *c) { return whole(c->side[1]); }) ? 2 : 1;
+	uint32_t used = 0;
+	for (uint32_t k = 0; k < cylinders; k++)
+		for (unsigned s = 0; s < faces; s++)
+			if (const Side &side = tracks[k]->side[s]; whole(side) || damaged(side, shape) || tracks[k]->cut)
+				used = k + 1;
 	std::shared_ptr<Hfe> disk(new Hfe);
 	disk->sector_ = uint32_t(128) << shape.code;
 	const uint32_t total = used * faces * per_track;
@@ -238,12 +277,11 @@ std::shared_ptr<const Store> Hfe::over(const std::shared_ptr<const Store> &under
 	disk->good_.assign(total, false);
 	for (uint32_t k = 0; k < total; k++) {
 		const uint32_t track = k / per_track;
-		const Sectors &t = *tracks[track / faces * 2 + track % faces];
-		const auto s = t.find(uint8_t(shape.first + k % per_track));
-		if (s == t.end() || !s->second.good || s->second.code != shape.code)
+		const Sector *s = shape.of(tracks[track / faces]->side[track % faces].sectors, uint8_t(shape.first + k % per_track));
+		if (!s || !s->good)
 			continue;
 		disk->good_[k] = true;
-		std::copy(s->second.data.begin(), s->second.data.end(), disk->data_.begin() + ptrdiff_t(size_t(k) * disk->sector_));
+		std::copy(s->data.begin(), s->data.end(), disk->data_.begin() + ptrdiff_t(size_t(k) * disk->sector_));
 	}
 	return disk;
 }
