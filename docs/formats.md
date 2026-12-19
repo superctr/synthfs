@@ -937,10 +937,16 @@ Many waves start after their loop's start (every single-cycle one does, half a c
 it plays, the words from the start and then the loop whole.  A zone's tune is in its sample's `rate`.
 
 Checked on 51 of the M1's and seven of the 01/W's: a looped wave's pitch at its zone's key is that key's, the median
-over a card's within 3 cents on all but two of the cards of pitched sounds (7 and 10 cents), and a loop's join steps
-no more than the wave does elsewhere, but for the waves that have such steps themselves (single cycles of a square or
-saw) and a few loops of seven cards.  The machine itself has limits these images may pass (70 zones, 100 waves and 50
-multisounds on an M1): such a card lists here all the same.
+over a card's within 3 cents on all but two of the cards of pitched sounds (7 and 10 cents).  On the 01/W's, the word
+at a loop's end and the one after repeat the loop's first two on every looped wave of six cards (1056) and 99 of the
+seventh's 103, so the loop joins where it is read to.  The M1's cards have no such words; of their 1070 looped waves
+56 step further at the join than 1.2 times the most they do elsewhere.  44 of these are single cycles of a wave that has
+such a step itself, the start of one being the end of the one before.  The other twelve, on six of the TSD cards, are
+loops of 10 to 235 words whose length is the period of the zone's key, or two or four of them, within 2.5 %: the step
+is the cards' own.
+
+Three loops of one 01/W card are of only 2 and 4 words; they are given as the card has them.  The M1 itself has limits these images may pass (70 zones, 100 waves and 50 multisounds): such a card
+lists here all the same.
 
 ## Korg exclusive messages
 
