@@ -79,7 +79,9 @@ A node's `exports` property names what else it can be read as.  `syfs_read` with
 - `SYFS_AS_SYX`: Roland Data Sets, by the model's parameter address map ([maps.md](maps.md)).  Available for an
   S-760's or S-770's performances, patches, partials and samples; a board's or DATA card's JV-1080 patches and rhythm
   sets; a JV-1080's or JV-2080's battery memory's; an SRX board's or `.SVD` file's XV-5080 or XV-3080 ones.  An M1's
-  or 01/W's programs and combinations are Korg's dumps to the edit buffer, its songs and global data whole dumps.
+  or 01/W's programs and combinations are Korg's dumps to the edit buffer, its songs and global data and
+  a 01/W's drum kits whole dumps.  A 01/W floppy's `File A` or `File B` reads as the whole dumps that fill a machine with
+  it (`synthfs export disk.hfe -t syx -o a.syx "File A"`).
 
 A file of such messages (`.syx`) opens as an image whose nodes are what it holds whole.  A battery memory dump says
 nothing about itself, so it is opened with `syfs_open_as` and its model.

@@ -21,7 +21,7 @@ add_library(synthfs STATIC src/synthfs.cpp src/image.cpp src/store.cpp src/vhd.c
 	src/roland/s700.cpp src/roland/s700_floppy.cpp src/roland/s700_format.cpp src/roland/s550.cpp src/roland/wave.cpp src/roland/syx.cpp src/roland/svd.cpp
 	src/akai/s1000.cpp src/akai/s900.cpp
 	src/emu/emu.cpp
-	src/korg/pcm.cpp src/korg/sounds.cpp src/korg/memory.cpp)
+	src/korg/pcm.cpp src/korg/sounds.cpp src/korg/memory.cpp src/korg/w01.cpp)
 target_include_directories(synthfs PUBLIC include)
 target_compile_options(synthfs PRIVATE ${SYNTHFS_WARNINGS})
 

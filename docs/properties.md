@@ -30,7 +30,7 @@ patches may use one partial, two partials one sample.
 | type | in |
 |---|---|
 | `partition` | AKAI: a partition, named A to Z |
-| `volume` | S-760/S-770 and AKAI (an S1000/S3000 floppy is one) |
+| `volume` | S-760/S-770 and AKAI (an S1000/S3000 floppy is one); a Korg 01/W's floppy: each of its files, "File A" and "File B" |
 | `performance`, `partial` | S-760/S-770 |
 | `patch` | S-760/S-770 and S-550; a board's or card's, under its bank |
 | `sample` | S-760/S-770 and AKAI; a board's or card's wave's split, under the wave |
@@ -38,7 +38,7 @@ patches may use one partial, two partials one sample.
 | `multi` | AKAI S3000: a multi, its parts' programs |
 | `other` | AKAI: a file of another type (drum inputs, effects, cue or take list, an operating system) |
 | `area`, `tone` | S-550: an area, a disk's worth of patches and tones; a tone, a wave and its settings |
-| `directory`, `file` | ISO 9660: a directory holding audio files, a WAV or AIFF file; FAT: any |
+| `directory`, `file` | ISO 9660: a directory holding audio files, a WAV or AIFF file; FAT: any; a Korg 01/W's floppy: a file's MIDI data |
 | `combination` | Korg: a combination of programs, under its bank |
 | `drum-kit` | Korg: a drum kit, under its bank; unnamed on the machines, so named as they number it ("Drum Kit A1") |
 | `song` | Korg: one of the sequencer's ten songs |
@@ -112,10 +112,10 @@ What `syfs_read` gives of a node, by the names `exports` lists.
 
 | name | of | |
 |---|---|---|
-| `raw` | a track: an audio track's sectors, a data track's user data; a FAT's or CD-ROM's file; an AKAI program, sample, multi or file of another type | the file's bytes as its volume keeps them, as far as its chain reads |
+| `raw` | a track: an audio track's sectors, a data track's user data; a FAT's or CD-ROM's file; a Korg 01/W's floppy's MIDI data; an AKAI program, sample, multi or file of another type | the file's bytes as its volume keeps them, as far as its chain reads |
 | `wav` | a node with a wave | a WAV file of 16-bit values, the channels as stored, with a `smpl` chunk for the original key and the loop where the sample has either; zeros where the wave is cut short in the image |
 | `s16` | a node with a wave | the values alone, in the host's byte order |
-| `syx` | an S-760/S-770 disk's or floppy's performance, patch, partial or sample; a board's patch or rhythm set of the JV-880's or the JV-1080's shape, its patch of the JD-990's, an SRX board's of an XV-3080's or XV-5080's bank; a JV-880's, JV-1080's or JD-990's DATA card's or battery memory's performance, patch or rhythm set, a JV-2080's battery memory's (a JD-990's memory's patch where its program ROM follows it), an XV-5080's, XV-3080's or Fantom's battery memory's or `.SVD` file's, the file alone or on a FAT volume; an entry of a system exclusive file; Korg's program or combination as the edit buffer's dump, and what its machine dumps whole, the global data, the bank of songs, a 01/W's of drum kits (`formats.md`, "Korg exclusive messages") | its parameters as Roland Data Sets by its model's address map (`maps.md`, `formats.md`), or as Korg's own dumps, ready to send or to keep as a `.syx` file |
+| `syx` | an S-760/S-770 disk's or floppy's performance, patch, partial or sample; a board's patch or rhythm set of the JV-880's or the JV-1080's shape, its patch of the JD-990's, an SRX board's of an XV-3080's or XV-5080's bank; a JV-880's, JV-1080's or JD-990's DATA card's or battery memory's performance, patch or rhythm set, a JV-2080's battery memory's (a JD-990's memory's patch where its program ROM follows it), an XV-5080's, XV-3080's or Fantom's battery memory's or `.SVD` file's, the file alone or on a FAT volume; an entry of a system exclusive file; Korg's program or combination as the edit buffer's dump, and what its machine dumps whole, the global data, the bank of songs, a 01/W's of drum kits, a 01/W's floppy's volume with all its dumps (`formats.md`, "Korg exclusive messages") | its parameters as Roland Data Sets by its model's address map (`maps.md`, `formats.md`), or as Korg's own dumps, ready to send or to keep as a `.syx` file |
 
 Not yet: an S-760/S-770 or S-550 record's bytes; a board's patch of an SRX's Global and Fantom-S banks, or an S-550's, as system exclusive.
 

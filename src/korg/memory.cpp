@@ -7,6 +7,14 @@
 
 namespace syfs::korg {
 
+namespace w01 {
+namespace {
+constexpr char KEY[] = "KORG!", SYSTEM[] = "X-011 1990";
+constexpr uint8_t SONGS = 0x10, INTERNAL = 0xFF;
+constexpr uint32_t FIRST_STEP = 0x1120;  // the block the machine counts the steps' first as
+}
+}
+
 namespace {
 
 constexpr uint64_t HALF = 0x8000, MEMORY = 0x10000;
@@ -22,11 +30,6 @@ constexpr uint32_t MEMORY_KITS = 0x1C0A, MEMORY_CONTROL = 0x4630, MEMORY_STEPS =
 struct Layout { uint32_t count, combinations, programs; };
 constexpr Layout LAYOUTS[] = { { 100, 0x97B0, 0xC820 }, { 50, 0xCBD0, 0xE408 } };
 }
-namespace w01 {
-constexpr char KEY[] = "KORG!", SYSTEM[] = "X-011 1990";
-constexpr uint8_t SONGS = 0x10, INTERNAL = 0xFF;
-constexpr uint32_t KITS_AT = 0x34, KIT = 60 * 22, COMBINATIONS_AT = 0xA84, PROGRAMS_AT = 0x3C84, CONTROL_AT = 0x7270;
-}
 
 // a 01/W's bank of 32 KB: the byte of its header that says what it has
 bool w01_bank(const uint8_t *h, uint8_t &kind)
@@ -41,25 +44,13 @@ bool card_bank(const uint8_t *h)
 	return w01_bank(h, kind) && !(kind & ~(w01::SONGS | 1));
 }
 
-// ten characters of the machines' set, one at least to be seen
-bool named(const uint8_t *p)
-{
-	bool seen = false;
-	for (int c = 0; c < 10; c++) {
-		if (p[c] > 127 || (p[c] && p[c] < 32))
-			return false;
-		seen = seen || p[c] > 32;
-	}
-	return seen;
-}
-
 // whether an M1's memory has its records in a layout: every program and combination named, its first parameter in range
 bool m1_layout(const uint8_t *mem, const m1::Layout &l)
 {
 	const Machine &m = machine_of(SYFS_FORMAT_KORG_M1);
 	for (uint32_t k = 0; k < l.count; k++) {
 		const uint8_t *c = mem + l.combinations + k * m.combination, *p = mem + l.programs + k * m.program;
-		if (!named(c) || c[10] > 4 || !named(p) || p[10] > 2)
+		if (!w01::named(c) || c[10] > 4 || !w01::named(p) || p[10] > 2)
 			return false;
 	}
 	return true;
@@ -87,6 +78,30 @@ bool w01_memory(const Bytes &mem)
 	uint8_t a, b;
 	return mem.size() == MEMORY && w01_bank(lane(mem, 0).data(), a) && w01_bank(lane(mem, 1).data(), b)
 		&& a == w01::INTERNAL && b == w01::INTERNAL;
+}
+
+// The 01/W's sequencer memory, out of every second byte where the image has twice its size: songs named, their tempos
+// and beats in range, and the steps from the second block on within it.  Empty where it is none
+Bytes w01_sequencer(const Image &im)
+{
+	if (im.size() != HALF && im.size() != 2 * HALF)
+		return {};
+	Bytes mem = im.read(0, size_t(im.size()));
+	if (mem.size() == 2 * HALF)
+		mem = lane(mem, 0);
+	if (mem.empty())
+		return {};
+	const Machine &m = machine_of(SYFS_FORMAT_KORG_01W);
+	const uint8_t *c = &mem[w01::CONTROL_AT];
+	uint32_t size;
+	if (!w01::steps(c, size) || le16(c + 2920) != w01::FIRST_STEP || size > w01::CONTROL_AT - w01::STEPS_AT)
+		return {};
+	for (uint32_t k = 0; k < 10; k++) {
+		const uint8_t *s = c + k * m.song, beat = s[32] & 0x7F;
+		if (!w01::named(s + m.song_name) || s[33] < 40 || s[33] > 240 || beat < 0x10 || beat > 0x3F)
+			return {};
+	}
+	return mem;
 }
 
 // An M1's card's global data and drum kits as they are dumped.  A kit's key there is its sound's number (its top bit
@@ -162,24 +177,37 @@ void MemoryCard::list()
 	}
 	card_songs_ = true;
 	static constexpr Place places[2] = { { "C", 0 }, { "D", 1 } };
+	Bytes drums;
+	uint32_t halves = 0, first = 0;
 	for (size_t half = 0; half < card.size() / HALF; half++) {
 		const uint8_t *b = &card[half * HALF];
 		if (!card_bank(b))
 			continue;
 		if (b[5] & w01::SONGS) {
-			songs(m, b + w01::CONTROL_AT, nullptr, 0, 0x30, 0);
+			w01_songs(b + w01::CONTROL_AT, [&](uint8_t *to, size_t n) {
+				return n <= w01::CONTROL_AT - w01::STEPS_AT && std::copy_n(b + w01::STEPS_AT, n, to);
+			});
 			continue;
 		}
 		records(m, SYFS_TYPE_COMBINATION, places[half], b + w01::COMBINATIONS_AT, BANK);
 		records(m, SYFS_TYPE_PROGRAM, places[half], b + w01::PROGRAMS_AT, BANK);
-		kits(m, places[half], b + w01::KITS_AT, m.kits, w01::KIT);
+		const Bytes k = w01::kits(b);
+		drums.insert(drums.end(), k.begin(), k.end());
+		first = halves++ ? first : uint32_t(half);
 	}
+	// the four of two banks read as a dump; two do not fill one
+	if (halves == 2)
+		drums_w01(drums.data(), 0x30, 0, 'C');
+	else if (halves)
+		kits(m, places[first], drums.data(), m.kits, m.kit);
 }
 
 // ---- battery memories
 
 syfs_key Memory::probe(const Image &im)
 {
+	if (!w01_sequencer(im).empty())
+		return SYFS_FORMAT_KORG_01W;
 	if (im.size() != MEMORY)
 		return SYFS_NONE;
 	const Bytes mem = im.read(0, MEMORY);
@@ -188,7 +216,7 @@ syfs_key Memory::probe(const Image &im)
 
 bool Memory::fits(const syfs_io &io, syfs_key format)
 {
-	return io.size == MEMORY && probe(Image(io)) == format;
+	return probe(Image(io)) == format;
 }
 
 std::unique_ptr<Medium> Memory::open(const syfs_io &io, syfs_key format)
@@ -199,17 +227,15 @@ std::unique_ptr<Medium> Memory::open(const syfs_io &io, syfs_key format)
 void Memory::list()
 {
 	const Machine &m = machine_of(format);
+	if (const Bytes sequencer = w01_sequencer(image); !sequencer.empty() && format == SYFS_FORMAT_KORG_01W) {
+		w01_songs(&sequencer[w01::CONTROL_AT], [&](uint8_t *to, size_t n) { return std::copy_n(&sequencer[w01::STEPS_AT], n, to); });
+		return;
+	}
 	const Bytes mem = image.read(0, MEMORY);
 	if (mem.empty())
 		return;
 	if (format == SYFS_FORMAT_KORG_01W) {
-		static constexpr Place places[2] = { { "A", 0 }, { "B", 1 } };
-		const Bytes banks[2] = { lane(mem, 0), lane(mem, 1) };
-		for (syfs_key kind : { SYFS_TYPE_COMBINATION, SYFS_TYPE_PROGRAM })
-			for (int b = 0; b < 2; b++)
-				records(m, kind, places[b], &banks[b][kind == SYFS_TYPE_PROGRAM ? w01::PROGRAMS_AT : w01::COMBINATIONS_AT], BANK);
-		for (int b = 0; b < 2; b++)
-			kits(m, places[b], &banks[b][w01::KITS_AT], m.kits, w01::KIT);
+		w01_banks(lane(mem, 0), lane(mem, 1));
 		return;
 	}
 	const m1::Layout *l = m1_layout_of(mem);

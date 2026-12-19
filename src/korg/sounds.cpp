@@ -158,69 +158,156 @@ std::string name_of(const uint8_t *p)
 
 size_t Sounds::bank(const Machine &m, std::string_view name, std::string_view t)
 {
-	const size_t b = add(SYFS_TYPE_BANK, m.format, banks_++, syfs::NONE, name, 0, 0);
+	const size_t b = place(m, SYFS_TYPE_BANK, banks_++, name, 0, 0x30, {});
 	tag(b, t);
-	records_.push_back({ &m, {}, 0x30, {} });
 	return b;
 }
 
-void Sounds::records(const Machine &m, syfs_key kind, const Place &p, const uint8_t *data, uint32_t count, uint8_t device)
+size_t Sounds::place(const Machine &m, syfs_key kind, uint32_t number, std::string_view name, uint64_t bytes, uint8_t device, const Bytes &message)
+{
+	records_.push_back({ &m, {}, device, message, scope_ });
+	return add(kind, m.format, number, under_, name, bytes, 0);
+}
+
+void Sounds::records(const Machine &m, syfs_key kind, const Place &p, const uint8_t *data, uint32_t count, uint8_t device,
+	const std::function<bool(uint32_t)> &there)
 {
 	const uint32_t size = kind == SYFS_TYPE_PROGRAM ? m.program : m.combination;
 	const size_t parent = bank(m, title_of(kind), p.tag);
 	for (uint32_t k = 0; k < count; k++, data += size) {
+		if (there && !there(k))
+			continue;
 		const size_t i = add(kind, m.format, k, parent, name_of(data), size, 0);
-		records_.push_back({ &m, Bytes(data, data + size), device, {} });
+		records_.push_back({ &m, Bytes(data, data + size), device, {}, scope_ });
 		if (kind == SYFS_TYPE_PROGRAM && p.bank != NO_BANK)
-			programs_.emplace_back(key(m, p.bank, k), i);
+			programs_.emplace_back(key(m, scope_, p.bank, k), i);
 	}
 }
 
-size_t Sounds::kits(const Machine &m, const Place &p, const uint8_t *data, uint32_t count, uint32_t size)
+size_t Sounds::kits(const Machine &m, const Place &p, const uint8_t *data, uint32_t count, uint32_t size, char first)
 {
 	const size_t parent = bank(m, "Drum Kits", p.tag);
 	for (uint32_t k = 0; k < count; k++, data += size) {
 		// as the machines' displays number them: an M1's 1 to 4, a 01/W's A1 to D2 by its bank
-		const std::string letter = m.banks == 1 ? "" : *p.tag ? p.tag : std::string(1, char('A' + k / m.kits));
+		const std::string letter = m.banks == 1 ? "" : *p.tag ? p.tag : std::string(1, char(first + k / m.kits));
 		const size_t i = add(SYFS_TYPE_DRUM_KIT, m.format, k, parent, "Drum Kit " + letter + std::to_string(k % m.kits + 1), size, 0);
-		records_.push_back({ &m, Bytes(data, data + size), 0x30, {} });
-		kits_.emplace_back(key(m, p.bank + k / m.kits, k % m.kits), i);
+		records_.push_back({ &m, Bytes(data, data + size), 0x30, {}, scope_ });
+		kits_.emplace_back(key(m, scope_, p.bank + k / m.kits, k % m.kits), i);
 	}
 	return parent;
 }
 
-void Sounds::songs(const Machine &m, const uint8_t *control, const uint8_t *data, size_t size, uint8_t device, uint8_t flag)
+size_t Sounds::songs(const Machine &m, const uint8_t *control, const uint8_t *data, size_t size, uint8_t device, uint8_t flag)
 {
 	const size_t parent = bank(m, "Songs", "");
 	for (uint32_t k = 0; k < SONGS; k++) {
 		const uint8_t *song = control + k * m.song;
 		add(SYFS_TYPE_SONG, m.format, k, parent, name_of(song + m.song_name), m.song, 0);
-		records_.push_back({ &m, Bytes(song, song + m.song), device, {} });
+		records_.push_back({ &m, Bytes(song, song + m.song), device, {}, scope_ });
 	}
 	if (!data)
-		return;
+		return parent;
 	Bytes all(control, control + m.control);
 	all.insert(all.end(), data, data + size);
 	const size_t units = size / m.step;
-	message(parent, m, device, SEQUENCE, { flag, uint8_t(units & 127), uint8_t(units >> 7 & 127) }, all);
+	records_[parent].message = message(m, device, SEQUENCE, { flag, uint8_t(units & 127), uint8_t(units >> 7 & 127) }, all);
+	return parent;
 }
 
 void Sounds::global_m1(const uint8_t *data, const Place &p, uint8_t device, uint8_t flag)
 {
-	const size_t i = add(SYFS_TYPE_SYSTEM, M1.format, 0, syfs::NONE, "Global", GLOBAL + M1.kits * M1.kit, 0);
-	records_.push_back({ &M1, {}, device, {} });
-	message(i, M1, device, GLOBALS, { flag }, Bytes(data, data + GLOBAL + M1.kits * M1.kit));
+	const uint32_t size = GLOBAL + M1.kits * M1.kit;
+	place(M1, SYFS_TYPE_SYSTEM, 0, "Global", size, device, message(M1, device, GLOBALS, { flag }, Bytes(data, data + size)));
 	kits(M1, p, data + GLOBAL, M1.kits, M1.kit);
 }
 
-void Sounds::message(size_t i, const Machine &m, uint8_t device, uint8_t function, const Bytes &before, const Bytes &data)
+Bytes Sounds::w01_banks(const Bytes &a, const Bytes &b, const w01::There &there)
 {
-	Bytes &out = records_[i].message;
-	out = { EXCLUSIVE, KORG, device, m.id, function };
+	static constexpr Place places[2] = { { "A", 0 }, { "B", 1 } };
+	const Bytes *const banks[2] = { &a, &b };
+	auto read = [&](uint32_t which, uint32_t at, uint32_t count) { return !there || there(which, at, count); };
+	Bytes sounds;
+	bool whole = true;
+	struct { syfs_key kind; uint32_t at, size; uint8_t function; } const kinds[2] = {
+		{ SYFS_TYPE_COMBINATION, w01::COMBINATIONS_AT, W01.combination, COMBINATIONS },
+		{ SYFS_TYPE_PROGRAM, w01::PROGRAMS_AT, W01.program, PROGRAMS },
+	};
+	for (const auto &k : kinds) {
+		Bytes all;
+		for (uint32_t which = 0; which < 2; which++) {
+			const uint8_t *from = banks[which]->data() + k.at;
+			records(W01, k.kind, places[which], from, BANK, 0x30, [&](uint32_t n) { return read(which, k.at + n * k.size, k.size); });
+			all.insert(all.end(), from, from + BANK * k.size);
+			whole = whole && read(which, k.at, BANK * k.size);
+		}
+		const Bytes m = message(W01, 0x30, k.function, { 0 }, all);
+		sounds.insert(sounds.end(), m.begin(), m.end());
+	}
+	Bytes before;
+	if (read(0, w01::KITS_AT, 2 * w01::KIT) && read(1, w01::KITS_AT, 2 * w01::KIT)) {
+		Bytes all = w01::kits(a.data());
+		const Bytes second = w01::kits(b.data());
+		all.insert(all.end(), second.begin(), second.end());
+		const size_t i = kits(W01, { "", 0 }, all.data(), 2 * W01.kits, W01.kit);
+		before = records_[i].message = message(W01, 0x30, DRUMS, { 0 }, all);
+	} else
+		whole = false;
+	if (read(0, 0, w01::KITS_AT)) {
+		const Bytes m = message(W01, 0x30, GLOBALS, { 0 }, w01::global(a.data()));
+		place(W01, SYFS_TYPE_SYSTEM, 0, "Global", GLOBAL, 0x30, m);
+		before.insert(before.begin(), m.begin(), m.end());
+	} else
+		whole = false;
+	before.insert(before.end(), sounds.begin(), sounds.end());
+	return whole ? before : Bytes {};
+}
+
+Bytes Sounds::w01_songs(const uint8_t *control, const std::function<bool(uint8_t *to, size_t n)> &read)
+{
+	constexpr uint32_t UNITS = 0x3FFF;  // what the dump counts to
+	uint32_t size = 0;
+	const bool ordered = w01::steps(control, size) && size / W01.step <= UNITS;
+	Bytes data(ordered ? size + 1 : 1);
+	const bool whole = ordered && read(data.data(), size);
+	return records_[songs(W01, control, whole ? data.data() : nullptr, size, 0x30, 0)].message;
+}
+
+void Sounds::all_data(const Machine &m, const Bytes &d, uint32_t count, size_t steps, uint8_t device, uint8_t flag)
+{
+	const bool m1 = &m == &M1;
+	const uint32_t kit_bytes = m.banks * m.kits * m.kit, each = count / m.banks;
+	const Place places[2] = { m1 ? flag & 1 ? Place { "C", 1 } : Place { "I", 0 } : Place { "A", 0 }, { "B", 1 } };
+	const uint8_t *p = d.data();
+	if (m1)
+		global_m1(p, places[0], device, flag);
+	else {
+		place(m, SYFS_TYPE_SYSTEM, 0, "Global", GLOBAL, device, message(m, device, GLOBALS, { flag }, Bytes(p, p + GLOBAL)));
+		drums_w01(p + GLOBAL, device, flag);
+	}
+	p += GLOBAL + kit_bytes;
+	for (syfs_key kind : { SYFS_TYPE_COMBINATION, SYFS_TYPE_PROGRAM })
+		for (uint32_t b = 0; b < m.banks; b++) {
+			records(m, kind, places[b], p, each, device);
+			p += size_t(each) * (kind == SYFS_TYPE_PROGRAM ? m.program : m.combination);
+		}
+	if (d.size() == size_t(p - d.data()) + m.control + steps)
+		songs(m, p, p + m.control, steps, device, uint8_t(flag & 1));
+}
+
+void Sounds::drums_w01(const uint8_t *data, uint8_t device, uint8_t flag, char first)
+{
+	const size_t b = kits(W01, { "", 0 }, data, W01.banks * W01.kits, W01.kit, first);
+	records_[b].message = message(W01, device, DRUMS, { flag }, Bytes(data, data + W01.banks * W01.kits * W01.kit));
+}
+
+Bytes Sounds::message(const Machine &m, uint8_t device, uint8_t function, const Bytes &before, const Bytes &data)
+{
+	Bytes out { EXCLUSIVE, KORG, device, m.id, function };
 	out.insert(out.end(), before.begin(), before.end());
 	const Bytes packed = pack(data);
 	out.insert(out.end(), packed.begin(), packed.end());
 	out.push_back(END);
+	return out;
 }
 
 size_t Sounds::find(const std::vector<std::pair<uint32_t, size_t>> &v, uint32_t key)
@@ -241,7 +328,7 @@ std::vector<size_t> Sounds::refs(size_t i) const
 		if (e != syfs::NONE && std::find(out.begin(), out.end(), e) == out.end())
 			out.push_back(e);
 	};
-	auto program = [&](uint8_t n) { use(find(programs_, key(*r.machine, n / BANK, n % BANK))); };
+	auto program = [&](uint8_t n) { use(find(programs_, key(*r.machine, r.scope, n / BANK, n % BANK))); };
 	if (r.data.empty())
 		return out;
 	const Machine &m = *r.machine;
@@ -260,7 +347,7 @@ std::vector<size_t> Sounds::refs(size_t i) const
 		// its bank's kit of that number
 		for (const auto &[k, e] : programs_)
 			if (e == i)
-				use(find(kits_, key(m, k >> 8 & 255, r.data[12])));
+				use(find(kits_, key(m, r.scope, k >> 8 & 255, r.data[12])));
 	}
 	return out;
 }
@@ -337,17 +424,6 @@ void Syx::list()
 			for (uint32_t b = 0; b < m.banks; b++)
 				records(m, kind, places[b], p + size_t(b) * each * (kind == SYFS_TYPE_PROGRAM ? m.program : m.combination), each, msg.device);
 		};
-		auto drums = [&](const uint8_t *p) {
-			const size_t b = kits(m, { "", 0 }, p, m.banks * m.kits, m.kit);
-			message(b, m, msg.device, DRUMS, { flag }, Bytes(p, p + m.banks * m.kits * m.kit));
-		};
-		auto global = [&](const uint8_t *p) {
-			if (m1)
-				return global_m1(p, places[0], msg.device, flag);
-			const size_t i = add(SYFS_TYPE_SYSTEM, m.format, 0, syfs::NONE, "Global", GLOBAL, 0);
-			records_.push_back({ &m, {}, msg.device, {} });
-			message(i, m, msg.device, GLOBALS, { flag }, Bytes(p, p + GLOBAL));
-		};
 		const uint32_t kit_bytes = m.banks * m.kits * m.kit;
 		if (msg.function == PROGRAMS || msg.function == COMBINATIONS) {
 			const uint32_t size = msg.function == PROGRAMS ? m.program : m.combination;
@@ -357,23 +433,16 @@ void Syx::list()
 		} else if (msg.function == SEQUENCE && d.size() == m.control + steps) {
 			songs(m, d.data(), d.data() + m.control, steps, msg.device, flag);
 		} else if (msg.function == GLOBALS && d.size() == GLOBAL + (m1 ? kit_bytes : 0)) {
-			global(d.data());
+			if (m1)
+				global_m1(d.data(), places[0], msg.device, flag);
+			else
+				place(m, SYFS_TYPE_SYSTEM, 0, "Global", GLOBAL, msg.device, message(m, msg.device, GLOBALS, { flag }, d));
 		} else if (msg.function == DRUMS && !m1 && d.size() == kit_bytes) {
-			drums(d.data());
+			drums_w01(d.data(), msg.device, flag);
 		} else if (msg.function == ALL) {
-			for (uint32_t count : { BANK * m.banks, m1 ? HALF : 0 }) {
-				if (!count || d.size() != GLOBAL + kit_bytes + size_t(count) * (m.combination + m.program) + m.control + steps)
-					continue;
-				const uint8_t *p = d.data();
-				global(p);
-				if (!m1)
-					drums(p + GLOBAL);
-				p += GLOBAL + kit_bytes;
-				take(SYFS_TYPE_COMBINATION, p, count);
-				take(SYFS_TYPE_PROGRAM, p += size_t(count) * m.combination, count);
-				p += size_t(count) * m.program;
-				songs(m, p, p + m.control, steps, msg.device, uint8_t(flag & 1));
-			}
+			for (uint32_t count : { BANK * m.banks, m1 ? HALF : 0 })
+				if (count && d.size() == GLOBAL + kit_bytes + size_t(count) * (m.combination + m.program) + m.control + steps)
+					all_data(m, d, count, steps, msg.device, flag);
 		}
 	});
 	for (const auto &[what, s] : singles) {

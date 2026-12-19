@@ -22,6 +22,7 @@ Images synthfs can open and list:
 - **Roland system exclusive** files (`.syx`)
 - **Korg M1 and 01/W** PCM cards (also `.m1` files), with multisounds, drum sounds and their waves
 - **Korg M1 and 01/W** memory cards and battery memory dumps: programs, combinations, drum kits and songs
+- **Korg 01/W** floppies: the same of both files, and MIDI data files
 - **Korg M1 and 01/W system exclusive** files (`.syx`, or in a `.mid`)
 - **AKAI S900, S1000, S3000**: S1000 and S3000 disks and floppies, S900 floppies, with programs, samples and multis
 - **E-mu EIII, E-IV, Emax II** discs (recognized only)
@@ -39,7 +40,7 @@ floppies in HFE files (version 1, MFM) or SmartMedia card dumps.
 	- samples as WAV files, with key and loop
 	- files on FAT volumes, CD-ROMs and AKAI disks as their own bytes
 	- S-760/S-770 and expansion board sounds, DATA cards and `.SVD` files as Roland SysEx (`.syx`)
-	- Korg M1 and 01/W programs, combinations and songs as Korg SysEx
+	- Korg M1 and 01/W programs, combinations, songs, drum kits and whole 01/W floppy files as Korg SysEx
 - Writing:
 	- FAT volumes: add, remove, rename and move files and directories
 	- S-760/S-770 hard disks: copy sounds in from another S-700 image, bringing everything they use and skipping what

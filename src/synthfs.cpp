@@ -53,6 +53,8 @@ constexpr Reader readers[] = {
 	reader<roland::Svd>(file),
 	reader<korg::PcmCard>(card),
 	reader<korg::MemoryCard>(card),
+	reader<korg::Floppy>(floppy),
+	reader<korg::AllData>(file),
 	reader<korg::Syx>(file),
 	reader<korg::Memory>(memory),
 };

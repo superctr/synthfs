@@ -4761,10 +4761,10 @@ static void test_korg_memories()
 	two = bank(0), join(two, bank(1));
 	syfs_io tio = io_of(two);
 	syfs_image *t = syfs_open(&tio, nullptr, 0);
-	CHECK(t && count_of(t) == 6 + 400 + 4);
+	CHECK(t && count_of(t) == 5 + 400 + 4);
 	if (t) {
 		CHECK((names_used(t, find(t, "cp0")) == Names { "p1", "q1" }) && (names_used(t, find(t, "q1")) == Names { "Drum Kit D2" }));
-		CHECK(!exports(t, find(t, "Drum Kits"), "syx") && syx_of(t, find(t, "q1")).size() == 203);
+		CHECK(exports(t, find(t, "Drum Kits"), "syx") && syx_of(t, find(t, "q1")).size() == 203);
 		close_image(t);
 	}
 
@@ -4801,6 +4801,255 @@ static void test_korg_memories()
 		syfs_io nio = io_of(nothing);
 		CHECK(probe(&nio, &medium) == SYFS_NONE);
 	}
+}
+
+// the 01/W's own banks: kits whose keys are of the machine's sounds, its late ones and a card's, global data and a
+// sequencer's two blocks of steps
+static Bytes w01_bank(uint8_t kind, const char *name)
+{
+	Bytes b(0x8000);
+	memcpy(&b[0], "KORG!", 5), b[5] = kind, memcpy(&b[6], "X-011 1990", 10);
+	for (uint32_t k = 0x10; k < 0x34; k++)
+		b[k] = uint8_t(k);
+	for (uint32_t k = 0; k < 120; k++) {
+		const uint8_t sounds[4][2] = { { 0, 0 }, { 119, 0 }, { 121, 0 }, { 5, 0x10 } };
+		uint8_t *e = &b[0x34 + 22 * k];
+		e[0] = sounds[k % 4][0], e[1] = sounds[k % 4][1], e[2] = uint8_t(12 + k % 60), e[3] = 5;
+		e[4] = uint8_t(int(k % 9 - 4) * 10), e[5] = uint8_t(e[2] + k % 5 - 2), e[6] = 99, e[8] = uint8_t(-20);
+		memset(e + 11, 0xEE, 11);
+	}
+	const Bytes c = korg_records((std::string("c") + name).c_str(), 100, 128), p = korg_records(name, 100, 172);
+	std::copy(c.begin(), c.end(), b.begin() + 0xA84), std::copy(p.begin(), p.end(), b.begin() + 0x3C84);
+	return b;
+}
+
+static Bytes w01_kits(size_t banks)
+{
+	Bytes out;
+	for (size_t b = 0; b < banks; b++)
+		for (int k = 0; k < 120; k++) {
+			const uint8_t sounds[4] = { 0, 119, 241, 125 };
+			join(out, { sounds[k % 4], uint8_t(12 + k % 60), 5, uint8_t(k % 9 - 4 - (k % 5 - 2) * 10), 99, uint8_t(-20), 0 });
+		}
+	return out;
+}
+
+static const Bytes w01_global { 0x10, 0x11, 0x12, 0x13, 0x14, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x29, 0x2A };
+
+// control data whose first track has two blocks and the rest none
+static Bytes w01_control(uint16_t first = 0x1120)
+{
+	Bytes q = korg_control(3462, 272, 37);
+	for (uint32_t k = 0; k < 10; k++)
+		q[272 * k + 32] = 0x13, q[272 * k + 33] = 120;
+	for (uint32_t k = 0; k < 271; k++)
+		put16(q, 2920 + 2 * k, uint16_t(first + (k ? 2 : 0)));
+	return q;
+}
+
+static Bytes of_device(Bytes m, uint8_t device)
+{
+	m[2] = device;
+	return m;
+}
+
+static const Bytes w01_steps = korg_records("Steps", 2, 16);
+
+static Bytes w01_sequence(uint16_t first = 0x1120)
+{
+	Bytes q = w01_control(first);
+	join(q, w01_steps);
+	return of_device(korg_message(0x2B, 0x48, { 0, 2, 0 }, q), 0x30);
+}
+
+// the kits, global data and songs of a machine's memories and cards as its dumps
+static void test_korg_w01()
+{
+	const Bytes a = w01_bank(0xFF, "a"), b = w01_bank(0xFF, "b");
+	const Bytes drums = of_device(korg_message(0x2B, 0x52, { 0 }, w01_kits(2)), 0x30);
+	Bytes mem(0x10000);
+	for (size_t k = 0; k < 0x8000; k++)
+		mem[2 * k] = a[k], mem[2 * k + 1] = b[k];
+	syfs_io io = io_of(mem);
+	syfs_image *fs = syfs_open(&io, nullptr, 0);
+	CHECK(fs && syx_of(fs, find(fs, "Drum Kits")) == drums && find(fs, "Drum Kit B2") != NONE);
+	CHECK(syx_of(fs, find(fs, "Global")) == of_device(korg_message(0x2B, 0x51, { 0 }, w01_global), 0x30));
+	close_image(fs);
+
+	// a card of two banks, and of one with songs
+	Bytes card = w01_bank(0, "c");
+	join(card, w01_bank(1, "d"));
+	io = io_of(card), fs = syfs_open(&io, nullptr, 0);
+	CHECK(fs && syx_of(fs, find(fs, "Drum Kits")) == drums && find(fs, "Drum Kit C1") != NONE && find(fs, "Drum Kit D2") != NONE);
+	close_image(fs);
+	Bytes songs = w01_bank(0x10, "s");
+	const Bytes control = w01_control();
+	std::copy(control.begin(), control.end(), songs.begin() + 0x7270);
+	std::copy(w01_steps.begin(), w01_steps.end(), songs.begin() + 0x10);
+	card = w01_bank(0, "c"), join(card, songs);
+	io = io_of(card), fs = syfs_open(&io, nullptr, 0);
+	CHECK(fs && !exports(fs, find(fs, "Drum Kits"), "syx") && syx_of(fs, find(fs, "Songs")) == w01_sequence());
+	close_image(fs);
+
+	// the sequencer's memory, 32 KB or its bytes every second one
+	Bytes seq(songs);
+	std::fill(seq.begin(), seq.begin() + 0x10, uint8_t(0));
+	Bytes wide(0x10000, 0xFF);
+	for (size_t k = 0; k < 0x8000; k++)
+		wide[2 * k] = seq[k];
+	for (Bytes *m : { &seq, &wide }) {
+		auto kinds = kinds_of(*m, SYFS_FORMAT_KORG_01W, SYFS_MEDIUM_MEMORY);
+		CHECK(kinds[SYFS_TYPE_SONG] == 10 && kinds[SYFS_TYPE_BANK] == 1 && kinds.size() == 2);
+		io = io_of(*m), fs = syfs_open_as(&io, SYFS_FORMAT_KORG_01W, SYFS_MEDIUM_MEMORY, nullptr, 0);
+		CHECK(fs && syx_of(fs, find(fs, "Songs")) == w01_sequence());
+		close_image(fs);
+	}
+	// an address out of order, steps past the memory, a tempo that is none, a name of other characters
+	for (auto [at, value] : { std::pair<size_t, uint8_t> { 2920 + 7, 0x20 }, { 3461, 0x19 }, { 33, 10 }, { 272 + 40, 0x05 } }) {
+		Bytes m = seq;
+		m[0x7270 + at] = value;
+		io = io_of(m);
+		syfs_key medium;
+		CHECK(probe(&io, &medium) == SYFS_NONE);
+	}
+
+	// a dump of all data without its message
+	Bytes all = w01_global;
+	join(all, w01_kits(2));
+	for (const char *name : { "ca", "cb" })
+		join(all, korg_records(name, 100, 128));
+	for (const char *name : { "a", "b" })
+		join(all, korg_records(name, 100, 172));
+	auto kinds = kinds_of(all, SYFS_FORMAT_KORG_01W, SYFS_MEDIUM_FILE);
+	CHECK(kinds[SYFS_TYPE_PROGRAM] == 200 && kinds[SYFS_TYPE_COMBINATION] == 200 && kinds[SYFS_TYPE_DRUM_KIT] == 4 && !kinds[SYFS_TYPE_SONG]);
+	io = io_of(all), fs = syfs_open(&io, nullptr, 0);
+	CHECK(fs && syx_of(fs, find(fs, "Drum Kits")) == drums && syx_of(fs, find(fs, "b7")).size() == 203);
+	close_image(fs);
+	all[21 + 1680 + 3] = 3;
+	io = io_of(all);
+	CHECK(probe(&io, nullptr) == SYFS_NONE);
+}
+
+// a disk: file A with sounds, songs and MIDI data, file B with songs alone, their entries the other way about
+static Bytes w01_floppy(const Bytes &midi)
+{
+	constexpr size_t SECTOR = 512;
+	Bytes d(1440 * SECTOR, 0xAA);
+	const uint8_t boot[] = { 0, 0, 0, 'B', '+', '+', 0, 'K', 'O', 'R', 'G', 0, 2, 2, 1, 0, 2, 0x70, 0, 0xA0, 5, 0xF9, 3, 0, 9, 0, 2, 0 };
+	std::fill(d.begin(), d.begin() + SECTOR, uint8_t(0)), std::copy(std::begin(boot), std::end(boot), d.begin());
+	auto directory = [&](size_t type, const char *ext, const std::vector<uint32_t> &starts, const Names &files) {
+		uint8_t *s = &d[(14 + type) * SECTOR];
+		memset(s, 0, SECTOR);
+		s[0] = uint8_t(starts.size());
+		for (size_t k = 0; k < starts.size(); k++) {
+			s[9 + 3 * k] = uint8_t(starts[k] / 9 % 2), s[10 + 3 * k] = uint8_t(starts[k] / 18), s[11 + 3 * k] = uint8_t(starts[k] % 9 + 1);
+			if (k >= files.size() || files[k].empty())
+				continue;
+			uint8_t *e = s + 0x60 + 32 * k;
+			memset(e, ' ', 18), memcpy(e + 2, files[k].data(), files[k].size()), memcpy(e + 18, ext, 3);
+			e[0] = 1, e[1] = 0;
+			for (int c = 0; c < 16; c++)
+				e[1] = uint8_t(e[1] + e[2 + c]);
+		}
+	};
+	directory(0, "PCN", { 20, 24, 28, 32 }, { "FILE-AC", "FILE-AP" });
+	directory(1, "PCG", { 36, 108, 450, 522 }, { "FILE-A", "FILE-AB" });
+	directory(2, "SEQ", { 594, 1017 }, { "FILE-B", "FILE-A" });
+	directory(3, "MBD", { 180, 315 }, { "FILE-A" });
+	auto put_at = [&](size_t sector, const Bytes &b) { std::copy(b.begin(), b.end(), d.begin() + ptrdiff_t(sector * SECTOR)); };
+	for (int k = 0; k < 2; k++) {
+		Bytes b = w01_bank(0xFF, k ? "b" : "a");
+		if (k)
+			std::fill(b.begin(), b.begin() + 0x34, uint8_t(0));
+		else
+			b[0xA84 + 40] = 1, b[0xA84 + 51] = 101, b[0x3C84 + 27] = uint8_t(-40);
+		put_at(k ? 108 : 36, b);
+		Bytes q = w01_control(k ? 0x1120 : 0x1300);
+		q[37] = uint8_t('A' + k), q[16] = 1, q[77] = 101;
+		q.resize(0xD90), join(q, w01_steps);
+		put_at(k ? 594 : 1017, q);
+	}
+	Bytes m { uint8_t(midi.size()), uint8_t(midi.size() >> 8) };
+	join(m, midi), put_at(180, m);
+	return d;
+}
+
+static void test_korg_floppy()
+{
+	const Bytes midi = korg_message(0x19, 0x40, {}, korg_records("M1", 1, 143));
+	const Bytes disk = w01_floppy(midi);
+	const Bytes wrapped = hfe_of(disk, 2, 9, 2);
+	for (Bytes d : { disk, wrapped }) {
+		auto kinds = kinds_of(d, SYFS_FORMAT_KORG_01W, SYFS_MEDIUM_FLOPPY);
+		CHECK(kinds[SYFS_TYPE_VOLUME] == 2 && kinds[SYFS_TYPE_BANK] == 7 && kinds[SYFS_TYPE_PROGRAM] == 200 && kinds[SYFS_TYPE_COMBINATION] == 200);
+		CHECK(kinds[SYFS_TYPE_DRUM_KIT] == 4 && kinds[SYFS_TYPE_SYSTEM] == 1 && kinds[SYFS_TYPE_SONG] == 20 && kinds[SYFS_TYPE_FILE] == 1);
+		CHECK(not_fat(d));
+		syfs_io io = io_of(d);
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		const size_t a = find(fs, "File A"), b = find(fs, "File B"), p = find(fs, "a0");
+		CHECK(fs && a != NONE && b != NONE && p != NONE && !*label_of(fs));
+		if (!fs || a == NONE || b == NONE || p == NONE)
+			return;
+		// programs are found within a file: B's song names one it has not
+		CHECK((names_used(fs, find(fs, "ca0")) == Names { "a1", "b1", "a0" }));
+		CHECK((names_used(fs, find(fs, "Aong0")) == Names { "b1" }) && names_used(fs, find(fs, "Bong0")).empty());
+		// a program as the machine has it: the byte a disk negates put back
+		Bytes program = korg_records("a", 100, 172), changed(program.begin(), program.begin() + 172);
+		changed[27] = 40;
+		CHECK(syx_of(fs, p) == of_device(korg_message(0x2B, 0x40, {}, changed), 0x30));
+		CHECK(syx_of(fs, find(fs, "MIDI Data")) == midi);
+		Bytes raw(midi.size());
+		CHECK(syfs_read(fs, syfs_node(find(fs, "MIDI Data") + 1), SYFS_AS_RAW, 0, raw.data(), raw.size()) == raw.size() && raw == midi);
+		// a file as the dumps that fill a machine with it, which read again
+		Bytes all = syx_of(fs, a);
+		auto again = kinds_of(all, SYFS_FORMAT_SYX, SYFS_MEDIUM_FILE);
+		CHECK(again[SYFS_TYPE_PROGRAM] == 200 && again[SYFS_TYPE_COMBINATION] == 200 && again[SYFS_TYPE_DRUM_KIT] == 4
+			&& again[SYFS_TYPE_SONG] == 10 && again[SYFS_TYPE_SYSTEM] == 1);
+		Bytes songs = w01_control();
+		songs[37] = 'B', songs[16] = 1, songs[77] = 101, join(songs, w01_steps);
+		CHECK(syx_of(fs, b) == of_device(korg_message(0x2B, 0x48, { 0, 2, 0 }, songs), 0x30));
+		close_image(fs);
+	}
+	// a sector of bank A's that cannot be read: the combinations in it and what takes them all are not there
+	for (const auto &[sector, programs, combinations] : { std::tuple<uint32_t, size_t, size_t> { 36 + 6, 200, 195 }, { 108 + 63, 197, 200 }, { 36 + 40, 197, 200 } }) {
+		Bytes h = hfe_of(disk, 2, 9, 2, { {}, { sector } });
+		auto kinds = kinds_of(h, SYFS_FORMAT_KORG_01W, SYFS_MEDIUM_FLOPPY);
+		CHECK(kinds[SYFS_TYPE_PROGRAM] == programs && kinds[SYFS_TYPE_COMBINATION] == combinations);
+		syfs_io io = io_of(h);
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		CHECK(fs && exports(fs, find(fs, "File A"), "syx") == (programs + combinations == 400) && exports(fs, find(fs, "File B"), "syx"));
+		close_image(fs);
+	}
+	// a bad sector of the directory, the kits, the songs' control data and their steps
+	for (uint32_t sector : { 15u, 36u, 594u, 594u + 6 }) {
+		Bytes h = hfe_of(disk, 2, 9, 2, { { sector }, {} });
+		syfs_io io = io_of(h);
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		CHECK(fs && entries_of(fs).size() > 10);
+		CHECK(sector == 15 ? find(fs, "Global") == NONE : sector == 36 ? !exports(fs, find(fs, "File A"), "syx") : !exports(fs, find(fs, "File B"), "syx"));
+		close_image(fs);
+	}
+	// a directory and songs of anything at all
+	for (uint32_t at = 14 * 512; at < 18 * 512; at += at % 512 < 24 ? 1 : 8)
+		for (uint8_t v : { 0, 80, 0xFF }) {
+			Bytes d = disk;
+			d[at] = v;
+			syfs_io io = io_of(d);
+			syfs_image *fs = syfs_open(&io, nullptr, 0);
+			CHECK(fs && syfs_list(fs, SYFS_ROOT, SYFS_REL_ALL, nullptr, 0) < 900);
+			close_image(fs);
+		}
+	for (uint32_t k = 0; k < 8; k++) {
+		Bytes d = disk;
+		d[594 * 512 + (k < 4 ? 2920 : 3460) + k % 2] ^= k % 4 < 2 ? 0xFF : 0x10;
+		syfs_io io = io_of(d);
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		CHECK(fs && find(fs, "Bong0") != NONE);
+		close_image(fs);
+	}
+	Bytes other(disk.begin(), disk.end() - 512);
+	syfs_io io = io_of(other);
+	CHECK(probe(&io, nullptr) == SYFS_NONE);
 }
 
 // a PCM card of a ramp, word n being n - 100: two multisounds, the second of single-cycle waves, and two drum sounds,
@@ -4914,6 +5163,8 @@ int main()
 	test_syx_jd990();
 	test_korg_syx();
 	test_korg_memories();
+	test_korg_w01();
+	test_korg_floppy();
 	test_hfe();
 	test_korg_pcm();
 	test_s550_floppy();
