@@ -4819,7 +4819,7 @@ static void test_korg_syx()
 		close_image(f);
 	}
 	// the yen sign and the arrows, UTF-8
-	Bytes signs = m1_programs(1);
+	Bytes signs = korg_records("", 1, 143);
 	korg_name(&signs[0], "a\x5C\x7E\x7F");
 	signs = korg_message(0x19, 0x40, {}, signs);
 	syfs_io sio = io_of(signs);
