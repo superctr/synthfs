@@ -961,7 +961,8 @@ loops of 10 to 235 words whose length is the period of the zone's key, or two or
 is the cards' own.
 
 Three loops of one 01/W card are of only 2 and 4 words; they are given as the card has them.  The M1 itself has limits these images may pass (70 zones, 100 waves and 50 multisounds): such a card
-lists here all the same.
+lists here all the same.  Multisounds may share zones, so a table of them can name far more than a card holds: 16384
+entries are listed at most, thirty times what any card seen has.
 
 ## Korg exclusive messages
 

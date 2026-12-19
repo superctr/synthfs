@@ -16,6 +16,8 @@ constexpr uint8_t SINGLE_CYCLE = 2;
 constexpr uint32_t SINGLE_SET = 1020;
 constexpr uint8_t LOOPED = 4;
 constexpr uint32_t BANK_WORDS = 1 << 20;
+// the nodes listed at most: multisounds may share their zones, so that a small card could name millions
+constexpr size_t MAX_ENTRIES = 16384;
 
 }
 
@@ -98,7 +100,7 @@ void PcmCard::list()
 	}
 	waves_at_ = t[3].at, waves_ = t[3].count;
 	auto size = [](const Voice &v) { return uint64_t(v.end - std::min(v.start, v.loop)) * 2; };
-	for (uint32_t n = 0; n < t[0].count; n++) {
+	for (uint32_t n = 0; n < t[0].count && entries.size() < MAX_ENTRIES; n++) {
 		uint8_t m[MULTISOUND];
 		if (!head(t[0].at + n * MULTISOUND, m, sizeof m))
 			return;
@@ -107,7 +109,7 @@ void PcmCard::list()
 		voices_.emplace_back();
 		const uint32_t moved = format == SYFS_FORMAT_KORG_M1 && m[2] == SINGLE_CYCLE && n >= t[0].number ? SINGLE_SET * (n - t[0].number) : 0;
 		uint32_t below = 0;
-		for (uint32_t k = 0; k < m[3]; k++) {
+		for (uint32_t k = 0; k < m[3] && entries.size() < MAX_ENTRIES; k++) {
 			const uint32_t z = le16(m) + k;
 			uint8_t zone[ZONE];
 			if (z >= t[2].count || !head(t[2].at + z * ZONE, zone, sizeof zone))
@@ -127,7 +129,7 @@ void PcmCard::list()
 			below = v.top + 1;
 		}
 	}
-	for (uint32_t n = 0; n < t[1].count; n++) {
+	for (uint32_t n = 0; n < t[1].count && entries.size() < MAX_ENTRIES; n++) {
 		uint8_t d[DRUM];
 		if (!head(t[1].at + n * DRUM, d, sizeof d))
 			return;

@@ -5334,6 +5334,25 @@ static void test_korg_pcm()
 			close_image(p);
 		}
 	}
+	// a card whose many multisounds all have the same zones: a limit to what is listed, and what is there is whole
+	{
+		constexpr uint32_t COUNT = 4000, ZONES = 64 + COUNT * 7, WAVES = ZONES + 128 * 5;
+		Bytes b(2 * (WAVES + 7) + 2000);
+		memcpy(&b[0], "KORG\x0f\0Many      ", 16);
+		const uint32_t tables[4][2] = { { 64, COUNT }, { 64, 0 }, { ZONES, 128 }, { WAVES, 1 } };
+		for (size_t k = 0; k < 4; k++)
+			put16(b, 16 + 8 * k, uint16_t(tables[k][0])), put16(b, 20 + 8 * k, uint16_t(tables[k][1]));
+		for (size_t k = 0; k < COUNT; k++)
+			b[128 + 14 * k + 3] = 128;
+		for (size_t k = 0; k < 128; k++)
+			b[2 * ZONES + 10 * k + 2] = uint8_t(k);
+		b[2 * WAVES + 10] = 100;
+		syfs_io io = io_of(b);
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		CHECK(fs && format_of(fs) == SYFS_FORMAT_KORG_M1 && syfs_list(fs, SYFS_ROOT, SYFS_REL_ALL, nullptr, 0) == 16384);
+		CHECK(syfs_list(fs, 1, SYFS_REL_USES, nullptr, 0) == 128);
+		syfs_close(fs);
+	}
 	// tables that say more than there is, at every place of the header and the records
 	for (bool w01 : { false, true })
 		for (uint32_t word : { 8u, 12u, 4000u, 4100u, 4200u, 4300u })
