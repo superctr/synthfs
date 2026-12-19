@@ -69,11 +69,15 @@ typedef struct syfs_image syfs_image;
 
 //! Opens an image through the host's io.
 /*!
- * The format and the medium are told from the first sectors, which is cheap (a scan of many images asks for no
- * more); what the image holds is read when a node, or a disk's label, is first asked for.  A VHD's sectors (fixed
- * or dynamic; SYFS_PROP_CONTAINER tells), a floppy's in an HFE file (whose tracks are all read here), a raw CD-ROM
- * image's and a SmartMedia card's pages (the medium SYFS_MEDIUM_SMARTMEDIA) are read through.  An image of no format the library tells opens with format SYFS_NONE
- * and no nodes.
+ * The format and the medium are told from the first sectors, or from the whole of an image of at most 64 KB that only
+ * its contents tell; that is cheap, and a scan of many images asks for no more.  Two kinds cost more: a floppy in an HFE
+ * file has all its tracks decoded here, and a Standard MIDI File is read whole (16 MB at most).  What the image holds is
+ * read when a node, or a disk's label, is first asked for.
+ *
+ * A VHD's sectors (fixed or dynamic; SYFS_PROP_CONTAINER tells), a floppy's in an HFE file, a raw CD-ROM image's and a
+ * SmartMedia card's pages (the medium SYFS_MEDIUM_SMARTMEDIA) are read through.  An image of no format the library tells
+ * opens with format SYFS_NONE and no nodes, as does a floppy in an HFE file whose first sector is damaged: syfs_image_io
+ * gives its others.
  *
  * \return NULL with why in err where it cannot be read.
  */

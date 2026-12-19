@@ -758,7 +758,8 @@ another format's.  A last cylinder with no mark left on it cannot be told from o
 **A sector missing** (no header, a header whose CRC does not hold, no data after it, another size) **or bad** (its data's
 CRC does not hold) is in its place and cannot be read, as a machine's drive gives none of it: what a format
 keeps there is not listed or not read, and the rest is.  `syfs_convert` of such a disk to a raw image fails, and
-`syfs_image_io` gives none of that sector's bytes.  Where a track has a number twice, the one that is good counts.
+`syfs_image_io` gives none of that sector's bytes.  A disk whose first sector is so opens with no format, where no other
+sector tells it.  Where a track has a number twice, the one that is good counts.
 
 Checked: 100 disks' sectors are, byte for byte, another decoder's; two have a sector whose CRC does not hold.
 

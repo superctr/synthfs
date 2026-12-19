@@ -367,8 +367,8 @@ syfs_image *syfs_open(const syfs_io *io, char *err, size_t err_size)
 		if (!image.refused().empty())
 			return say(err, err_size, image.refused().c_str()), nullptr;
 		uint8_t first[512];
-		// a file of exclusive messages may be: it is told first
-		if (!image.read(0, first, sizeof first) && roland::Syx::probe(image) == SYFS_NONE && korg::Syx::probe(image) == SYFS_NONE)
+		// a file of exclusive messages may be: it is told first.  A floppy whose first sector is damaged has the others
+		if (!image.hfe() && !image.read(0, first, sizeof first) && roland::Syx::probe(image) == SYFS_NONE && korg::Syx::probe(image) == SYFS_NONE)
 			return say(err, err_size, "the image is shorter than a sector"), nullptr;
 		syfs_key format = SYFS_NONE;
 		const Reader *r = reader_of(image, format);

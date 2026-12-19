@@ -4423,6 +4423,15 @@ static void test_hfe()
 		syfs_io to { &raw, nullptr, mem_write, 0 };
 		CHECK(!syfs_convert(&io, &to, SYFS_CONTAINER_RAW, why, sizeof why) && std::string(why) == "a sector is missing or damaged");
 	}
+	// the first sector bad: the format cannot be told, and the others are there
+	{
+		Bytes h = hfe_of(fat, 2, 9, 2, { {}, { 0 } }), got(512);
+		syfs_io io = io_of(h), out;
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		CHECK(fs && format_of(fs) == SYFS_NONE && entries_of(fs).empty() && syfs_image_io(fs, &out) && out.size == fat.size());
+		CHECK(fs && !out.read(out.user, 0, got.data(), 512) && out.read(out.user, 512, got.data(), 512) == 512);
+		close_image(fs);
+	}
 	// headers that cannot be read in the last cylinder, on each of its sides: the disk is no shorter for it, and is not
 	// converted
 	{
