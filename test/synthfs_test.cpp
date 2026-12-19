@@ -4818,6 +4818,14 @@ static void test_korg_syx()
 		CHECK(syx_of(f, find(f, "Songs")) == korg_message(0x2B, 0x48, { 0, 1, 0 }, wq));
 		close_image(f);
 	}
+	// the yen sign and the arrows, UTF-8
+	Bytes signs = m1_programs(1);
+	korg_name(&signs[0], "a\x5C\x7E\x7F");
+	signs = korg_message(0x19, 0x40, {}, signs);
+	syfs_io sio = io_of(signs);
+	syfs_image *g = syfs_open(&sio, nullptr, 0);
+	CHECK(g && find(g, "a\xC2\xA5\xE2\x86\x92\xE2\x86\x90") == 1);
+	close_image(g);
 	// another of Korg's machines
 	Bytes other = korg_message(0x35, 0x4C, { 0 }, Bytes(700));
 	syfs_io oio = io_of(other);
@@ -5294,7 +5302,7 @@ static void test_korg_pcm()
 		syfs_key medium;
 		CHECK(probe(&io, &medium) == (w01 ? SYFS_FORMAT_KORG_01W : SYFS_FORMAT_KORG_M1) && medium == SYFS_MEDIUM_CARD);
 		syfs_image *fs = syfs_open(&io, nullptr, 0);
-		CHECK(fs && std::string(label_of(fs)) == "Test Card\u2190" && count_of(fs) == 2 + 3 + 2);
+		CHECK(fs && std::string(label_of(fs)) == "Test Card\xE2\x86\x90" && count_of(fs) == 2 + 3 + 2);
 		if (!fs)
 			continue;
 		const auto &e = entries_of(fs);

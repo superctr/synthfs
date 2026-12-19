@@ -166,12 +166,13 @@ const Machine &machine_of(syfs_key format)
 	return format == SYFS_FORMAT_KORG_M1 ? M1 : W01;
 }
 
-// the characters as the displays have them: ASCII but for a yen sign and two arrows
+// the characters as the displays have them: ASCII but for a yen sign and two arrows, whose UTF-8 is written out since
+// a compiler may take them into another set
 std::string name_of(const uint8_t *p)
 {
 	std::string s;
 	for (int k = 0; k < 10; k++)
-		s += p[k] == 0x5C ? "\u00A5" : p[k] == 0x7E ? "\u2192" : p[k] == 0x7F ? "\u2190" : p[k] < 32 || p[k] > 127 ? " " : std::string(1, char(p[k]));
+		s += p[k] == 0x5C ? "\xC2\xA5" : p[k] == 0x7E ? "\xE2\x86\x92" : p[k] == 0x7F ? "\xE2\x86\x90" : p[k] < 32 || p[k] > 127 ? " " : std::string(1, char(p[k]));
 	return trimmed(s);
 }
 
