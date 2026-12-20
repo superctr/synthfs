@@ -45,9 +45,12 @@ floppies in HFE files (version 1, MFM) or SmartMedia card dumps.
 	- FAT volumes: add, remove, rename and move files and directories
 	- S-760/S-770 hard disks: copy sounds in from another S-700 image, bringing everything they use and skipping what
 	  the disk already has
+	- Korg M1 and 01/W memory cards: programs and combinations put in from their SysEx or another image, renamed,
+	  moved between slots and removed
 - Creating blank images:
 	- FAT floppies (720 KB, 1.44 MB) and hard disks (FAT16, FAT32)
 	- S-760/S-770 hard disks and floppies, formatted as the machines format them
+	- Korg M1 and 01/W memory cards, formatted as the machines format them
 	- SmartMedia cards
 - Converting raw images to dynamic VHD and back, and HFE floppies to raw images.
 - Images shared between programs: a VHD may be written by two processes at once.

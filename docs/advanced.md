@@ -99,6 +99,11 @@ A FAT volume, in a raw image or a VHD, can be written:
 An S-760's or S-770's hard disk takes another S-700 image's entries the same way: `syfs_transfer` of a patch on a
 CD-ROM brings its partials and their samples, leaving out what the disk already has.
 
+A Korg M1's or 01/W's memory card has its programs and combinations written in its slots: `syfs_import` of a dump
+(`SYFS_AS_SYX`, or a file whose bytes are one) into a bank's first free slot, `syfs_remove` to free one, `name` and
+`number` (the slot) set, `syfs_move` to another bank, and `syfs_transfer` of one from a card, a memory, a floppy or a
+file of dumps (`synthfs transfer card.bin other.card Programs/Strings`).
+
 Nodes keep their numbers through every change.
 
 ### Creating images
@@ -109,6 +114,7 @@ Nodes keep their numbers through every change.
   label;
 - S-760 and S-770: a hard disk or MO as the machine formats it, or a formatted 2DD or 2HD floppy (what a sound volume
   is saved to);
+- a Korg M1's memory card (32 KB) or a 01/W's (32 or 64 KB), as the machine formats one;
 - a blank SmartMedia card: no format, medium `SYFS_MEDIUM_SMARTMEDIA`.
 
 ```c
@@ -140,7 +146,8 @@ Reading:
 - `export` writes nodes in a format they export: `-t syx -o all.syx /` gives the whole image's Data Sets.
 - `wav DIR` writes every sample as a WAV file.
 
-Changing a FAT volume (and `transfer` into an S-760/S-770 disk): `add`, `mkdir`, `rm`, `mv`, `transfer`, `set`.
+Changing a FAT volume or a Korg memory card (and `transfer` into an S-760/S-770 disk): `add`, `mkdir`, `rm`, `mv`,
+`transfer`, `set`.
 
 Images: `scan IMAGE...` prints one line per image, `convert IN OUT` makes a VHD of a raw image or a raw image of a VHD or
 HFE file,

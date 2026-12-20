@@ -517,8 +517,21 @@ int syfs_create(const syfs_io *io, syfs_key format, syfs_key medium, const char 
 {
 	if (!io || !io->write)
 		return say(err, err_size, "no writer given"), 0;
+	const bool korg = format == SYFS_FORMAT_KORG_M1 || format == SYFS_FORMAT_KORG_01W;
 	if (medium == SYFS_NONE)
-		medium = io->size == 720 * 1024 || io->size == 1440 * 1024 ? SYFS_MEDIUM_FLOPPY : SYFS_MEDIUM_DISK;
+		medium = korg ? SYFS_MEDIUM_CARD : io->size == 720 * 1024 || io->size == 1440 * 1024 ? SYFS_MEDIUM_FLOPPY : SYFS_MEDIUM_DISK;
+	if (korg && medium == SYFS_MEDIUM_CARD) {
+		if (label && *label)
+			return say(err, err_size, "the format holds no name"), 0;
+		std::string why;
+		try {
+			if (korg::format_card(*io, format, why))
+				return 1;
+		} catch (...) {
+			why = "the image could not be written";
+		}
+		return say(err, err_size, why.c_str()), 0;
+	}
 	if (medium == SYFS_MEDIUM_SMARTMEDIA && (format == SYFS_NONE || format == SYFS_FORMAT_FAT)) {
 		std::string why;
 		try {
@@ -701,7 +714,8 @@ int syfs_prop_at(syfs_image *im, syfs_node n, size_t i, syfs_prop *out)
 		for (size_t k = 0; k < count; k++) {
 			Value v = im->value(n, keys[k]);
 			if (v.kind != SYFS_NONE && !i--) {
-				*out = { keys[k], v.kind, n && keys[k] == SYFS_PROP_NAME && im->writable && im->medium->names() };
+				const bool named = keys[k] == SYFS_PROP_NAME && im->medium->names(), numbered = keys[k] == SYFS_PROP_NUMBER && im->medium->numbers();
+				*out = { keys[k], v.kind, n && (named || numbered) && im->writable };
 				return true;
 			}
 		}
@@ -746,11 +760,23 @@ int syfs_get_str(syfs_image *im, syfs_node n, syfs_key key, char *buf, size_t si
 	return 1;
 }
 
-int syfs_set_int(syfs_image *im, syfs_node, syfs_key, int64_t)
+int syfs_set_int(syfs_image *im, syfs_node n, syfs_key key, int64_t value)
 {
-	if (im)
-		im->error = "the property cannot be written";
-	return 0;
+	if (!im)
+		return 0;
+	im->error = "the property cannot be written";
+	if (key != SYFS_PROP_NUMBER || !im->entry(n) || !im->medium->numbers() || !im->changes())
+		return 0;
+	try {
+		std::string why;
+		const bool ok = im->medium->renumber(n - 1, value, why);
+		im->error = ok ? "" : why;
+		im->relate();
+		return ok;
+	} catch (...) {
+		im->error = "the image could not be written";
+		return 0;
+	}
 }
 
 int syfs_set_str(syfs_image *im, syfs_node n, syfs_key key, const char *value)
@@ -776,7 +802,7 @@ syfs_node syfs_import(syfs_image *im, syfs_node parent, syfs_key type, syfs_key 
 {
 	if (!im)
 		return SYFS_NO_NODE;
-	if (!name || !im->has(parent) || (as != SYFS_AS_RAW && as != SYFS_NONE) || (from && !from->read)) {
+	if (!name || !im->has(parent) || (from && !from->read)) {
 		im->error = !im->has(parent) ? "no such node to put it in" : "nothing to make it of";
 		return SYFS_NO_NODE;
 	}
@@ -787,7 +813,7 @@ syfs_node syfs_import(syfs_image *im, syfs_node parent, syfs_key type, syfs_key 
 		Medium::Source source;
 		if (from)
 			source = [from](uint64_t offset, void *buf, size_t n) { return from->read(from->user, offset, buf, n) == n; };
-		const size_t i = im->medium->create(parent ? parent - 1 : NONE, type, name, from ? from->size : 0, source, why);
+		const size_t i = im->medium->create(parent ? parent - 1 : NONE, type, as, name, from ? from->size : 0, source, why);
 		im->error = i == NONE ? why : "";
 		im->relate();
 		return i == NONE ? SYFS_NO_NODE : syfs_node(i + 1);

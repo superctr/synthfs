@@ -73,6 +73,15 @@ bool written(const uint8_t *p);
 bool steps(const uint8_t *control, uint32_t &bytes);
 }
 
+//! An M1's memory card's records.
+namespace m1 {
+inline constexpr uint32_t CARD = 0x8000;
+inline constexpr uint32_t GLOBAL_AT = 0x10, SCALE_AT = 0x1A, KITS_AT = 0x29, KEY = 10, COMBINATIONS_AT = 0x4D9;
+inline constexpr uint32_t CONTROL_AT = 0x7A0E, STEPS_AT = 0x3900, STEPS_ONLY_AT = 0x10, STEPS_END = 0x7A0E;
+//! What a card was formatted as, its header's fifth byte.
+enum : uint8_t { SOUNDS = 0x10, SOUNDS_AND_SONGS = 0x11, SONGS_ONLY = 0x12 };
+}
+
 //! Programs, combinations, drum kits and songs, whatever holds them.
 class Sounds : public Medium {
 public:
@@ -81,6 +90,10 @@ public:
 	std::vector<size_t> refs(size_t i) const override;
 	//! A program or combination as a dump to the machine's edit buffer; what is dumped whole, whole.
 	bool data_sets(size_t i, std::vector<uint8_t> &out) const override;
+	//! Entry i's record as its machine dumps it, with the machine; null where it is no program or combination.
+	const Bytes *record_of(size_t i, const Machine *&m) const;
+	//! The record of the first dump of a program or combination (kind) of a machine's to its edit buffer in bytes.
+	static bool single(const Machine &m, syfs_key kind, const Bytes &bytes, Bytes &out);
 
 protected:
 	//! The banks of a machine's: within it, and where a program's number at or above 100 is.
@@ -117,6 +130,11 @@ protected:
 	void drums_w01(const uint8_t *data, uint8_t device, uint8_t flag, char first = 'A');
 	//! A message of a function, its own bytes before its data.
 	static Bytes message(const Machine &m, uint8_t device, uint8_t function, const Bytes &before, const Bytes &data);
+	//! A program or combination of a bank (parent), its number there; bank the hundred its number is in, where it has one.
+	size_t record(const Machine &m, syfs_key kind, size_t parent, uint32_t bank, uint32_t number, const uint8_t *data,
+		uint8_t device = 0x30);
+	//! Program i is now the number of a bank, NO_BANK: none.
+	void program_at(size_t i, uint32_t bank, uint32_t number);
 	//! An entry that is no record, under the current one; message is what it reads as.
 	size_t place(const Machine &m, syfs_key kind, uint32_t number, std::string_view name, uint64_t bytes, uint8_t device, const Bytes &message);
 
@@ -156,6 +174,9 @@ public:
 };
 
 //! An M1's memory card of 32 KB, a 01/W's of 32 or 64.
+/*!
+ * Its programs and combinations are written in their slots, a bank's slots each one entry or free.
+ */
 class MemoryCard final : public Sounds {
 public:
 	using Sounds::Sounds;
@@ -164,7 +185,49 @@ public:
 	//! The name in an M1's card's header.
 	void identify() override;
 	void list() override;
+	bool writes() const override { return true; }
+	bool numbers() const override { return true; }
+	//! A program or combination of its dump, a file's or a node's own (SYFS_AS_SYX), in a bank's first free slot.
+	size_t create(size_t parent, syfs_key type, syfs_key as, std::string_view name, uint64_t bytes, const Source &from,
+		std::string &why) override;
+	//! The slot left free, as the card's format leaves it.
+	bool remove(size_t i, std::string &why) override;
+	bool rename(size_t i, std::string_view name, std::string &why) override;
+	//! Into another bank's first free slot.
+	bool move(size_t i, size_t parent, std::string &why) override;
+	//! Into another slot of its bank, exchanged with what is in it.
+	bool renumber(size_t i, int64_t number, std::string &why) override;
+	//! A program or combination of the card's machine's, from any of its media.
+	size_t adopt(const Medium &from, size_t i, size_t parent, std::string &why, bool &taken) override;
+
+private:
+	//! A bank of records: the slots from at, count of size bytes; place the hundred of a program's number.
+	struct Slots {
+		size_t bank;
+		syfs_key kind;
+		uint64_t at;
+		uint32_t count, size, place;
+	};
+	std::vector<Slots> slots_;
+	//! The bank entry b's slots, or null.
+	const Slots *slots_of(size_t b) const;
+	//! The slots entry i is in, a program or combination of the card's own; null for any other.
+	const Slots *home(size_t i) const;
+	//! What the format leaves in slot n.
+	Bytes blank(const Slots &s, uint32_t n) const;
+	//! Whether slot n holds nothing.
+	bool vacant(const Slots &s, uint32_t n) const;
+	//! The first free slot, or count.
+	uint32_t first_free(const Slots &s) const;
+	//! The entry in slot n, or syfs::NONE.
+	size_t in(const Slots &s, uint32_t n) const;
+	bool put(const Slots &s, uint32_t n, const Bytes &record, std::string &why);
+	//! A record of a kind put in a bank (syfs::NONE: the first of the kind with a free slot); the new entry.
+	size_t insert(size_t parent, syfs_key kind, Bytes rec, std::string &why);
 };
+
+//! Writes a memory card as an M1 (32 KB) or a 01/W (32 or 64 KB) formats one from a memory it has never stored to.
+bool format_card(const syfs_io &io, syfs_key format, std::string &why);
 
 //! A floppy of the 01/W's own format: two files, each with the machine's banks, its songs, and MIDI data.
 class Floppy final : public Sounds {
@@ -205,5 +268,7 @@ public:
 
 //! Ten characters of the machines' set, UTF-8.
 std::string name_of(const uint8_t *p);
+//! A name of UTF-8 as ten characters of the machines' set, blanks after it; false with why where it has others or more.
+bool name_to(std::string_view name, uint8_t *out, std::string &why);
 
 }

@@ -120,12 +120,12 @@ public:
 	using Source = std::function<bool(uint64_t offset, void *buf, size_t n)>;
 	//! Whether the format's volumes are written at all: its entries made, removed, named and moved.
 	virtual bool writes() const { return false; }
-	//! Makes an entry of a type under parent (syfs::NONE: at the top) from bytes of the source; the new entry.
+	//! Makes an entry of a type under parent (syfs::NONE: at the top) from bytes of the source, which are in a conversion (SYFS_AS_); the new entry.
 	/*!
 	 * The entry is added at the end of entries, the others keeping their places.
 	 * \return syfs::NONE with why where it cannot be made.
 	 */
-	virtual size_t create(size_t, syfs_key, std::string_view, uint64_t, const Source &, std::string &why)
+	virtual size_t create(size_t, syfs_key, syfs_key, std::string_view, uint64_t, const Source &, std::string &why)
 	{
 		why = "the format is not written";
 		return NONE;
@@ -136,6 +136,10 @@ public:
 	virtual bool rename(size_t, std::string_view, std::string &why) { return why = "the format is not written", false; }
 	//! Whether its entries are named anew.
 	virtual bool names() const { return writes(); }
+	//! Whether its entries are given another number: a slot of their list.
+	virtual bool numbers() const { return false; }
+	//! Gives entry i another number in its list.
+	virtual bool renumber(size_t, int64_t, std::string &why) { return why = "the property cannot be written", false; }
 	//! Copies entry i of another image in, where this format takes that image's entries whole, with what they use.
 	/*!
 	 * taken is set false where it does not: the entry is then copied as files are, if it can be.

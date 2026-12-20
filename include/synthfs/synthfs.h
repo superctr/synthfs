@@ -132,13 +132,15 @@ int syfs_image_io(syfs_image *im, syfs_io *out);
 //! Writes an empty volume of a format over a blank image of io->size bytes.
 /*!
  * The volume is as the machine's own format leaves it; only its structures are written.  The formats made:
- * SYFS_FORMAT_FAT, SYFS_FORMAT_S760, SYFS_FORMAT_S770 (docs/formats.md, "Formatting").
+ * SYFS_FORMAT_FAT, SYFS_FORMAT_S760, SYFS_FORMAT_S770, and SYFS_FORMAT_KORG_M1 and SYFS_FORMAT_KORG_01W, a memory
+ * card written whole (docs/formats.md, "Formatting").
  *
  * \param format SYFS_NONE with SYFS_MEDIUM_SMARTMEDIA for a blank card, not formatted: an image of a 2 to 128 MB
  *               card's size.  SYFS_FORMAT_FAT with SYFS_MEDIUM_SMARTMEDIA for a card as an XV-5080 formats one, a FAT
  *               volume with the label and the directory ROLAND: an image of an 8 to 128 MB card's size.
  * \param medium SYFS_MEDIUM_DISK or SYFS_MEDIUM_FLOPPY, or SYFS_NONE for a floppy where the size is one's (720 KB,
- *               1.44 MB) and a disk otherwise.
+ *               1.44 MB) and a disk otherwise.  SYFS_MEDIUM_CARD (or SYFS_NONE) with a Korg format: an M1's card
+ *               of 32 KB, a 01/W's of 32 or 64 KB.
  * \param label  The volume's name, NULL or "" for none: a FAT volume's label (a DOS short name's 11 characters), an
  *               S-760's or S-770's hard disk's name (12 characters of ASCII; "Formatted" without one).  Their
  *               floppies hold none.
@@ -245,8 +247,10 @@ int syfs_get_int(syfs_image *im, syfs_node n, syfs_key key, int64_t *value);
  */
 int syfs_get_str(syfs_image *im, syfs_node n, syfs_key key, char *buf, size_t size);
 
-//! Writes an integer property.
+//! Writes an integer property: SYFS_PROP_NUMBER, which moves the node to another slot, where syfs_prop says it is writable.
 /*!
+ * A Korg memory card's program or combination goes to that slot of its bank, exchanged with what is there.
+ *
  * \return 0 with why in syfs_error where it is not writable or the value cannot be held.
  */
 int syfs_set_int(syfs_image *im, syfs_node n, syfs_key key, int64_t value);
@@ -260,11 +264,17 @@ int syfs_set_str(syfs_image *im, syfs_node n, syfs_key key, const char *value);
 //! Makes a node under parent, of the host's bytes.
 /*!
  * The image must have been opened with a writer, and its format be one that is written: SYFS_FORMAT_FAT, where the
- * image is the volume's own bytes or a VHD (not a SmartMedia card's pages, nor raw CD-ROM sectors).  Nodes keep
- * their numbers through every change; the new one's is returned.
+ * image is the volume's own bytes or a VHD (not a SmartMedia card's pages, nor raw CD-ROM sectors); a Korg memory
+ * card (SYFS_FORMAT_KORG_M1, SYFS_FORMAT_KORG_01W), which takes a program or combination into the first free slot of
+ * a bank (parent), or of the first bank of its kind with one where parent is SYFS_ROOT.  Nodes keep their numbers
+ * through every change; the new one's is returned.
  *
- * \param type SYFS_TYPE_FILE, or SYFS_TYPE_DIRECTORY, which is made empty: from is then NULL.
- * \param as   SYFS_AS_RAW: the bytes are the file's own.
+ * \param type SYFS_TYPE_FILE, or SYFS_TYPE_DIRECTORY, which is made empty: from is then NULL.  On a Korg card
+ *             SYFS_TYPE_PROGRAM or SYFS_TYPE_COMBINATION, or SYFS_TYPE_FILE for a file whose bytes are either's
+ *             dump, of the bank's kind.
+ * \param as   SYFS_AS_RAW: the bytes are the file's own.  SYFS_AS_SYX: the bytes are the program's or combination's
+ *             dump to the edit buffer, as syfs_read gives it; a name other than "" is then given to it, a file's
+ *             keeping the dump's.
  * \param from The bytes, from->size of them, read through from->read.
  * \return SYFS_NO_NODE with why in syfs_error: a parent that holds no nodes, a name it has already or cannot
  *         hold, a volume that is full.
@@ -287,7 +297,9 @@ int syfs_move(syfs_image *im, syfs_node n, syfs_node parent);
 //! Copies node n of another image under parent in this one, with what it holds.
 /*!
  * A file is copied as its own bytes (SYFS_AS_RAW), a directory, volume or other holder of files as a directory of
- * the same name with what it holds: so from a CD-ROM, a FAT volume or an AKAI volume into a FAT volume.
+ * the same name with what it holds: so from a CD-ROM, a FAT volume or an AKAI volume into a FAT volume.  A Korg
+ * memory card takes a program or combination of its machine's from any image that has one (a card, a memory, a
+ * floppy, a file of dumps), as syfs_import does its dump.
  *
  * \return The new node, or SYFS_NO_NODE with why in to's syfs_error; what was copied before it failed stays.
  */

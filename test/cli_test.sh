@@ -76,6 +76,22 @@ for f in drums.raw drums.m1; do
 	check '[ "$("$synthfs" export $f -t s16 Kick | od -An -tx1 | tr -d " ")" = 0100020003000400 ]'
 done
 
+# a 01/W's memory card made, a program's dump put in, given a slot and a name, read back, and removed
+check '"$synthfs" create korg-01w 32K w.card'
+cp w.card blank.card
+{
+	printf '\xf0\x42\x30\x2b\x40'
+	printf '\0Piano  '
+	head -c $((23 * 8 + 5)) /dev/zero
+	printf '\xf7'
+} > piano.syx
+check '"$synthfs" add w.card piano.syx Programs'
+check '"$synthfs" set w.card Programs/Piano number 12'
+check '"$synthfs" set w.card Programs/Piano name Keys'
+check '"$synthfs" ls -l w.card | grep -q "^    program       13  Keys              172 bytes$"'
+check '"$synthfs" export w.card -o keys.syx Programs/Keys > /dev/null && [ $(wc -c < keys.syx) = 203 ]'
+check '"$synthfs" rm w.card Programs/Keys && cmp -s w.card blank.card'
+
 if [ $failures != 0 ]; then
 	echo "$failures failed" >&2
 	exit 1

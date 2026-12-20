@@ -62,7 +62,7 @@ public:
 	bool writes() const override { return true; }
 	//! SYFS_PROP_CAPACITY, _FREE (clusters no chain holds, counted in the FAT as it stands) and _CLUSTER, in bytes.
 	bool volume_number(syfs_key key, int64_t &value) const override;
-	size_t create(size_t parent, syfs_key type, std::string_view name, uint64_t bytes, const Source &from,
+	size_t create(size_t parent, syfs_key type, syfs_key as, std::string_view name, uint64_t bytes, const Source &from,
 		std::string &why) override;
 	bool remove(size_t i, std::string &why) override;
 	bool rename(size_t i, std::string_view name, std::string &why) override;

@@ -15,21 +15,20 @@ constexpr uint32_t FIRST_STEP = 0x1120;  // the block the machine counts the ste
 }
 }
 
-namespace {
-
-constexpr uint64_t HALF = 0x8000, MEMORY = 0x10000;
-constexpr uint32_t BANK = 100, GLOBAL = 21, KITS = 4, KEYS = 30;
-
-// an M1's card's kinds, the low bits of its header's fifth byte
-enum : uint8_t { SOUNDS = 0x10, SOUNDS_AND_SONGS = 0x11, SONGS_ONLY = 0x12 };
-namespace m1 {
-constexpr uint32_t GLOBAL_AT = 0x10, SCALE_AT = 0x1A, KITS_AT = 0x29, KEY = 10, COMBINATIONS_AT = 0x4D9;
-constexpr uint32_t CONTROL_AT = 0x7A0E, STEPS_AT = 0x3900, STEPS_ONLY_AT = 0x10, STEPS_END = 0x7A0E;
 // a battery memory's
+namespace m1 {
+namespace {
 constexpr uint32_t MEMORY_KITS = 0x1C0A, MEMORY_CONTROL = 0x4630, MEMORY_STEPS = 0x50D0;
 struct Layout { uint32_t count, combinations, programs; };
 constexpr Layout LAYOUTS[] = { { 100, 0x97B0, 0xC820 }, { 50, 0xCBD0, 0xE408 } };
 }
+}
+
+namespace {
+
+constexpr uint64_t HALF = 0x8000, MEMORY = 0x10000;
+constexpr uint32_t BANK = 100, GLOBAL = 21, KITS = 4, KEYS = 30;
+using namespace m1;
 
 // a 01/W's bank of 32 KB: the byte of its header that says what it has
 bool w01_bank(const uint8_t *h, uint8_t &kind)
@@ -158,13 +157,19 @@ void MemoryCard::list()
 	const Bytes card = image.read(0, size_t(image.size()));
 	if (card.empty())
 		return;
+	// a bank's records but those of free slots
+	auto slots = [&](syfs_key kind, const Place &p, uint64_t at, uint32_t count) {
+		slots_.push_back({ entries.size(), kind, at, count, kind == SYFS_TYPE_PROGRAM ? m.program : m.combination, p.bank });
+		const Slots &s = slots_.back();
+		records(m, kind, p, &card[at], count, 0x30, [&](uint32_t k) { return !vacant(s, k); });
+	};
 	if (format == SYFS_FORMAT_KORG_M1) {
 		const uint8_t kind = card[4];
 		if (kind != SONGS_ONLY) {
 			const Place place { "C", 1 };
 			const uint32_t count = kind == SOUNDS ? BANK : BANK / 2;
-			records(m, SYFS_TYPE_COMBINATION, place, &card[m1::COMBINATIONS_AT], count);
-			records(m, SYFS_TYPE_PROGRAM, place, &card[m1::COMBINATIONS_AT + count * m.combination], count);
+			slots(SYFS_TYPE_COMBINATION, place, m1::COMBINATIONS_AT, count);
+			slots(SYFS_TYPE_PROGRAM, place, m1::COMBINATIONS_AT + count * m.combination, count);
 			global_m1(m1_global(card).data(), place, 0x30, 0);
 		}
 		if (kind != SOUNDS) {
@@ -189,8 +194,8 @@ void MemoryCard::list()
 			});
 			continue;
 		}
-		records(m, SYFS_TYPE_COMBINATION, places[half], b + w01::COMBINATIONS_AT, BANK);
-		records(m, SYFS_TYPE_PROGRAM, places[half], b + w01::PROGRAMS_AT, BANK);
+		slots(SYFS_TYPE_COMBINATION, places[half], half * HALF + w01::COMBINATIONS_AT, BANK);
+		slots(SYFS_TYPE_PROGRAM, places[half], half * HALF + w01::PROGRAMS_AT, BANK);
 		const Bytes k = w01::kits(b);
 		drums.insert(drums.end(), k.begin(), k.end());
 		first = halves++ ? first : uint32_t(half);

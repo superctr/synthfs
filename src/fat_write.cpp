@@ -329,12 +329,14 @@ bool Fat::under(size_t i, size_t maybe_ancestor) const
 	return false;
 }
 
-size_t Fat::create(size_t parent, syfs_key type, std::string_view name, uint64_t bytes, const Source &from,
+size_t Fat::create(size_t parent, syfs_key type, syfs_key as, std::string_view name, uint64_t bytes, const Source &from,
 	std::string &why)
 {
 	const bool dir = type == SYFS_TYPE_DIRECTORY;
 	if (!dir && type != SYFS_TYPE_FILE)
 		return why = "a FAT volume holds files and directories", syfs::NONE;
+	if (as != SYFS_AS_RAW && as != SYFS_NONE)
+		return why = "a file is made of its own bytes", syfs::NONE;
 	if (parent != syfs::NONE && (gone(parent) || entries[parent].kind != SYFS_TYPE_DIRECTORY))
 		return why = "not a directory to put it in", syfs::NONE;
 	if (taken(parent, name, syfs::NONE))

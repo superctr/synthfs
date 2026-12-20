@@ -176,6 +176,29 @@ std::string name_of(const uint8_t *p)
 	return trimmed(s);
 }
 
+bool name_to(std::string_view name, uint8_t *out, std::string &why)
+{
+	static constexpr std::pair<std::string_view, uint8_t> signs[] = { { "\xC2\xA5", 0x5C }, { "\xE2\x86\x92", 0x7E }, { "\xE2\x86\x90", 0x7F } };
+	uint8_t to[10];
+	size_t n = 0;
+	for (size_t at = 0; at < name.size(); n++) {
+		if (n == 10)
+			return why = "a name of more than ten characters", false;
+		const auto sign = std::find_if(std::begin(signs), std::end(signs), [&](const auto &s) { return name.substr(at).starts_with(s.first); });
+		if (sign != std::end(signs)) {
+			to[n] = sign->second, at += sign->first.size();
+			continue;
+		}
+		const uint8_t c = uint8_t(name[at++]);
+		if (c < 0x20 || c > 0x7D || c == 0x5C)
+			return why = "a character the machine's names do not have", false;
+		to[n] = c;
+	}
+	std::fill(to + n, to + 10, uint8_t(' '));
+	std::copy_n(to, 10, out);
+	return true;
+}
+
 size_t Sounds::bank(const Machine &m, std::string_view name, std::string_view t)
 {
 	const size_t b = place(m, SYFS_TYPE_BANK, banks_++, name, 0, 0x30, {});
@@ -194,14 +217,51 @@ void Sounds::records(const Machine &m, syfs_key kind, const Place &p, const uint
 {
 	const uint32_t size = kind == SYFS_TYPE_PROGRAM ? m.program : m.combination;
 	const size_t parent = bank(m, title_of(kind), p.tag);
-	for (uint32_t k = 0; k < count; k++, data += size) {
-		if (there && !there(k))
-			continue;
-		const size_t i = add(kind, m.format, k, parent, name_of(data), size, 0);
-		records_.push_back({ &m, Bytes(data, data + size), device, {}, scope_ });
-		if (kind == SYFS_TYPE_PROGRAM && p.bank != NO_BANK)
-			programs_.emplace_back(key(m, scope_, p.bank, k), i);
-	}
+	for (uint32_t k = 0; k < count; k++, data += size)
+		if (!there || there(k))
+			record(m, kind, parent, p.bank, k, data, device);
+}
+
+size_t Sounds::record(const Machine &m, syfs_key kind, size_t parent, uint32_t bank, uint32_t number, const uint8_t *data,
+	uint8_t device)
+{
+	const uint32_t size = kind == SYFS_TYPE_PROGRAM ? m.program : m.combination;
+	const size_t i = add(kind, m.format, number, parent, name_of(data), size, 0);
+	records_.push_back({ &m, Bytes(data, data + size), device, {}, scope_ });
+	if (kind == SYFS_TYPE_PROGRAM)
+		program_at(i, bank, number);
+	return i;
+}
+
+void Sounds::program_at(size_t i, uint32_t bank, uint32_t number)
+{
+	std::erase_if(programs_, [i](const auto &p) { return p.second == i; });
+	if (bank != NO_BANK)
+		programs_.emplace_back(key(*records_[i].machine, records_[i].scope, bank, number), i);
+}
+
+const Bytes *Sounds::record_of(size_t i, const Machine *&m) const
+{
+	if (i >= records_.size() || (entries[i].kind != SYFS_TYPE_PROGRAM && entries[i].kind != SYFS_TYPE_COMBINATION)
+		|| records_[i].data.empty())
+		return nullptr;
+	m = records_[i].machine;
+	return &records_[i].data;
+}
+
+bool Sounds::single(const Machine &m, syfs_key kind, const Bytes &bytes, Bytes &out)
+{
+	const uint8_t function = kind == SYFS_TYPE_PROGRAM ? PROGRAM : COMBINATION;
+	const size_t size = kind == SYFS_TYPE_PROGRAM ? m.program : m.combination;
+	bool found = false;
+	each_message(bytes.data(), bytes.size(), [&](const Message &msg) {
+		if (found || msg.machine != &m || msg.function != function || msg.size % 8 == 1)
+			return;
+		Bytes d = unpack(msg.data, msg.size);
+		if (d.size() == size)
+			out = std::move(d), found = true;
+	});
+	return found;
 }
 
 size_t Sounds::kits(const Machine &m, const Place &p, const uint8_t *data, uint32_t count, uint32_t size, char first)

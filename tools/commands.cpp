@@ -524,12 +524,12 @@ int mv(Session &s, const Args &a)
 		return 1;
 	if (n == SYFS_ROOT)
 		return fail(a.pos[0], "the image itself is not moved");
-	// into a directory that is there, keeping the name; else to the path's directory under its last name
+	// into a directory or bank that is there, keeping the name; else to the path's directory under its last name
 	std::string err;
 	syfs_node dir = resolve(s.im, s.cwd, a.pos[1], err);
 	syfs_info info, to;
 	std::string name;
-	if (dir == SYFS_NO_NODE || (dir != SYFS_ROOT && (!syfs_node_info(s.im, dir, &to) || to.type != SYFS_TYPE_DIRECTORY))) {
+	if (dir == SYFS_NO_NODE || (dir != SYFS_ROOT && (!syfs_node_info(s.im, dir, &to) || (to.type != SYFS_TYPE_DIRECTORY && to.type != SYFS_TYPE_BANK)))) {
 		dir = node_at(s, stem(a.pos[1]));
 		name = leaf(a.pos[1]);
 	}
@@ -712,12 +712,14 @@ const std::vector<Command> table = {
 		"Each sample (a node with a wave, or every one under a node; the whole image without PATH) as a 16-bit WAV\n"
 		"file in DIR, named by node number and name, its key and loop in a smpl chunk.\n"
 		"  -n  list what would be written: node number, name, frames, rate", wav },
-	{ "add", "n:", WRITES, 1, 2, "[-n NAME] FILE [DIR]", "A file of the host's put in a directory (here without one).",
+	{ "add", "n:", WRITES, 1, 2, "[-n NAME] FILE [DIR]",
+		"A file of the host's put in a directory (here without one); a Korg memory card takes a file that is a\n"
+		"program's or combination's dump, into a bank's first free slot (the first bank with one without DIR).",
 		add },
 	{ "mkdir", "", WRITES, 1, 1, "PATH", "A directory made.", mkdir },
 	{ "rm", "", WRITES, 1, -1, "PATH...", "Nodes removed, with what they hold.", rm },
 	{ "mv", "", WRITES, 2, 2, "PATH NEW",
-		"A node moved into the directory NEW, or named anew, moved to NEW's directory, or both.", mv },
+		"A node moved into the directory or bank NEW, or named anew, moved to NEW's directory, or both.", mv },
 	{ "transfer", "", WRITES, 2, 3, "OTHER PATH [DIR]",
 		"A node of the image OTHER copied into a directory (here without one), with what it holds.", transfer },
 	{ "set", "", WRITES, 3, 3, "PATH PROPERTY VALUE", "A writable property set (info marks them).", set },
@@ -727,8 +729,9 @@ const std::vector<Command> table = {
 		"An image into another container: a raw image into a dynamic VHD where OUT ends .vhd, else a VHD's or HFE's\n"
 		"sectors out into a raw image.  Never over a file already there.", convert },
 	{ "create", "m:l:f", NO_IMAGE, 3, 3, "[-m MEDIUM] [-l LABEL] [-f] FORMAT SIZE FILE",
-		"An empty volume of SIZE bytes (or K, M) made: FORMAT fat, s760 or s770, or none with -m smartmedia for a\n"
-		"blank card.\n  -m MEDIUM  floppy, disk or smartmedia (by the size without it)\n"
+		"An empty volume of SIZE bytes (or K, M) made: FORMAT fat, s760 or s770, korg-m1 or korg-01w for a memory\n"
+		"card, or none with -m smartmedia for a blank card.\n"
+		"  -m MEDIUM  floppy, disk, card or smartmedia (by the size and format without it)\n"
 		"  -l LABEL   the volume's label\n  -f         write over a file already there", make },
 	{ "open", "w", SHELL, 1, 1, "[-w] IMAGE", "Another image opened in place of this one; -w for writing.", open },
 	{ "cd", "", SHELL, 0, 1, "[PATH]", "Stand at a node (the image without PATH).", cd },
@@ -779,7 +782,8 @@ void print_help(FILE *f, bool shell)
 				fprintf(f, *c.usage ? "  %-9s %s\n" : "  %s\n", c.name, c.usage);
 	};
 	group("Reading:", READS);
-	group("Changing (a FAT volume, raw or in a VHD; an S-760/S-770 disk takes transfer):", WRITES);
+	group("Changing (a FAT volume, raw or in a VHD; a Korg memory card's programs and combinations, whose number\n"
+		"is their slot; an S-760/S-770 disk takes transfer):", WRITES);
 	group("Images:", NO_IMAGE);
 	group(shell ? "The shell:" : "Also:", SHELL);
 	fprintf(f, "\nA PATH names a node by names from the top (\"/\") or from where the shell stands, '/' between, \".\"\n"
