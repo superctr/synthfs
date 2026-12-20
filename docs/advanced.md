@@ -102,9 +102,11 @@ CD-ROM brings its partials and their samples, leaving out what the disk already 
 A Korg M1's or 01/W's memory card has its programs and combinations written in its slots: `syfs_import` of a dump
 (`SYFS_AS_SYX`, or a file whose bytes are one) into a bank's first free slot, `syfs_remove` to free one, `name` and
 `number` (the slot) set, `syfs_move` to another bank, and `syfs_transfer` of one from a card, a memory, a floppy or a
-file of dumps (`synthfs transfer card.bin other.card Programs/Strings`).
+file of dumps (`synthfs transfer card.bin other.card Programs/Strings`).  A bank lists only the slots that hold a
+record, `number` being the slot; a program given another slot or bank is followed by what names it on the card (a
+combination's timbres, an M1's song's tracks).
 
-Nodes keep their numbers through every change.
+A node's handle stays its own through every change; its `number` is a slot only where it is writable.
 
 ### Creating images
 

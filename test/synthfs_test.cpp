@@ -110,7 +110,7 @@ static const std::vector<syfs::Entry> &entries_of(syfs_image *fs)
 			keys.push_back(prop.key);
 			CHECK(syfs_get_int(fs, syfs_node(n), prop.key, &value) == (prop.kind != SYFS_KIND_STRING));
 			CHECK(syfs_get_str(fs, syfs_node(n), prop.key, text, sizeof text) == (prop.kind != SYFS_KIND_INT));
-			CHECK(!prop.writable && !syfs_set_int(fs, syfs_node(n), prop.key, 0) && *syfs_error(fs));
+			CHECK(prop.writable || (!syfs_set_int(fs, syfs_node(n), prop.key, 0) && *syfs_error(fs)));
 		}
 		CHECK(keys.size() >= (n ? 5u : 3u) && keys[0] == (n ? SYFS_PROP_NAME : SYFS_PROP_FORMAT));
 		// each conversion its exports name reads whole, the same in one piece as in several; none it does not name
@@ -5340,7 +5340,8 @@ static Bytes node_syx(syfs_image *fs, syfs_node n)
 static void test_korg_cards()
 {
 	// a card formatted as the machines format one, their own cards' bytes by the CRC-32 of each: an M1's of 100 and 100,
-	// a 01/W's of one bank and of two
+	// a 01/W's of one bank and of two.  The pins are of cards each machine's own format wrote, its program run under
+	// emulation, which the cards made here matched byte for byte when they were taken
 	struct Made { syfs_key format; size_t size; uint32_t crc; };
 	for (const Made &m : { Made { SYFS_FORMAT_KORG_M1, 0x8000, 0x937EEC8B }, Made { SYFS_FORMAT_KORG_01W, 0x8000, 0x43285BD6 },
 			 Made { SYFS_FORMAT_KORG_01W, 0x10000, 0xEB07BFC1 } }) {
@@ -5358,7 +5359,7 @@ static void test_korg_cards()
 		auto kinds = kinds_of(card, m.format, SYFS_MEDIUM_CARD);
 		CHECK(!kinds[SYFS_TYPE_PROGRAM] && !kinds[SYFS_TYPE_COMBINATION] && kinds[SYFS_TYPE_BANK] == 1 + 2 * m.size / 0x8000);
 	}
-	// an M1's other two: 50 and 50 with songs, songs alone; layouts a format has not
+	// an M1's other two, pinned the same way: 50 and 50 with songs, songs alone; layouts a format has not
 	for (auto [layout, crc] : { std::pair { SYFS_LAYOUT_SOUNDS, 0x937EEC8Bu }, { SYFS_LAYOUT_SOUNDS_AND_SONGS, 0x98A4D5B0u },
 			 { SYFS_LAYOUT_SONGS, 0xA85D3759u } }) {
 		Bytes card(0x8000);
@@ -5519,6 +5520,259 @@ static void test_korg_cards()
 	syfs_close(from);
 }
 
+// a writer that fails: every write from the nth on (counting from 0), or any that touches a range of bytes, writing the
+// first half of what it is given where told to
+static struct {
+	int left = -1;
+	uint64_t from = 0, to = 0;
+	bool half = false;
+} korg_failing;
+
+static size_t failing_write(void *user, uint64_t offset, const void *buf, size_t n)
+{
+	auto &f = korg_failing;
+	const bool fails = f.left == 0 || (offset < f.to && offset + n > f.from);
+	if (f.left > 0)
+		f.left--;
+	if (!fails)
+		return bytes_write(user, offset, buf, n);
+	if (f.half)
+		bytes_write(user, offset, buf, n / 2);
+	return f.half ? n / 2 : 0;
+}
+
+static Names names_under(syfs_image *fs, syfs_node bank)
+{
+	Names out;
+	for (syfs_node k : children_of(fs, bank)) {
+		syfs_info info;
+		syfs_node_info(fs, k, &info);
+		out.push_back(std::to_string(info.number) + " " + info.name);
+	}
+	return out;
+}
+
+static bool writable(syfs_image *fs, syfs_node n, syfs_key key)
+{
+	syfs_prop p;
+	for (size_t k = 0; syfs_prop_at(fs, n, k, &p); k++)
+		if (p.key == key)
+			return p.writable;
+	return false;
+}
+
+static void test_korg_cards_written()
+{
+	constexpr size_t M1_PROGRAMS = 0x3549, M1_COMBINATIONS = 0x4D9;
+	const Bytes alpha = korg_message(0x19, 0x40, {}, korg_records("Alpha", 1, 143));
+	const Bytes bravo = korg_message(0x19, 0x40, {}, korg_records("Bravo", 1, 143));
+	// a layer of the card's programs 0 and 1 (100 and 101 as the M1 numbers the card's)
+	Bytes layer = korg_records("Layer", 1, 124);
+	layer[10] = 1, layer[36] = 100, layer[47] = 101;
+	const Bytes layered = korg_message(0x19, 0x49, {}, layer);
+
+	// a write that fails: the slots exchanged put back, or where that fails too what the card then holds listed
+	for (int way = 0; way < 3; way++) {
+		Bytes m1(0x8000);
+		syfs_io io { &m1, mem_read, failing_write, m1.size() };
+		CHECK(make(SYFS_FORMAT_KORG_M1, SYFS_MEDIUM_CARD, &io, nullptr, 0));
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		CHECK(fs);
+		if (!fs)
+			continue;
+		const syfs_node programs = at_path(fs, "Programs");
+		Bytes a1 = alpha, b1 = bravo;
+		const syfs_node a = korg_import(fs, programs, SYFS_TYPE_PROGRAM, SYFS_AS_SYX, "", a1);
+		const syfs_node b = korg_import(fs, programs, SYFS_TYPE_PROGRAM, SYFS_AS_SYX, "", b1);
+		const Bytes before = m1;
+		if (way == 0)
+			korg_failing = { -1, M1_PROGRAMS, M1_PROGRAMS + 143, false };
+		else if (way == 1)
+			korg_failing = { 0, 0, 0, true };
+		else
+			korg_failing = { 1, 0, 0, false };
+		CHECK(!syfs_set_int(fs, a, SYFS_PROP_NUMBER, 1));
+		korg_failing = {};
+		if (way < 2) {
+			CHECK(m1 == before && !strcmp(syfs_error(fs), "the image could not be written"));
+			CHECK(num(fs, a, SYFS_PROP_NUMBER) == 0 && num(fs, b, SYFS_PROP_NUMBER) == 1);
+		} else {
+			// Alpha written over Bravo, and neither put back
+			syfs_info info;
+			CHECK(strstr(syfs_error(fs), "nor put back") && !syfs_node_info(fs, b, &info));
+			CHECK((names_under(fs, programs) == Names { "0 Alpha0", "1 Alpha0" }));
+		}
+		const Names listed = names_under(fs, programs);
+		close_image(fs);
+		fs = syfs_open(&io, nullptr, 0);
+		CHECK(fs && names_under(fs, at_path(fs, "Programs")) == listed);
+		close_image(fs);
+	}
+
+	// a combination's timbres follow its programs to their slots, an M1's songs' tracks too; a program removed leaves
+	// them naming its slot
+	{
+		Bytes m1(0x8000);
+		syfs_io io { &m1, mem_read, bytes_write, m1.size() };
+		const syfs_key layout[] = { SYFS_LAYOUT_SOUNDS_AND_SONGS, SYFS_NONE };
+		CHECK(syfs_create(&io, SYFS_FORMAT_KORG_M1, SYFS_MEDIUM_CARD, layout, nullptr, nullptr, 0));
+		// song 0's first track plays the card's program 1
+		constexpr size_t SONG = 0x7A0E + 56;
+		m1[SONG] = 101;
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		CHECK(fs);
+		if (fs) {
+			const syfs_node programs = at_path(fs, "Programs");
+			Bytes a1 = alpha, b1 = bravo, c1 = layered;
+			const syfs_node a = korg_import(fs, programs, SYFS_TYPE_PROGRAM, SYFS_AS_SYX, "", a1);
+			const syfs_node b = korg_import(fs, programs, SYFS_TYPE_PROGRAM, SYFS_AS_SYX, "", b1);
+			const syfs_node c = korg_import(fs, SYFS_ROOT, SYFS_TYPE_COMBINATION, SYFS_AS_SYX, "", c1);
+			const size_t song = find(fs, "", SYFS_TYPE_SONG);
+			CHECK((names_used(fs, c - 1) == Names { "Alpha0", "Bravo0" }) && (names_used(fs, song) == Names { "Bravo0" }));
+			const Bytes songs = syx_of(fs, find(fs, "Songs"));
+			CHECK(syfs_set_int(fs, a, SYFS_PROP_NUMBER, 1) && num(fs, b, SYFS_PROP_NUMBER) == 0);
+			CHECK(m1[M1_COMBINATIONS + 36] == 101 && m1[M1_COMBINATIONS + 47] == 100 && m1[SONG] == 100);
+			CHECK((names_used(fs, c - 1) == Names { "Alpha0", "Bravo0" }) && (names_used(fs, song) == Names { "Bravo0" }));
+			CHECK(syfs_set_int(fs, b, SYFS_PROP_NUMBER, 7) && m1[M1_COMBINATIONS + 47] == 107 && m1[SONG] == 107);
+			const Bytes now = syx_of(fs, find(fs, "Songs"));
+			CHECK(now != songs && node_syx(fs, c)[5 + 36 / 7 * 8 + 1 + 36 % 7] == 101);
+			close_image(fs);
+			fs = syfs_open(&io, nullptr, 0);
+			CHECK(fs && syx_of(fs, find(fs, "Songs")) == now);
+			CHECK(fs && (names_used(fs, find(fs, "Layer0")) == Names { "Alpha0", "Bravo0" }));
+			CHECK(fs && syfs_remove(fs, at_path(fs, "Programs/Bravo0")) && m1[M1_COMBINATIONS + 47] == 107);
+			CHECK(fs && (names_used(fs, find(fs, "Layer0")) == Names { "Alpha0" }));
+			// fifty slots a bank: no 50th
+			CHECK(fs && !syfs_set_int(fs, at_path(fs, "Combinations/Layer0"), SYFS_PROP_NUMBER, 50));
+			CHECK(fs && syfs_set_int(fs, at_path(fs, "Combinations/Layer0"), SYFS_PROP_NUMBER, 49) && !memcmp(&m1[M1_COMBINATIONS + 49 * 124], "Layer0", 6));
+			// only a program or combination has a name and slot that are written
+			for (const char *other : { "Programs", "Combinations", "Global", "Drum Kits/Drum Kit 1", "Songs" }) {
+				const syfs_node n = at_path(fs, other);
+				CHECK(n != SYFS_NO_NODE && !writable(fs, n, SYFS_PROP_NAME) && !writable(fs, n, SYFS_PROP_NUMBER));
+			}
+			const syfs_node song0 = children_of(fs, at_path(fs, "Songs"))[0];
+			CHECK(!writable(fs, song0, SYFS_PROP_NAME) && !writable(fs, song0, SYFS_PROP_NUMBER));
+			CHECK(writable(fs, at_path(fs, "Programs/Alpha0"), SYFS_PROP_NAME) && writable(fs, at_path(fs, "Programs/Alpha0"), SYFS_PROP_NUMBER));
+			close_image(fs);
+		}
+	}
+
+	// a 01/W's of two banks: a program moved to D, what plays it after it; a drum program stays where the kits differ;
+	// a bank's slots listed in their order
+	{
+		Bytes w(0x10000);
+		syfs_io io { &w, mem_read, bytes_write, w.size() };
+		CHECK(make(SYFS_FORMAT_KORG_01W, SYFS_MEDIUM_CARD, &io, nullptr, 0));
+		w[0x8000 + 0x34 + 60 * 22 + 2] = 99;  // D2's first key
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		CHECK(fs);
+		if (fs) {
+			const std::vector<syfs_node> banks = children_of(fs, SYFS_ROOT);
+			Bytes p = korg_message(0x2B, 0x40, {}, korg_records("Plain", 1, 172));
+			Bytes drum = korg_records("Drums", 1, 172);
+			drum[10] = 2, drum[12] = 1;
+			Bytes d = korg_message(0x2B, 0x40, {}, drum);
+			Bytes mix = korg_records("Mix", 1, 128);  // eight timbres, each playing program 0
+			Bytes m = korg_message(0x2B, 0x49, {}, mix);
+			const syfs_node plain = korg_import(fs, banks[1], SYFS_TYPE_PROGRAM, SYFS_AS_SYX, "", p);
+			const syfs_node drums = korg_import(fs, banks[1], SYFS_TYPE_PROGRAM, SYFS_AS_SYX, "", d);
+			const syfs_node c = korg_import(fs, banks[2], SYFS_TYPE_COMBINATION, SYFS_AS_SYX, "", m);
+			CHECK((names_used(fs, c - 1) == Names { "Plain0" }) && (names_used(fs, drums - 1) == Names { "Drum Kit C2" }));
+			CHECK(syfs_move(fs, plain, banks[3]) && num(fs, plain, SYFS_PROP_NUMBER) == 0);
+			for (int t = 0; t < 8; t++)
+				CHECK(w[0x8000 + 0xA84 + 40 + 11 * t] == 100);
+			CHECK((names_used(fs, c - 1) == Names { "Plain0" }));
+			CHECK(!syfs_move(fs, drums, banks[3]) && strstr(syfs_error(fs), "kit"));
+			CHECK(syfs_set_int(fs, drums, SYFS_PROP_NUMBER, 5) && syfs_move(fs, plain, banks[1]));
+			CHECK((names_under(fs, banks[1]) == Names { "0 Plain0", "5 Drums0" }) && (names_used(fs, c - 1) == Names { "Plain0" }));
+			close_image(fs);
+		}
+	}
+
+	// dumps that are no one record: several, cut short, a byte with its top bit set, a record a byte short, another
+	// machine's, none; through a FAT volume too
+	{
+		Bytes m1(0x8000);
+		syfs_io io { &m1, mem_read, bytes_write, m1.size() };
+		CHECK(make(SYFS_FORMAT_KORG_M1, SYFS_MEDIUM_CARD, &io, nullptr, 0));
+		const Bytes formatted = m1;
+		Bytes two = alpha;
+		join(two, bravo);
+		Bytes cut(alpha.begin(), alpha.end() - 1), high = alpha, short_one = korg_message(0x19, 0x40, {}, korg_records("Short", 1, 142));
+		high[20] = 0x81;
+		Bytes other = korg_message(0x2B, 0x40, {}, korg_records("Other", 1, 172)), mixed = alpha;
+		join(mixed, layered);
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		CHECK(fs);
+		if (fs) {
+			CHECK(korg_import(fs, SYFS_ROOT, SYFS_TYPE_FILE, SYFS_AS_RAW, "two.syx", two) == SYFS_NO_NODE && strstr(syfs_error(fs), "several"));
+			CHECK(korg_import(fs, SYFS_ROOT, SYFS_TYPE_PROGRAM, SYFS_AS_SYX, "", two) == SYFS_NO_NODE);
+			CHECK(korg_import(fs, SYFS_ROOT, SYFS_TYPE_FILE, SYFS_AS_RAW, "mixed.syx", mixed) == SYFS_NO_NODE);
+			for (Bytes *bad : { &cut, &high, &short_one, &other })
+				CHECK(korg_import(fs, SYFS_ROOT, SYFS_TYPE_FILE, SYFS_AS_RAW, "bad.syx", *bad) == SYFS_NO_NODE);
+			Bytes none;
+			CHECK(korg_import(fs, SYFS_ROOT, SYFS_TYPE_FILE, SYFS_AS_RAW, "none.syx", none) == SYFS_NO_NODE);
+			Bytes fat(1440 * 1024);
+			syfs_io fio { &fat, mem_read, bytes_write, fat.size() };
+			CHECK(make(SYFS_FORMAT_FAT, SYFS_MEDIUM_FLOPPY, &fio, nullptr, 0));
+			syfs_image *vol = syfs_open(&fio, nullptr, 0);
+			Bytes b1 = bravo;
+			const syfs_node one = vol ? korg_import(vol, SYFS_ROOT, SYFS_TYPE_FILE, SYFS_AS_RAW, "ONE.SYX", b1) : SYFS_NO_NODE;
+			const syfs_node both = vol ? korg_import(vol, SYFS_ROOT, SYFS_TYPE_FILE, SYFS_AS_RAW, "TWO.SYX", two) : SYFS_NO_NODE;
+			CHECK(one != SYFS_NO_NODE && both != SYFS_NO_NODE);
+			CHECK(syfs_transfer(fs, SYFS_ROOT, vol, both) == SYFS_NO_NODE && strstr(syfs_error(fs), "several") && m1 == formatted);
+			const syfs_node t = syfs_transfer(fs, SYFS_ROOT, vol, one);
+			syfs_info info;
+			CHECK(t != SYFS_NO_NODE && syfs_node_info(fs, t, &info) && info.type == SYFS_TYPE_PROGRAM && !strcmp(info.name, "Bravo0"));
+			close_image(vol);
+			close_image(fs);
+		}
+	}
+
+	// a 01/W's card of a sequencer's bank in C and sounds in D: what is put in goes to D
+	{
+		Bytes w(0x10000);
+		syfs_io io { &w, mem_read, bytes_write, w.size() };
+		CHECK(make(SYFS_FORMAT_KORG_01W, SYFS_MEDIUM_CARD, &io, nullptr, 0));
+		std::fill(w.begin() + 0x10, w.begin() + 0x8000, uint8_t(0));
+		w[5] = 0x10;
+		const Bytes control = w01_control();
+		std::copy(control.begin(), control.end(), w.begin() + 0x7270);
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		CHECK(fs);
+		if (fs) {
+			Bytes p = korg_message(0x2B, 0x40, {}, korg_records("Dee", 1, 172));
+			const syfs_node n = korg_import(fs, SYFS_ROOT, SYFS_TYPE_PROGRAM, SYFS_AS_SYX, "", p);
+			char tag[8] = "";
+			syfs_info info;
+			CHECK(n != SYFS_NO_NODE && syfs_node_info(fs, n, &info) && syfs_get_str(fs, info.parent, SYFS_PROP_TAG, tag, sizeof tag) && !strcmp(tag, "D"));
+			CHECK(!memcmp(&w[0x8000 + 0x3C84], "Dee0", 4) && count_of(fs) > 10 && find(fs, "Songs") != NONE);
+			close_image(fs);
+		}
+	}
+
+	// copied in from a 01/W's floppy and its memory; an M1's refused
+	{
+		Bytes w(0x8000);
+		syfs_io io { &w, mem_read, bytes_write, w.size() };
+		CHECK(make(SYFS_FORMAT_KORG_01W, SYFS_MEDIUM_CARD, &io, nullptr, 0));
+		Bytes disk = w01_floppy(alpha), mem(0x10000), m1 = alpha;
+		const Bytes a = w01_bank(0xFF, "m"), b = w01_bank(0xFF, "n");
+		for (size_t k = 0; k < 0x8000; k++)
+			mem[2 * k] = a[k], mem[2 * k + 1] = b[k];
+		syfs_io dio = io_of(disk), mio = io_of(mem), xio = io_of(m1);
+		syfs_image *fs = syfs_open(&io, nullptr, 0), *floppy = syfs_open(&dio, nullptr, 0);
+		syfs_image *memory = syfs_open_as(&mio, SYFS_FORMAT_KORG_01W, SYFS_MEDIUM_MEMORY, nullptr, 0), *other = syfs_open(&xio, nullptr, 0);
+		CHECK(fs && floppy && memory && other);
+		if (fs && floppy && memory && other) {
+			CHECK(syfs_transfer(fs, SYFS_ROOT, floppy, syfs_node(find(floppy, "a5") + 1)) != SYFS_NO_NODE && !memcmp(&w[0x3C84], "a5 ", 3));
+			CHECK(syfs_transfer(fs, SYFS_ROOT, memory, syfs_node(find(memory, "n7") + 1)) != SYFS_NO_NODE && !memcmp(&w[0x3C84 + 172], "n7 ", 3));
+			CHECK(syfs_transfer(fs, SYFS_ROOT, other, syfs_node(find(other, "Alpha0") + 1)) == SYFS_NO_NODE && strstr(syfs_error(fs), "another machine"));
+		}
+		close_image(fs), close_image(floppy), close_image(memory), close_image(other);
+	}
+}
+
 static void test_korg_pcm()
 {
 	for (bool w01 : { false, true }) {
@@ -5624,6 +5878,7 @@ int main()
 	test_hfe();
 	test_korg_pcm();
 	test_korg_cards();
+	test_korg_cards_written();
 	test_s550_floppy();
 	test_boards();
 	test_data_cards();

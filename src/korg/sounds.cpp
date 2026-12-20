@@ -249,19 +249,19 @@ const Bytes *Sounds::record_of(size_t i, const Machine *&m) const
 	return &records_[i].data;
 }
 
-bool Sounds::single(const Machine &m, syfs_key kind, const Bytes &bytes, Bytes &out)
+size_t Sounds::dumps(const Machine &m, const Bytes &bytes, syfs_key &kind, Bytes &out)
 {
-	const uint8_t function = kind == SYFS_TYPE_PROGRAM ? PROGRAM : COMBINATION;
-	const size_t size = kind == SYFS_TYPE_PROGRAM ? m.program : m.combination;
-	bool found = false;
+	size_t count = 0;
 	each_message(bytes.data(), bytes.size(), [&](const Message &msg) {
-		if (found || msg.machine != &m || msg.function != function || msg.size % 8 == 1)
+		if (msg.machine != &m || (msg.function != PROGRAM && msg.function != COMBINATION) || msg.size % 8 == 1)
 			return;
 		Bytes d = unpack(msg.data, msg.size);
-		if (d.size() == size)
-			out = std::move(d), found = true;
+		if (d.size() != (msg.function == PROGRAM ? m.program : m.combination))
+			return;
+		if (!count++)
+			kind = msg.function == PROGRAM ? SYFS_TYPE_PROGRAM : SYFS_TYPE_COMBINATION, out = std::move(d);
 	});
-	return found;
+	return count;
 }
 
 size_t Sounds::kits(const Machine &m, const Place &p, const uint8_t *data, uint32_t count, uint32_t size, char first)
@@ -285,13 +285,17 @@ size_t Sounds::songs(const Machine &m, const uint8_t *control, const uint8_t *da
 		add(SYFS_TYPE_SONG, m.format, k, parent, name_of(song + m.song_name), m.song, 0);
 		records_.push_back({ &m, Bytes(song, song + m.song), device, {}, scope_ });
 	}
-	if (!data)
-		return parent;
+	if (data)
+		records_[parent].message = sequence_dump(m, control, data, size, device, flag);
+	return parent;
+}
+
+Bytes Sounds::sequence_dump(const Machine &m, const uint8_t *control, const uint8_t *data, size_t size, uint8_t device, uint8_t flag)
+{
 	Bytes all(control, control + m.control);
 	all.insert(all.end(), data, data + size);
 	const size_t units = size / m.step;
-	records_[parent].message = message(m, device, SEQUENCE, { flag, uint8_t(units & 127), uint8_t(units >> 7 & 127) }, all);
-	return parent;
+	return message(m, device, SEQUENCE, { flag, uint8_t(units & 127), uint8_t(units >> 7 & 127) }, all);
 }
 
 void Sounds::global_m1(const uint8_t *data, const Place &p, uint8_t device, uint8_t flag)
@@ -403,6 +407,36 @@ size_t Sounds::find(const std::vector<std::pair<uint32_t, size_t>> &v, uint32_t 
 
 // A combination's timbres that play: an M1's type says how many it has (one; two; eight, each on or off), a 01/W's
 // eight are each on, off or another instrument's.  A song's tracks that play the machine's own sound
+std::vector<uint32_t> Sounds::program_bytes(size_t i) const
+{
+	std::vector<uint32_t> out;
+	const Record &r = records_[i];
+	if (r.data.empty())
+		return out;
+	const Machine &m = *r.machine;
+	if (entries[i].kind == SYFS_TYPE_COMBINATION) {
+		const uint8_t type = m.format == SYFS_FORMAT_KORG_M1 ? r.data[10] : 4;
+		for (uint32_t t = 0; t < (type == 0 ? 1u : type < 4 ? 2u : 8u); t++) {
+			const uint32_t at = m.timbres + 11 * t;
+			if (type < 4 || !(r.data[at + 10] & (m.format == SYFS_FORMAT_KORG_M1 ? 0x10 : 0x30)))
+				out.push_back(at);
+		}
+	} else if (entries[i].kind == SYFS_TYPE_SONG && !card_songs_) {
+		for (uint32_t t = 0; t < m.song_tracks; t++)
+			if (r.data[m.song_status + t] & 1)
+				out.push_back(m.song_track + m.song_step * t);
+	}
+	return out;
+}
+
+size_t Sounds::kit_of(size_t i, uint32_t bank) const
+{
+	const Record &r = records_[i];
+	if (entries[i].kind != SYFS_TYPE_PROGRAM || r.data.empty() || r.data[10] != DRUM_PROGRAM)
+		return syfs::NONE;
+	return find(kits_, key(*r.machine, r.scope, bank, r.data[12]));
+}
+
 std::vector<size_t> Sounds::refs(size_t i) const
 {
 	std::vector<size_t> out;
@@ -411,27 +445,15 @@ std::vector<size_t> Sounds::refs(size_t i) const
 		if (e != syfs::NONE && std::find(out.begin(), out.end(), e) == out.end())
 			out.push_back(e);
 	};
-	auto program = [&](uint8_t n) { use(find(programs_, key(*r.machine, r.scope, n / BANK, n % BANK))); };
-	if (r.data.empty())
-		return out;
-	const Machine &m = *r.machine;
-	if (entries[i].kind == SYFS_TYPE_COMBINATION) {
-		const uint8_t type = m.format == SYFS_FORMAT_KORG_M1 ? r.data[10] : 4;
-		for (uint32_t t = 0; t < (type == 0 ? 1u : type < 4 ? 2u : 8u); t++) {
-			const uint8_t *timbre = &r.data[m.timbres + 11 * t];
-			if (type < 4 || !(timbre[10] & (m.format == SYFS_FORMAT_KORG_M1 ? 0x10 : 0x30)))
-				program(timbre[0]);
-		}
-	} else if (entries[i].kind == SYFS_TYPE_SONG && !card_songs_) {
-		for (uint32_t t = 0; t < m.song_tracks; t++)
-			if (r.data[m.song_status + t] & 1)
-				program(r.data[m.song_track + m.song_step * t]);
-	} else if (entries[i].kind == SYFS_TYPE_PROGRAM && r.data[10] == DRUM_PROGRAM) {
-		// its bank's kit of that number
+	for (uint32_t at : program_bytes(i)) {
+		const uint8_t n = r.data[at];
+		use(find(programs_, key(*r.machine, r.scope, n / BANK, n % BANK)));
+	}
+	// a drum program's kit is its bank's of that number
+	if (entries[i].kind == SYFS_TYPE_PROGRAM)
 		for (const auto &[k, e] : programs_)
 			if (e == i)
-				use(find(kits_, key(m, r.scope, k >> 8 & 255, r.data[12])));
-	}
+				use(kit_of(i, k >> 8 & 255));
 	return out;
 }
 

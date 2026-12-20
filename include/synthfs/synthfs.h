@@ -54,6 +54,8 @@ syfs_key syfs_format_at(size_t i);
  * length and hold: a dynamic VHD grows as it is written, so each asks the image's length where its own count may
  * be old, and holds the image while it adds to it.  hold returns 0 where the image cannot be taken; a host holds
  * with a lock on the file that every one of them honours.  Left NULL, the image is taken to be this io's alone.
+ * Nothing else is guarded: each opened image keeps its lists as it read them, so where two write one volume (a FAT
+ * volume, a Korg memory card) the hosts let one write at a time, and the other opens it anew to see what was written.
  */
 typedef struct syfs_io {
 	void *user;                                                               //!< Passed to read and write.
@@ -199,7 +201,8 @@ syfs_key syfs_type_at(syfs_image *im, size_t i);
 
 //! The nodes in a relation to node n, in the image's order.
 /*!
- * - SYFS_REL_CHILDREN: the nodes n holds.  One parent each, a tree.
+ * - SYFS_REL_CHILDREN: the nodes n holds.  One parent each, a tree.  A Korg memory card's bank lists only the slots
+ *   that hold a record, in the slots' order, SYFS_PROP_NUMBER being the slot.
  * - SYFS_REL_USES: the nodes n needs to sound, each once in the order first used, read from n's record: a volume's
  *   performances, a performance's patches, a patch's partials, a partial's samples; a program's samples and a
  *   multi's programs; a patch's tones; a board's wave's samples by key.  Many to many: a sample may be used by many.
@@ -256,7 +259,10 @@ int syfs_get_str(syfs_image *im, syfs_node n, syfs_key key, char *buf, size_t si
 
 //! Writes an integer property: SYFS_PROP_NUMBER, which moves the node to another slot, where syfs_prop says it is writable.
 /*!
- * A Korg memory card's program or combination goes to that slot of its bank, exchanged with what is there.
+ * A Korg memory card's program or combination goes to that slot of its bank, exchanged with what is there; what
+ * names a program by its number on the card (a combination's timbres, an M1's song's tracks) is written to name it
+ * where it now is, so that it plays the same.  The change is written whole or not at all; where a failed write
+ * cannot be put back, the card's records are listed as it then holds them.
  *
  * \return 0 with why in syfs_error where it is not writable or the value cannot be held.
  */
@@ -273,8 +279,9 @@ int syfs_set_str(syfs_image *im, syfs_node n, syfs_key key, const char *value);
  * The image must have been opened with a writer, and its format be one that is written: SYFS_FORMAT_FAT, where the
  * image is the volume's own bytes or a VHD (not a SmartMedia card's pages, nor raw CD-ROM sectors); a Korg memory
  * card (SYFS_FORMAT_KORG_M1, SYFS_FORMAT_KORG_01W), which takes a program or combination into the first free slot of
- * a bank (parent), or of the first bank of its kind with one where parent is SYFS_ROOT.  Nodes keep their numbers
- * through every change; the new one's is returned.
+ * a bank (parent), or of the first bank of its kind with one where parent is SYFS_ROOT; a file of several dumps is
+ * refused (opened as an image, it has each to syfs_transfer).  A node's handle stays its own through every change,
+ * where its SYFS_PROP_NUMBER may not; the new one's is returned.
  *
  * \param type SYFS_TYPE_FILE, or SYFS_TYPE_DIRECTORY, which is made empty: from is then NULL.  On a Korg card
  *             SYFS_TYPE_PROGRAM or SYFS_TYPE_COMBINATION, or SYFS_TYPE_FILE for a file whose bytes are either's
@@ -291,13 +298,22 @@ syfs_node syfs_import(syfs_image *im, syfs_node parent, syfs_key type, syfs_key 
 
 //! Removes node n from the image, with what it holds.
 /*!
+ * A Korg memory card's program or combination: its slot is written as the card's format leaves it (an M1's zeros,
+ * a 01/W's "Init Prog" of that number or "Init Combi"), which is free.  What named a program removed by its number
+ * then plays what that slot holds.
+ *
  * \return 0 with why in syfs_error.
  */
 int syfs_remove(syfs_image *im, syfs_node n);
 
 //! Gives node n another parent: SYFS_ROOT, or a node that holds nodes of its type.
 /*!
- * \return 0 with why in syfs_error: a name the parent has already, a node moved into itself.
+ * A Korg memory card's program or combination goes into the first free slot of another bank of its kind, its old
+ * slot left free; what names a program by its number follows it, as with syfs_set_int.  A drum program plays its
+ * bank's kit of its number, so it is moved only where the other bank's is the same.
+ *
+ * \return 0 with why in syfs_error: a name the parent has already, a node moved into itself, a bank with no free
+ *         slot.
  */
 int syfs_move(syfs_image *im, syfs_node n, syfs_node parent);
 
@@ -306,7 +322,8 @@ int syfs_move(syfs_image *im, syfs_node n, syfs_node parent);
  * A file is copied as its own bytes (SYFS_AS_RAW), a directory, volume or other holder of files as a directory of
  * the same name with what it holds: so from a CD-ROM, a FAT volume or an AKAI volume into a FAT volume.  A Korg
  * memory card takes a program or combination of its machine's from any image that has one (a card, a memory, a
- * floppy, a file of dumps), as syfs_import does its dump.
+ * floppy, a file of dumps), as syfs_import does its dump; a combination comes alone, its timbres naming the program
+ * numbers they named there.
  *
  * \return The new node, or SYFS_NO_NODE with why in to's syfs_error; what was copied before it failed stays.
  */

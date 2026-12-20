@@ -73,7 +73,7 @@ patches may use one partial, two partials one sample.
 |---|---|---|
 | `name` | string | UTF-8, trailing blanks dropped; an ISO 9660 file's without its version; a FAT file's long name where it has one |
 | `type` | key | as above |
-| `number` | int | its place in its list in the image, from 0 (the slot the machine numbers from 1); writable on a Korg memory card (below, "Changes") |
+| `number` | int | its place in its list in the image, from 0 (the slot the machine numbers from 1); a Korg memory card's program's or combination's slot, writable (below, "Changes") |
 | `size` | int | its bytes in the image: a sample's or tone's wave room, a file's length; 0 where unknown |
 | `format` | key | the format of the volume or area it is in (an AKAI disk mixes S1000 and S3000) |
 | `tag` | string | the image's own code, where it has one: an S-760/S-770 name's category (STR, PAD...), an AKAI file's type letter (p, s, x, d, q, t, m, c; an `other`'s type in hex), an S-550 area's category number, a bank's record shape (an SR-JV80's type, 2 to 5; an SRX's class and type, "4:6"), a wave's split's or a multisound's zone's keys ("60-64", the lowest and the highest it plays), a Korg bank's letter (an M1's `I` or `C`, a 01/W's `A` to `D`; none where the dump names no place) |
@@ -125,18 +125,27 @@ Where the image was opened with a writer and its format is one written (FAT, in 
 writable, and nodes are made (`syfs_import`: a file of the host's bytes, an empty directory), removed
 (`syfs_remove`, with what they hold), given another parent (`syfs_move`) and copied in from another image
 (`syfs_transfer`: a file as its `raw` bytes, a directory or volume as a directory with what it holds).  A node
-keeps its number through every change; a removed one's is not used again.
+keeps its handle through every change; a removed one's is not used again.
 
 An S-760's or S-770's disk takes another's entries by `syfs_transfer`: a volume, performance, patch, partial or
 sample with all it uses, what is already on the disk used and not made again.  Nothing else of such a disk is
 changed yet, and its names are not writable.
 
 A Korg M1's or 01/W's memory card has its programs and combinations written in its banks' slots, a node's `number`
-being its slot.  `syfs_import` takes a program's or combination's dump (`syx`, or a file whose bytes are one) into a
-bank's first free slot; `syfs_remove` leaves the slot free, as the card's format leaves it; `name` and `number` are
-writable, a new number taking that slot and exchanging the node with what is in it; `syfs_move` puts it in another
-bank of its kind's first free slot; `syfs_transfer` copies one of the card's machine's in from any image that has
-it.  The global data, the drum kits and the songs are not written.
+being its slot: a bank lists only the slots that hold a record, in their order.  `syfs_import` takes a program's or
+combination's dump (`syx`, or a file whose bytes are one, a file of several refused) into a bank's first free slot;
+`syfs_remove` leaves the slot free, as the card's format leaves it; `name` and `number` are writable on a program or
+combination (on nothing else of a card), a new number taking that slot and exchanging the node with what is in it;
+`syfs_move` puts it in the first free slot of another bank of its kind, and fails where that has none; `syfs_transfer`
+copies one of the card's machine's in from any image that has it.
+
+What names a program by its number on the card, a combination's timbres and an M1's song's tracks (its `uses`), is
+written to name it in its new slot when it is given one or moved, so a combination plays what it played; a drum
+program, which plays its bank's kit of its number, is moved to another bank only where that bank's kit is the same.
+A program removed leaves those that named it naming a free slot.  A combination copied in names the numbers it named
+where it came from.  Each change is written whole or not at all; where a failed write cannot be put back, the card's
+records are listed as it then holds them.  The global data and the drum kits are not written, nor the songs but for
+their tracks' program numbers.  An image open twice keeps each one's lists as read: one writes at a time.
 
 ## Options of a format
 

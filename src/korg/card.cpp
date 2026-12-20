@@ -2,15 +2,14 @@
 // The M1's and the 01/W's memory cards formatted and written (docs/formats.md, "Korg memory cards")
 #include "korg.hpp"
 
-#include <array>
 #include <cstring>
 
 namespace syfs::korg {
 
 namespace {
 
-constexpr uint32_t HALF = 0x8000, BANK = 100, KEYS = 30, MAX_DUMP = 0x10000;
-constexpr char SYSTEM[] = "X-011 1990";
+constexpr uint32_t BANK = w01::COUNT, MAX_DUMP = 0x10000;
+using m1::KEYS;
 
 // The waves of a 01/W's blank kit's keys as its format leaves them: a byte, and where each wave starts, loops and ends
 struct Wave {
@@ -78,8 +77,8 @@ Bytes w01_combination()
 // A 01/W's bank of the card as a save of a memory never stored to leaves it; the first has the global data
 Bytes w01_card_bank(uint8_t half)
 {
-	Bytes b(HALF);
-	memcpy(&b[0], w01::KEY, 5), b[5] = half, memcpy(&b[6], SYSTEM, 10);
+	Bytes b(w01::BANK);
+	memcpy(&b[0], w01::KEY, 5), b[5] = half, memcpy(&b[6], w01::SYSTEM, 10);
 	if (!half) {
 		constexpr std::pair<uint8_t, uint8_t> global[] = { { 0x12, 1 }, { 0x18, 1 }, { 0x19, 0x4D }, { 0x29, 4 }, { 0x2A, 4 } };
 		for (const auto &[at, value] : global)
@@ -152,8 +151,8 @@ bool format_card(const syfs_io &io, syfs_key format, const syfs_key *options, st
 	Bytes card;
 	if (m1 && io.size == m1::CARD)
 		card = m1_card(layout == SYFS_LAYOUT_SONGS ? m1::SONGS_ONLY : layout == SYFS_LAYOUT_SOUNDS_AND_SONGS ? m1::SOUNDS_AND_SONGS : m1::SOUNDS);
-	else if (format == SYFS_FORMAT_KORG_01W && (io.size == HALF || io.size == 2 * HALF))
-		for (uint8_t half = 0; half < io.size / HALF; half++) {
+	else if (format == SYFS_FORMAT_KORG_01W && (io.size == w01::BANK || io.size == 2 * w01::BANK))
+		for (uint8_t half = 0; half < io.size / w01::BANK; half++) {
 			const Bytes b = w01_card_bank(half);
 			card.insert(card.end(), b.begin(), b.end());
 		}
@@ -176,6 +175,8 @@ const MemoryCard::Slots *MemoryCard::slots_of(size_t b) const
 
 const MemoryCard::Slots *MemoryCard::home(size_t i) const
 {
+	if (i >= entries.size() || gone(i))
+		return nullptr;
 	const syfs_key kind = entries[i].kind;
 	if (kind != SYFS_TYPE_PROGRAM && kind != SYFS_TYPE_COMBINATION)
 		return nullptr;
@@ -192,7 +193,7 @@ Bytes MemoryCard::blank(const Slots &s, uint32_t n) const
 
 bool MemoryCard::vacant(const Slots &s, uint32_t n) const
 {
-	return image.read(s.at + uint64_t(n) * s.size, s.size) == blank(s, n);
+	return image.read(s.of(n), s.size) == blank(s, n);
 }
 
 uint32_t MemoryCard::first_free(const Slots &s) const
@@ -211,11 +212,128 @@ size_t MemoryCard::in(const Slots &s, uint32_t n) const
 	return syfs::NONE;
 }
 
-bool MemoryCard::put(const Slots &s, uint32_t n, const Bytes &record, std::string &why)
+bool MemoryCard::at_of(size_t i, uint64_t &at) const
 {
-	if (!image.write(s.at + uint64_t(n) * s.size, record.data(), record.size()))
-		return why = "the image could not be written", false;
+	if (const Slots *s = home(i))
+		return at = s->of(entries[i].number), true;
+	if (songs_ == syfs::NONE || gone(i) || entries[i].kind != SYFS_TYPE_SONG || entries[i].parent != songs_)
+		return false;
+	return at = m1::CONTROL_AT + uint64_t(entries[i].number) * machine_of(format).song, true;
+}
+
+// a program's number as the records name it: the hundred of its bank, and its slot
+std::vector<std::pair<size_t, Bytes>> MemoryCard::exchanged(uint32_t a, uint32_t b) const
+{
+	std::vector<std::pair<size_t, Bytes>> out;
+	for (size_t i = 0; i < entries.size(); i++) {
+		if (gone(i))
+			continue;
+		Bytes d = records_[i].data;
+		bool changed = false;
+		for (uint32_t at : program_bytes(i))
+			if (d[at] == a || d[at] == b)
+				d[at] = uint8_t(d[at] == a ? b : a), changed = true;
+		if (changed)
+			out.emplace_back(i, std::move(d));
+	}
+	return out;
+}
+
+bool MemoryCard::follow(const std::vector<std::pair<size_t, Bytes>> &records, std::vector<Change> &changes, std::string &why) const
+{
+	for (const auto &[i, d] : records) {
+		uint64_t at;
+		if (!at_of(i, at))
+			return why = "a record that names it is not on the card", false;
+		const Slots *s = home(i);
+		if (s && d == blank(*s, entries[i].number))
+			return why = "a combination that plays it would read as a free slot", false;
+		changes.push_back({ at, d });
+	}
 	return true;
+}
+
+void MemoryCard::took(const std::vector<std::pair<size_t, Bytes>> &records)
+{
+	bool songs = false;
+	for (const auto &[i, d] : records) {
+		records_[i].data = d;
+		songs = songs || entries[i].kind == SYFS_TYPE_SONG;
+	}
+	if (songs)
+		resequence();
+}
+
+void MemoryCard::resequence()
+{
+	if (songs_ == syfs::NONE)
+		return;
+	const Bytes card = image.read(0, size_t(image.size()));
+	uint32_t at, size;
+	if (card.empty())
+		return;
+	records_[songs_].message = m1::steps(card, at, size)
+		? sequence_dump(machine_of(format), &card[m1::CONTROL_AT], &card[at], size, 0x30, 0) : Bytes {};
+}
+
+bool MemoryCard::commit(const std::vector<Change> &changes, std::string &why)
+{
+	std::vector<Bytes> was;
+	for (const Change &c : changes) {
+		was.push_back(image.read(c.at, c.bytes.size()));
+		if (was.back().size() != c.bytes.size())
+			return why = "the image could not be read", false;
+	}
+	size_t k = 0;
+	while (k < changes.size() && image.write(changes[k].at, changes[k].bytes.data(), changes[k].bytes.size()))
+		k++;
+	if (k == changes.size())
+		return true;
+	// the one that failed may be written in part: it and those before it put back as they were
+	bool back = true;
+	for (size_t j = k + 1; j-- > 0;) {
+		image.write(changes[j].at, was[j].data(), was[j].size());
+		back = image.read(changes[j].at, was[j].size()) == was[j] && back;
+	}
+	if (back)
+		return why = "the image could not be written", false;
+	settle();
+	return why = "the image could not be written, nor put back as it was: what the card now holds is listed", false;
+}
+
+// a slot whose bytes are not its entry's: the entry gone, and a new one where the slot holds a record
+void MemoryCard::settle()
+{
+	const Machine &m = machine_of(format);
+	for (const Slots &s : slots_)
+		for (uint32_t n = 0; n < s.count; n++) {
+			const Bytes now = image.read(s.of(n), s.size);
+			const size_t i = in(s, n);
+			if (now.empty() || (i != syfs::NONE && now == records_[i].data))
+				continue;
+			if (i != syfs::NONE)
+				drop(i);
+			if (now != blank(s, n))
+				record(m, s.kind, s.bank, s.place, n, now.data());
+		}
+	for (size_t i = 0; i < entries.size(); i++) {
+		uint64_t at;
+		if (entries[i].kind != SYFS_TYPE_SONG || !at_of(i, at))
+			continue;
+		const Bytes now = image.read(at, m.song);
+		if (!now.empty()) {
+			records_[i].data = now;
+			snprintf(entries[i].name, sizeof entries[i].name, "%s", name_of(&now[m.song_name]).c_str());
+		}
+	}
+	resequence();
+}
+
+void MemoryCard::drop(size_t i)
+{
+	dead.resize(entries.size(), false);
+	dead[i] = true;
+	program_at(i, NO_BANK, 0);
 }
 
 size_t MemoryCard::insert(size_t parent, syfs_key kind, Bytes rec, std::string &why)
@@ -234,31 +352,33 @@ size_t MemoryCard::insert(size_t parent, syfs_key kind, Bytes rec, std::string &
 	// a record that is what the format leaves would be no record
 	if (rec == blank(*to, n))
 		return why = "a record the card would hold as a free slot", syfs::NONE;
-	if (!put(*to, n, rec, why))
+	if (!commit({ { to->of(n), rec } }, why))
 		return syfs::NONE;
 	return record(machine_of(format), kind, to->bank, to->place, n, rec.data());
 }
 
+// A file's own bytes are one dump; a program's or combination's name is given to the record.  A file of several is
+// refused, since one node is made: the file opened as an image has each to transfer
 size_t MemoryCard::create(size_t parent, syfs_key type, syfs_key as, std::string_view name, uint64_t bytes, const Source &from,
 	std::string &why)
 {
-	// a file's own bytes are its dump; a program's or combination's name is given to the record
 	const bool file = type == SYFS_TYPE_FILE && (as == SYFS_AS_RAW || as == SYFS_NONE);
 	if (!file && !((type == SYFS_TYPE_PROGRAM || type == SYFS_TYPE_COMBINATION) && as == SYFS_AS_SYX))
 		return why = "a card takes programs and combinations as their exclusive messages", syfs::NONE;
-	if (!from || bytes > MAX_DUMP)
+	if (!from || !bytes || bytes > MAX_DUMP)
 		return why = bytes ? "more than a dump of a program or combination" : "no dump to make it of", syfs::NONE;
 	Bytes dump(static_cast<size_t>(bytes));
 	if (!from(0, dump.data(), dump.size()))
 		return why = "the dump could not be read", syfs::NONE;
-	const Machine &m = machine_of(format);
-	const Slots *s = parent == syfs::NONE ? nullptr : slots_of(parent);
 	Bytes record;
-	syfs_key kind = type;
-	if (file)
-		kind = s ? s->kind : syfs_key(single(m, SYFS_TYPE_PROGRAM, dump, record) ? SYFS_TYPE_PROGRAM : SYFS_TYPE_COMBINATION);
-	if (!single(m, kind, dump, record))
-		return why = kind == SYFS_TYPE_PROGRAM ? "no dump of a program of the card's machine" : "no dump of a combination of the card's machine", syfs::NONE;
+	syfs_key kind = SYFS_NONE;
+	const size_t count = dumps(machine_of(format), dump, kind, record);
+	if (count > 1)
+		return why = "a file of several dumps: each is copied in from the file opened as an image", syfs::NONE;
+	if (!count || (!file && kind != type))
+		return why = type == SYFS_TYPE_PROGRAM ? "no dump of a program of the card's machine"
+			: type == SYFS_TYPE_COMBINATION ? "no dump of a combination of the card's machine"
+			: "no dump of a program or combination of the card's machine", syfs::NONE;
 	if (!file && !name.empty() && !name_to(name, record.data(), why))
 		return syfs::NONE;
 	return insert(parent, kind, std::move(record), why);
@@ -269,11 +389,9 @@ bool MemoryCard::remove(size_t i, std::string &why)
 	const Slots *s = home(i);
 	if (!s)
 		return why = "only a program or combination is removed from a card", false;
-	if (!put(*s, entries[i].number, blank(*s, entries[i].number), why))
+	if (!commit({ { s->of(entries[i].number), blank(*s, entries[i].number) } }, why))
 		return false;
-	dead.resize(entries.size(), false);
-	dead[i] = true;
-	program_at(i, NO_BANK, 0);
+	drop(i);
 	return true;
 }
 
@@ -287,13 +405,14 @@ bool MemoryCard::rename(size_t i, std::string_view name, std::string &why)
 		return false;
 	if (r == blank(*s, entries[i].number))
 		return why = "a record the card would hold as a free slot", false;
-	if (!put(*s, entries[i].number, r, why))
+	if (!commit({ { s->of(entries[i].number), r } }, why))
 		return false;
 	records_[i].data = r;
 	snprintf(entries[i].name, sizeof entries[i].name, "%s", name_of(r.data()).c_str());
 	return true;
 }
 
+// what names a program moved names it where it now is; a drum program keeps its kit
 bool MemoryCard::move(size_t i, size_t parent, std::string &why)
 {
 	const Slots *from = home(i), *to = parent == syfs::NONE ? nullptr : slots_of(parent);
@@ -308,11 +427,19 @@ bool MemoryCard::move(size_t i, size_t parent, std::string &why)
 		return why = "the bank has no free slot", false;
 	if (records_[i].data == blank(*to, n))
 		return why = "a record the card would hold as a free slot there", false;
-	if (!put(*to, n, records_[i].data, why) || !put(*from, was, blank(*from, was), why))
+	const size_t kit = kit_of(i, from->place), other = kit_of(i, to->place);
+	if (kit != other && (kit == syfs::NONE || other == syfs::NONE || records_[kit].data != records_[other].data))
+		return why = "a drum program plays its bank's kit, and the other bank's of its number is another", false;
+	std::vector<Change> changes { { to->of(n), records_[i].data }, { from->of(was), blank(*from, was) } };
+	std::vector<std::pair<size_t, Bytes>> named;
+	if (entries[i].kind == SYFS_TYPE_PROGRAM)
+		named = exchanged(from->place * BANK + was, to->place * BANK + n);
+	if (!follow(named, changes, why) || !commit(changes, why))
 		return false;
 	entries[i].parent = to->bank, entries[i].number = n;
 	if (entries[i].kind == SYFS_TYPE_PROGRAM)
 		program_at(i, to->place, n);
+	took(named);
 	return true;
 }
 
@@ -331,7 +458,11 @@ bool MemoryCard::renumber(size_t i, int64_t number, std::string &why)
 	const Bytes there = other != syfs::NONE ? records_[other].data : blank(*s, was);
 	if (records_[i].data == blank(*s, n) || (other != syfs::NONE && there == blank(*s, was)))
 		return why = "a record the card would hold as a free slot there", false;
-	if (!put(*s, n, records_[i].data, why) || !put(*s, was, there, why))
+	std::vector<Change> changes { { s->of(n), records_[i].data }, { s->of(was), there } };
+	std::vector<std::pair<size_t, Bytes>> named;
+	if (s->kind == SYFS_TYPE_PROGRAM)
+		named = exchanged(s->place * BANK + was, s->place * BANK + n);
+	if (!follow(named, changes, why) || !commit(changes, why))
 		return false;
 	entries[i].number = n;
 	if (entries[i].kind == SYFS_TYPE_PROGRAM)
@@ -341,6 +472,7 @@ bool MemoryCard::renumber(size_t i, int64_t number, std::string &why)
 		if (entries[other].kind == SYFS_TYPE_PROGRAM)
 			program_at(other, s->place, was);
 	}
+	took(named);
 	return true;
 }
 

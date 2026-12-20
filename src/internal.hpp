@@ -134,10 +134,12 @@ public:
 	virtual bool remove(size_t, std::string &why) { return why = "the format is not written", false; }
 	//! Gives entry i another name.
 	virtual bool rename(size_t, std::string_view, std::string &why) { return why = "the format is not written", false; }
-	//! Whether its entries are named anew.
-	virtual bool names() const { return writes(); }
-	//! Whether its entries are given another number: a slot of their list.
-	virtual bool numbers() const { return false; }
+	//! Whether entry i is named anew.
+	virtual bool names(size_t) const { return writes(); }
+	//! Whether entry i is given another number: a slot of its list.
+	virtual bool numbers(size_t) const { return false; }
+	//! Whether a bank's entries are slots of a list, listed in their numbers' order.
+	virtual bool slots() const { return false; }
 	//! Gives entry i another number in its list.
 	virtual bool renumber(size_t, int64_t, std::string &why) { return why = "the property cannot be written", false; }
 	//! Copies entry i of another image in, where this format takes that image's entries whole, with what they use.

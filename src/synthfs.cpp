@@ -184,6 +184,12 @@ struct syfs_image {
 			if (std::find(types.begin(), types.end(), e[i].kind) == types.end())
 				types.push_back(e[i].kind);
 		}
+		// a bank's slots in their order, whichever was written last
+		if (medium->slots())
+			for (size_t i = 0; i < e.size(); i++)
+				if (e[i].kind == SYFS_TYPE_BANK)
+					std::stable_sort(kids[i + 1].begin(), kids[i + 1].end(),
+						[&](syfs_node a, syfs_node b) { return e[a - 1].number < e[b - 1].number; });
 		sample_of = syx_of = NONE;
 	}
 
@@ -521,7 +527,9 @@ int syfs_create(const syfs_io *io, syfs_key format, syfs_key medium, const syfs_
 	const bool korg = format == SYFS_FORMAT_KORG_M1 || format == SYFS_FORMAT_KORG_01W;
 	if (medium == SYFS_NONE)
 		medium = korg ? SYFS_MEDIUM_CARD : io->size == 720 * 1024 || io->size == 1440 * 1024 ? SYFS_MEDIUM_FLOPPY : SYFS_MEDIUM_DISK;
-	if (korg && medium == SYFS_MEDIUM_CARD) {
+	if (korg && medium != SYFS_MEDIUM_CARD)
+		return say(err, err_size, "a Korg format is made as a memory card only"), 0;
+	if (korg) {
 		if (label && *label)
 			return say(err, err_size, "the format holds no name"), 0;
 		std::string why;
@@ -720,7 +728,8 @@ int syfs_prop_at(syfs_image *im, syfs_node n, size_t i, syfs_prop *out)
 		for (size_t k = 0; k < count; k++) {
 			Value v = im->value(n, keys[k]);
 			if (v.kind != SYFS_NONE && !i--) {
-				const bool named = keys[k] == SYFS_PROP_NAME && im->medium->names(), numbered = keys[k] == SYFS_PROP_NUMBER && im->medium->numbers();
+				const bool named = keys[k] == SYFS_PROP_NAME && n && im->medium->names(n - 1);
+				const bool numbered = keys[k] == SYFS_PROP_NUMBER && n && im->medium->numbers(n - 1);
 				*out = { keys[k], v.kind, n && (named || numbered) && im->writable };
 				return true;
 			}
@@ -771,7 +780,7 @@ int syfs_set_int(syfs_image *im, syfs_node n, syfs_key key, int64_t value)
 	if (!im)
 		return 0;
 	im->error = "the property cannot be written";
-	if (key != SYFS_PROP_NUMBER || !im->entry(n) || !im->medium->numbers() || !im->changes())
+	if (key != SYFS_PROP_NUMBER || !im->entry(n) || !im->medium->numbers(n - 1) || !im->changes())
 		return 0;
 	try {
 		std::string why;

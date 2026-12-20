@@ -75,7 +75,7 @@ public:
 	void identify() override;
 	//! Written by taking another S-700 disk's entries in, each with what it uses (docs/formats.md).
 	bool writes() const override { return true; }
-	bool names() const override { return false; }
+	bool names(size_t) const override { return false; }
 	size_t adopt(const Medium &from, size_t i, size_t parent, std::string &why, bool &taken) override;
 	bool data_sets(size_t i, std::vector<uint8_t> &out) const override;
 

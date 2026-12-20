@@ -9,7 +9,6 @@ namespace syfs::korg {
 
 namespace w01 {
 namespace {
-constexpr char SYSTEM[] = "X-011 1990";
 constexpr uint8_t SONGS = 0x10, INTERNAL = 0xFF;
 constexpr uint32_t FIRST_STEP = 0x1120;  // the block the machine counts the steps' first as
 }
@@ -27,7 +26,7 @@ constexpr Layout LAYOUTS[] = { { 100, 0x97B0, 0xC820 }, { 50, 0xCBD0, 0xE408 } }
 namespace {
 
 constexpr uint64_t HALF = 0x8000, MEMORY = 0x10000;
-constexpr uint32_t BANK = 100, GLOBAL = 21, KITS = 4, KEYS = 30;
+constexpr uint32_t BANK = 100, GLOBAL = 21, KITS = 4;
 using namespace m1;
 
 // a 01/W's bank of 32 KB: the byte of its header that says what it has
@@ -128,6 +127,16 @@ Bytes m1_global(const Bytes &card)
 
 // ---- memory cards
 
+// the sequence data's bytes are where the patterns end, the control data's last two
+bool m1::steps(const Bytes &card, uint32_t &at, uint32_t &size)
+{
+	const Machine &m = machine_of(SYFS_FORMAT_KORG_M1);
+	if (card.size() != m1::CARD)
+		return false;
+	at = card[4] == SONGS_ONLY ? m1::STEPS_ONLY_AT : m1::STEPS_AT, size = le16(&card[m1::CONTROL_AT + m.control - 2]);
+	return at + size <= m1::STEPS_END && size % m.step == 0;
+}
+
 syfs_key MemoryCard::probe(const Image &im)
 {
 	uint8_t h[16];
@@ -173,10 +182,9 @@ void MemoryCard::list()
 			global_m1(m1_global(card).data(), place, 0x30, 0);
 		}
 		if (kind != SOUNDS) {
-			// the sequence data's bytes are where the patterns end, the control data's last two
-			const uint32_t at = kind == SONGS_ONLY ? m1::STEPS_ONLY_AT : m1::STEPS_AT, size = le16(&card[m1::CONTROL_AT + m.control - 2]);
-			const bool whole = at + size <= m1::STEPS_END && size % m.step == 0;
-			songs(m, &card[m1::CONTROL_AT], whole ? &card[at] : nullptr, size, 0x30, 0);
+			uint32_t at, size;
+			const bool whole = m1::steps(card, at, size);
+			songs_ = songs(m, &card[m1::CONTROL_AT], whole ? &card[at] : nullptr, size, 0x30, 0);
 		}
 		return;
 	}

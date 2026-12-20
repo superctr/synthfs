@@ -56,6 +56,7 @@ const Machine &machine_of(syfs_key format);
 //! A 01/W's records as it keeps them itself: a bank of 32 KB, alike in its memory, its cards and on its disks.
 namespace w01 {
 inline constexpr char KEY[] = "KORG!";                    //!< At the start of a bank, but of a disk's second.
+inline constexpr char SYSTEM[] = "X-011 1990";             //!< After the key and a byte.
 inline constexpr uint32_t BANK = 0x8000, COUNT = 100;       //!< A bank's bytes; its programs and its combinations.
 inline constexpr uint32_t KITS_AT = 0x34, KIT = 60 * 22, COMBINATIONS_AT = 0xA84, PROGRAMS_AT = 0x3C84;
 inline constexpr uint32_t STEPS_AT = 0x10, CONTROL_AT = 0x7270;  //!< A sequencer memory's.
@@ -75,11 +76,13 @@ bool steps(const uint8_t *control, uint32_t &bytes);
 
 //! An M1's memory card's records.
 namespace m1 {
-inline constexpr uint32_t CARD = 0x8000;
+inline constexpr uint32_t CARD = 0x8000, KEYS = 30;        //!< A card's bytes; a drum kit's keys.
 inline constexpr uint32_t GLOBAL_AT = 0x10, SCALE_AT = 0x1A, KITS_AT = 0x29, KEY = 10, COMBINATIONS_AT = 0x4D9;
 inline constexpr uint32_t CONTROL_AT = 0x7A0E, STEPS_AT = 0x3900, STEPS_ONLY_AT = 0x10, STEPS_END = 0x7A0E;
 //! What a card was formatted as, its header's fifth byte.
 enum : uint8_t { SOUNDS = 0x10, SOUNDS_AND_SONGS = 0x11, SONGS_ONLY = 0x12 };
+//! Where a card's songs' steps start and their bytes, by its control data; false where they do not lie whole on it.
+bool steps(const Bytes &card, uint32_t &at, uint32_t &size);
 }
 
 //! Programs, combinations, drum kits and songs, whatever holds them.
@@ -92,8 +95,8 @@ public:
 	bool data_sets(size_t i, std::vector<uint8_t> &out) const override;
 	//! Entry i's record as its machine dumps it, with the machine; null where it is no program or combination.
 	const Bytes *record_of(size_t i, const Machine *&m) const;
-	//! The record of the first dump of a program or combination (kind) of a machine's to its edit buffer in bytes.
-	static bool single(const Machine &m, syfs_key kind, const Bytes &bytes, Bytes &out);
+	//! The dumps of a machine's programs and combinations to its edit buffer in bytes: their count, the first's kind and record.
+	static size_t dumps(const Machine &m, const Bytes &bytes, syfs_key &kind, Bytes &out);
 
 protected:
 	//! The banks of a machine's: within it, and where a program's number at or above 100 is.
@@ -124,6 +127,8 @@ protected:
 	void all_data(const Machine &m, const Bytes &d, uint32_t count, size_t steps, uint8_t device, uint8_t flag);
 	//! The ten songs from their control data, as a bank that reads as the whole sequence dump where data is given.
 	size_t songs(const Machine &m, const uint8_t *control, const uint8_t *data, size_t size, uint8_t device, uint8_t flag);
+	//! The dump of the songs' control data and size bytes of steps.
+	static Bytes sequence_dump(const Machine &m, const uint8_t *control, const uint8_t *data, size_t size, uint8_t device, uint8_t flag);
 	//! An M1's global data and drum kits, 861 bytes as dumped.
 	void global_m1(const uint8_t *data, const Place &p, uint8_t device, uint8_t flag);
 	//! A 01/W's four drum kits, 1680 bytes as dumped.
@@ -133,6 +138,10 @@ protected:
 	//! A program or combination of a bank (parent), its number there; bank the hundred its number is in, where it has one.
 	size_t record(const Machine &m, syfs_key kind, size_t parent, uint32_t bank, uint32_t number, const uint8_t *data,
 		uint8_t device = 0x30);
+	//! The bytes of record i that name a program by its number: a combination's timbres' that play, a song's tracks'.
+	std::vector<uint32_t> program_bytes(size_t i) const;
+	//! The kit drum program i plays where it is in a bank (0 or 1); syfs::NONE where it is no drum program or that has none.
+	size_t kit_of(size_t i, uint32_t bank) const;
 	//! Program i is now the number of a bank, NO_BANK: none.
 	void program_at(size_t i, uint32_t bank, uint32_t number);
 	//! An entry that is no record, under the current one; message is what it reads as.
@@ -175,7 +184,10 @@ public:
 
 //! An M1's memory card of 32 KB, a 01/W's of 32 or 64.
 /*!
- * Its programs and combinations are written in their slots, a bank's slots each one entry or free.
+ * Its programs and combinations are written in their slots, a bank's slots each one entry or free.  Each change is
+ * written whole or put back; where it cannot be put back the entries are read again from the card as it is.  The
+ * records that name a program by its number (a combination's timbres, an M1's song's tracks) follow it to another
+ * slot.
  */
 class MemoryCard final : public Sounds {
 public:
@@ -186,7 +198,10 @@ public:
 	void identify() override;
 	void list() override;
 	bool writes() const override { return true; }
-	bool numbers() const override { return true; }
+	//! A program or combination of the card's own.
+	bool names(size_t i) const override { return home(i) != nullptr; }
+	bool numbers(size_t i) const override { return home(i) != nullptr; }
+	bool slots() const override { return true; }
 	//! A program or combination of its dump, a file's or a node's own (SYFS_AS_SYX), in a bank's first free slot.
 	size_t create(size_t parent, syfs_key type, syfs_key as, std::string_view name, uint64_t bytes, const Source &from,
 		std::string &why) override;
@@ -207,8 +222,15 @@ private:
 		syfs_key kind;
 		uint64_t at;
 		uint32_t count, size, place;
+		uint64_t of(uint32_t n) const { return at + uint64_t(n) * size; }
+	};
+	//! Bytes to write at a place of the card.
+	struct Change {
+		uint64_t at;
+		Bytes bytes;
 	};
 	std::vector<Slots> slots_;
+	size_t songs_ = syfs::NONE;  //!< The bank of an M1's card's songs.
 	//! The bank entry b's slots, or null.
 	const Slots *slots_of(size_t b) const;
 	//! The slots entry i is in, a program or combination of the card's own; null for any other.
@@ -221,7 +243,22 @@ private:
 	uint32_t first_free(const Slots &s) const;
 	//! The entry in slot n, or syfs::NONE.
 	size_t in(const Slots &s, uint32_t n) const;
-	bool put(const Slots &s, uint32_t n, const Bytes &record, std::string &why);
+	//! Where entry i's record lies on the card; false where it is none that is written there.
+	bool at_of(size_t i, uint64_t &at) const;
+	//! The records that name program a or b by its number, the two exchanged in them: what each becomes.
+	std::vector<std::pair<size_t, Bytes>> exchanged(uint32_t a, uint32_t b) const;
+	//! The records exchanged's changes added; false with why where one would read as a free slot.
+	bool follow(const std::vector<std::pair<size_t, Bytes>> &records, std::vector<Change> &changes, std::string &why) const;
+	//! The records exchanged taken as the entries' own, and the songs' dump made again where a song is one.
+	void took(const std::vector<std::pair<size_t, Bytes>> &records);
+	//! The songs' bank's dump made again from the card.
+	void resequence();
+	//! The changes written in order; where one fails, all put back, and what is not read again into the entries.
+	bool commit(const std::vector<Change> &changes, std::string &why);
+	//! The entries made to agree with the card as it is.
+	void settle();
+	//! Entry i gone from its slot.
+	void drop(size_t i);
 	//! A record of a kind put in a bank (syfs::NONE: the first of the kind with a free slot); the new entry.
 	size_t insert(size_t parent, syfs_key kind, Bytes rec, std::string &why);
 };

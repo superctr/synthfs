@@ -1157,8 +1157,11 @@ single bank are listed only, since a dump has four.
 **Written**: a program or combination is put in a bank's first free slot from its edit buffer's dump, given a name of
 the machine's characters (ten, blanks after it), moved to another slot of its bank (exchanged with what is there) or
 into another bank's first free slot, and removed, its slot written as the format leaves it.  A record that would read as
-a free slot is refused.  Nothing else of a card is written: the global data, the kits (a 01/W card's carry their
-sounds' waves, which a dump has not) and the songs.
+a free slot is refused.  A program's number as a combination's timbre or an M1's song's track names it is its bank's
+place (an M1's card 1, a 01/W's C 0 and D 1) times 100 and its slot: where a program is given another slot or bank,
+those that name it (as `uses` reads them) are written with its new one, and those that named the slot it goes to with
+the one it left.  Nothing else of a card is written: the global data, the kits (a 01/W card's carry their sounds'
+waves, which a dump has not) and the songs but for those numbers.
 
 Checked against both machines' own programs run under emulation: their formats of each kind and size give these bytes,
 and saving A and B over a card of 64 and of 32 KB too; programs and combinations written by the write request read here
