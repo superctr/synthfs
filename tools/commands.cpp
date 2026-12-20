@@ -636,7 +636,15 @@ int make(Session &, const Args &a)
 	const syfs_io io { f, file_read, file_write, size, nullptr, nullptr };
 	char err[256] = "";
 	bool ok = !ftruncate(fileno(f), off_t(size));
-	ok = ok && syfs_create(&io, format, medium, a.get('l'), err, sizeof err);
+	// the options a comma between each
+	std::vector<syfs_key> options;
+	for (std::string rest = a.has('k') ? a.get('k') : ""; !rest.empty();) {
+		const size_t comma = rest.find(',');
+		options.push_back(syfs_key_of(rest.substr(0, comma).c_str()));
+		rest = comma == std::string::npos ? "" : rest.substr(comma + 1);
+	}
+	options.push_back(SYFS_NONE);
+	ok = ok && syfs_create(&io, format, medium, options.data(), a.get('l'), err, sizeof err);
 	if (fclose(f))
 		ok = false;
 	if (!ok) {
@@ -728,10 +736,12 @@ const std::vector<Command> table = {
 	{ "convert", "", NO_IMAGE, 2, 2, "IN OUT",
 		"An image into another container: a raw image into a dynamic VHD where OUT ends .vhd, else a VHD's or HFE's\n"
 		"sectors out into a raw image.  Never over a file already there.", convert },
-	{ "create", "m:l:f", NO_IMAGE, 3, 3, "[-m MEDIUM] [-l LABEL] [-f] FORMAT SIZE FILE",
+	{ "create", "m:k:l:f", NO_IMAGE, 3, 3, "[-m MEDIUM] [-k OPTION[,OPTION...]] [-l LABEL] [-f] FORMAT SIZE FILE",
 		"An empty volume of SIZE bytes (or K, M) made: FORMAT fat, s760 or s770, korg-m1 or korg-01w for a memory\n"
 		"card, or none with -m smartmedia for a blank card.\n"
 		"  -m MEDIUM  floppy, disk, card or smartmedia (by the size and format without it)\n"
+		"  -k OPTIONS how it is made, the format's own choices, a comma between each: an M1's card's layout sounds\n"
+		"             (the default), sounds-and-songs or songs\n"
 		"  -l LABEL   the volume's label\n  -f         write over a file already there", make },
 	{ "open", "w", SHELL, 1, 1, "[-w] IMAGE", "Another image opened in place of this one; -w for writing.", open },
 	{ "cd", "", SHELL, 0, 1, "[PATH]", "Stand at a node (the image without PATH).", cd },

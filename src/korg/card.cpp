@@ -102,27 +102,56 @@ Bytes w01_card_bank(uint8_t half)
 	return b;
 }
 
-// An M1's card of 100 programs and 100 combinations as its format leaves it: the global data and kits of a memory
-// never stored to, each kit's keys the machine's first thirty drum sounds a whole tone apart from C2, the rest zero
-Bytes m1_card()
+// An M1's card as its format leaves it: with sounds the global data and kits of a memory never stored to, each kit's
+// keys the machine's first thirty drum sounds a whole tone apart from C2; with songs ten empty songs and a hundred
+// empty patterns; the rest zero
+Bytes m1_card(uint8_t kind)
 {
 	Bytes b(m1::CARD);
-	memcpy(&b[0], "KORG", 4), b[4] = m1::SOUNDS, b[5] = 1;
-	b[m1::GLOBAL_AT + 2] = 1, b[0x18] = 1, b[0x19] = 7;
-	for (uint32_t k = 0; k < 4 * KEYS; k++) {
-		uint8_t *e = &b[m1::KITS_AT + k * m1::KEY];
-		e[0] = uint8_t(k % KEYS), e[2] = e[5] = uint8_t(36 + 2 * (k % KEYS)), e[3] = 5;
+	memcpy(&b[0], "KORG", 4), b[4] = kind, b[5] = 1;
+	if (kind != m1::SONGS_ONLY) {
+		b[m1::GLOBAL_AT + 2] = 1, b[0x18] = 1, b[0x19] = 7;
+		for (uint32_t k = 0; k < 4 * KEYS; k++) {
+			uint8_t *e = &b[m1::KITS_AT + k * m1::KEY];
+			e[0] = uint8_t(k % KEYS), e[2] = e[5] = uint8_t(36 + 2 * (k % KEYS)), e[3] = 5;
+		}
 	}
+	if (kind == m1::SOUNDS)
+		return b;
+	const Machine &m = machine_of(SYFS_FORMAT_KORG_M1);
+	for (uint32_t k = 0; k < 10; k++) {
+		uint8_t *s = &b[m1::CONTROL_AT + k * m.song];
+		for (uint8_t t = 0; t < 8; t++)
+			s[t] = t, s[8 + t] = 3;
+		s[16] = 4, s[17] = 120, s[19] = 20, s[30] = 4;
+		memset(s + m.song_name, ' ', 10);
+		for (uint32_t t = 0; t < 8; t++)
+			s[56 + 5 * t + 1] = 99, s[56 + 5 * t + 4] = 5;
+	}
+	for (uint32_t k = 0; k < BANK; k++)
+		b[m1::CONTROL_AT + 10 * m.song + 2 * k] = 4, b[m1::CONTROL_AT + 10 * m.song + 2 * k + 1] = 1;
 	return b;
 }
 
 }
 
-bool format_card(const syfs_io &io, syfs_key format, std::string &why)
+bool format_card(const syfs_io &io, syfs_key format, const syfs_key *options, std::string &why)
 {
+	const bool m1 = format == SYFS_FORMAT_KORG_M1;
+	syfs_key layout = SYFS_NONE;
+	for (const syfs_key *o = options; o && *o; o++) {
+		const bool known = *o == SYFS_LAYOUT_SOUNDS || (m1 && (*o == SYFS_LAYOUT_SOUNDS_AND_SONGS || *o == SYFS_LAYOUT_SONGS));
+		if (!known) {
+			const char *name = syfs_name(*o);
+			return why = std::string(m1 ? "an M1's card takes no option " : "a 01/W's card takes no option ") + (name ? name : "of that key"), false;
+		}
+		if (layout != SYFS_NONE && layout != *o)
+			return why = "two layouts asked for", false;
+		layout = *o;
+	}
 	Bytes card;
-	if (format == SYFS_FORMAT_KORG_M1 && io.size == m1::CARD)
-		card = m1_card();
+	if (m1 && io.size == m1::CARD)
+		card = m1_card(layout == SYFS_LAYOUT_SONGS ? m1::SONGS_ONLY : layout == SYFS_LAYOUT_SOUNDS_AND_SONGS ? m1::SOUNDS_AND_SONGS : m1::SOUNDS);
 	else if (format == SYFS_FORMAT_KORG_01W && (io.size == HALF || io.size == 2 * HALF))
 		for (uint8_t half = 0; half < io.size / HALF; half++) {
 			const Bytes b = w01_card_bank(half);

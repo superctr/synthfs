@@ -137,3 +137,16 @@ bank's first free slot; `syfs_remove` leaves the slot free, as the card's format
 writable, a new number taking that slot and exchanging the node with what is in it; `syfs_move` puts it in another
 bank of its kind's first free slot; `syfs_transfer` copies one of the card's machine's in from any image that has
 it.  The global data, the drum kits and the songs are not written.
+
+## Options of a format
+
+`syfs_create` takes a list of option keys, each a choice a format defines of how its volume is made; none given is
+the format's defaults.  Several may be given at once, in any order; a format refuses a key it does not take and two
+that contradict each other.  The size is always the image's.  The keys so far are layouts, what a volume is made to
+hold; one is taken at a time:
+
+| key | |
+|---|---|
+| `sounds` | a Korg M1's memory card of 100 programs and 100 combinations (the default); a 01/W's card |
+| `sounds-and-songs` | a Korg M1's memory card of 50 programs, 50 combinations and songs |
+| `songs` | a Korg M1's memory card of songs alone |

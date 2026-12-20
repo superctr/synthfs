@@ -77,6 +77,10 @@ for f in drums.raw drums.m1; do
 done
 
 # a 01/W's memory card made, a program's dump put in, given a slot and a name, read back, and removed
+check '"$synthfs" create -k songs korg-m1 32K songs.card && "$synthfs" scan songs.card | grep -q "^Korg M1  *card   1 bank 10 songs  songs.card$"'
+check '! "$synthfs" create -k songs korg-01w 32K no.card 2> /dev/null'
+check '! "$synthfs" create -k songs,sounds korg-m1 32K no.card 2> /dev/null'
+check '"$synthfs" create -k songs,songs korg-m1 32K again.card && cmp -s songs.card again.card'
 check '"$synthfs" create korg-01w 32K w.card'
 cp w.card blank.card
 {

@@ -50,6 +50,10 @@ enum syfs_keys {
 	SYFS_MEDIUM_FILE = 0x2aea5743,            //!< "file"
 	SYFS_MEDIUM_MEMORY = 0x04e9f1ae,          //!< "memory"
 
+	SYFS_LAYOUT_SOUNDS = 0x0662faa5,          //!< "sounds"
+	SYFS_LAYOUT_SOUNDS_AND_SONGS = 0x1d4069b2, //!< "sounds-and-songs"
+	SYFS_LAYOUT_SONGS = 0x3d27b025,           //!< "songs"
+
 	SYFS_TYPE_IMAGE = 0x335135fa,             //!< "image"
 	SYFS_TYPE_PARTITION = 0x59095409,         //!< "partition"
 	SYFS_TYPE_VOLUME = 0x2ee0698f,            //!< "volume"
@@ -172,6 +176,9 @@ enum syfs_keys {
 	X(SYFS_MEDIUM_SMARTMEDIA, "medium", "smartmedia", "SmartMedia") \
 	X(SYFS_MEDIUM_FILE, "medium", "file", "file") \
 	X(SYFS_MEDIUM_MEMORY, "medium", "memory", "memory") \
+	X(SYFS_LAYOUT_SOUNDS, "layout", "sounds", "sounds") \
+	X(SYFS_LAYOUT_SOUNDS_AND_SONGS, "layout", "sounds-and-songs", "sounds and songs") \
+	X(SYFS_LAYOUT_SONGS, "layout", "songs", "songs") \
 	X(SYFS_TYPE_IMAGE, "type", "image", "image") \
 	X(SYFS_TYPE_PARTITION, "type", "partition", "partition") \
 	X(SYFS_TYPE_VOLUME, "type", "volume", "volume") \

@@ -231,12 +231,12 @@ static size_t sample_read(syfs_image *fs, size_t i, uint64_t first, int16_t *out
 
 static int make(syfs_key format, syfs_key medium, const syfs_io *io, const char *label, char *err, size_t err_size)
 {
-	return syfs_create(io, format, medium, label, err, err_size);
+	return syfs_create(io, format, medium, nullptr, label, err, err_size);
 }
 
 static int make(syfs_key format, syfs_key medium, const syfs_io *io, char *err, size_t err_size)
 {
-	return syfs_create(io, format, medium, nullptr, err, err_size);
+	return syfs_create(io, format, medium, nullptr, nullptr, err, err_size);
 }
 
 static void put16(Bytes &b, size_t at, uint16_t v)
@@ -1536,25 +1536,25 @@ static void test_format_s700()
 		Sparse named(8 << 20);
 		syfs_io nw = writer_of(named), nr = io_of(named);
 		uint8_t at[16];
-		CHECK(syfs_create(&nw, SYFS_FORMAT_S760, SYFS_MEDIUM_DISK, "My Sounds 12", err, sizeof err));
+		CHECK(syfs_create(&nw, SYFS_FORMAT_S760, SYFS_MEDIUM_DISK, nullptr, "My Sounds 12", err, sizeof err));
 		named.get(0x100, at, 16);
 		CHECK(!memcmp(at, "ID0:My Sounds 12", 16));
 		syfs_image *fs = syfs_open(&nr, nullptr, 0);
 		CHECK(fs && text_of(fs, SYFS_PROP_VOLUME) == "My Sounds 12" && !strcmp(label_of(fs), "S-760 System Disk    Ver. 2.24"));
 		close_image(fs);
-		CHECK(syfs_create(&nw, SYFS_FORMAT_S770, SYFS_MEDIUM_DISK, "Short", err, sizeof err));
+		CHECK(syfs_create(&nw, SYFS_FORMAT_S770, SYFS_MEDIUM_DISK, nullptr, "Short", err, sizeof err));
 		named.get(0x100, at, 16);
 		CHECK(!memcmp(at, "ID0:Short       ", 16));
-		CHECK(syfs_create(&nw, SYFS_FORMAT_S770, SYFS_MEDIUM_DISK, nullptr, err, sizeof err));
+		CHECK(syfs_create(&nw, SYFS_FORMAT_S770, SYFS_MEDIUM_DISK, nullptr, nullptr, err, sizeof err));
 		fs = syfs_open(&nr, nullptr, 0);
 		CHECK(fs && text_of(fs, SYFS_PROP_VOLUME) == "Formatted");
 		close_image(fs);
 		err[0] = 0;
-		CHECK(!syfs_create(&nw, SYFS_FORMAT_S760, SYFS_MEDIUM_DISK, "Thirteen long", err, sizeof err) && err[0]);
-		CHECK(!syfs_create(&nw, SYFS_FORMAT_S760, SYFS_MEDIUM_DISK, "Bj\xC3\xB6rk", err, sizeof err));
+		CHECK(!syfs_create(&nw, SYFS_FORMAT_S760, SYFS_MEDIUM_DISK, nullptr, "Thirteen long", err, sizeof err) && err[0]);
+		CHECK(!syfs_create(&nw, SYFS_FORMAT_S760, SYFS_MEDIUM_DISK, nullptr, "Bj\xC3\xB6rk", err, sizeof err));
 		Sparse flop(1440 * 1024);
 		syfs_io fw = writer_of(flop);
-		CHECK(!syfs_create(&fw, SYFS_FORMAT_S760, SYFS_MEDIUM_FLOPPY, "Name", err, sizeof err));
+		CHECK(!syfs_create(&fw, SYFS_FORMAT_S760, SYFS_MEDIUM_FLOPPY, nullptr, "Name", err, sizeof err));
 	}
 
 	// floppies: sector 0, every other sector the format's fill
@@ -2145,7 +2145,7 @@ static void test_smartmedia()
 	for (unsigned mb : { 2u, 8u, 64u }) {
 		Sparse blank(1024 + uint64_t(mb) * 1048576 / 32 * 33);
 		w = writer_of(blank);
-		CHECK(syfs_create(&w, SYFS_NONE, SYFS_MEDIUM_SMARTMEDIA, nullptr, err, sizeof err));
+		CHECK(syfs_create(&w, SYFS_NONE, SYFS_MEDIUM_SMARTMEDIA, nullptr, nullptr, err, sizeof err));
 		uint8_t head[1024 + 4];
 		blank.get(0, head, sizeof head);
 		CHECK(head[0] == 0xEC && head[1] == (mb == 2 ? 0xEA : mb == 8 ? 0xE6 : 0x76) && head[2] == 0xA5 && !head[3]
@@ -2169,7 +2169,7 @@ static void test_smartmedia()
 	for (unsigned mb : { 8u, 16u, 32u, 64u, 128u }) {
 		Sparse made(1024 + uint64_t(mb) * 1048576 / 32 * 33);
 		w = writer_of(made);
-		CHECK(syfs_create(&w, SYFS_FORMAT_FAT, SYFS_MEDIUM_SMARTMEDIA, "xv-5080", err, sizeof err));
+		CHECK(syfs_create(&w, SYFS_FORMAT_FAT, SYFS_MEDIUM_SMARTMEDIA, nullptr, "xv-5080", err, sizeof err));
 		io = io_of(made);
 		CHECK(probe(&io, &medium) == SYFS_FORMAT_FAT && medium == SYFS_MEDIUM_SMARTMEDIA);
 		fs = syfs_open(&io, nullptr, 0);
@@ -2215,22 +2215,22 @@ static void test_smartmedia()
 	{
 		Sparse made(1024 + uint64_t(32) * 1048576 / 32 * 33), small(1024 + uint64_t(4) * 1048576 / 32 * 33);
 		w = writer_of(made);
-		CHECK(syfs_create(&w, SYFS_FORMAT_FAT, SYFS_MEDIUM_SMARTMEDIA, nullptr, err, sizeof err));
+		CHECK(syfs_create(&w, SYFS_FORMAT_FAT, SYFS_MEDIUM_SMARTMEDIA, nullptr, nullptr, err, sizeof err));
 		io = io_of(made);
 		fs = syfs_open(&io, nullptr, 0);
 		CHECK(fs && !*label_of(fs) && count_of(fs) == 1);
 		close_image(fs);
 		err[0] = 0;
-		CHECK(!syfs_create(&w, SYFS_FORMAT_FAT, SYFS_MEDIUM_SMARTMEDIA, "TWELVE CHARS", err, sizeof err) && err[0]);
-		CHECK(!syfs_create(&w, SYFS_NONE, SYFS_MEDIUM_SMARTMEDIA, "NAME", err, sizeof err));
+		CHECK(!syfs_create(&w, SYFS_FORMAT_FAT, SYFS_MEDIUM_SMARTMEDIA, nullptr, "TWELVE CHARS", err, sizeof err) && err[0]);
+		CHECK(!syfs_create(&w, SYFS_NONE, SYFS_MEDIUM_SMARTMEDIA, nullptr, "NAME", err, sizeof err));
 		w = writer_of(small);
-		CHECK(!syfs_create(&w, SYFS_FORMAT_FAT, SYFS_MEDIUM_SMARTMEDIA, nullptr, err, sizeof err));
+		CHECK(!syfs_create(&w, SYFS_FORMAT_FAT, SYFS_MEDIUM_SMARTMEDIA, nullptr, nullptr, err, sizeof err));
 	}
 	Sparse odd(5 << 20);
 	w = writer_of(odd);
 	err[0] = 0;
-	CHECK(!syfs_create(&w, SYFS_NONE, SYFS_MEDIUM_SMARTMEDIA, nullptr, err, sizeof err) && err[0]);
-	CHECK(!syfs_create(&w, SYFS_FORMAT_S760, SYFS_MEDIUM_SMARTMEDIA, nullptr, err, sizeof err));
+	CHECK(!syfs_create(&w, SYFS_NONE, SYFS_MEDIUM_SMARTMEDIA, nullptr, nullptr, err, sizeof err) && err[0]);
+	CHECK(!syfs_create(&w, SYFS_FORMAT_S760, SYFS_MEDIUM_SMARTMEDIA, nullptr, nullptr, err, sizeof err));
 }
 
 // ---- VHD: a disk written as a dynamic VHD and read back; a fixed one; what is no VHD
@@ -2365,7 +2365,7 @@ static void test_vhd_written()
 	// formatted through the io: one block for the volume's structures.  A raw image beside it is given the same
 	// bytes from here on
 	syfs_io raw = writer_of(plain);
-	CHECK(syfs_create(&disk, SYFS_FORMAT_FAT, SYFS_MEDIUM_DISK, "WRITTEN", err, sizeof err));
+	CHECK(syfs_create(&disk, SYFS_FORMAT_FAT, SYFS_MEDIUM_DISK, nullptr, "WRITTEN", err, sizeof err));
 	CHECK(file.size == empty + 512 + 2 * MB);
 	for (uint64_t at = 0; at < 2 * MB; at += sizeof buf) {
 		CHECK(disk.read(disk.user, at, buf, sizeof buf) == sizeof buf);
@@ -2647,7 +2647,7 @@ static void test_fat_space()
 		     Volume { 32 * MB, SYFS_MEDIUM_DISK, 63 * 512, 16 }, Volume { 600 * MB, SYFS_MEDIUM_DISK, 63 * 512, 32 } }) {
 		Sparse img(v.bytes);
 		syfs_io rw { &img, sparse_read, sparse_write, img.size };
-		CHECK(syfs_create(&rw, SYFS_FORMAT_FAT, v.medium, "SPACE", err, sizeof err));
+		CHECK(syfs_create(&rw, SYFS_FORMAT_FAT, v.medium, nullptr, "SPACE", err, sizeof err));
 		// the geometry as the boot sector gives it
 		uint8_t bs[64];
 		img.get(v.base, bs, sizeof bs);
@@ -2712,7 +2712,7 @@ static void test_fat_written()
 		     Volume { 600 * MB, SYFS_MEDIUM_DISK, 63 * 512 } }) {
 		Sparse img(v.bytes);
 		syfs_io rw { &img, sparse_read, sparse_write, img.size };
-		CHECK(syfs_create(&rw, SYFS_FORMAT_FAT, v.medium, "WRITTEN", err, sizeof err));
+		CHECK(syfs_create(&rw, SYFS_FORMAT_FAT, v.medium, nullptr, "WRITTEN", err, sizeof err));
 		syfs_image *fs = syfs_open(&rw, nullptr, 0);
 		CHECK(fs && count_of(fs) == 0);
 		// files: a short name as it stands, a long one, one that is not ASCII, an empty one, one of many clusters
@@ -2792,7 +2792,7 @@ static void test_fat_written()
 	{
 		Sparse img(1440 * 1024);
 		syfs_io rw { &img, sparse_read, sparse_write, img.size };
-		CHECK(syfs_create(&rw, SYFS_FORMAT_FAT, SYFS_MEDIUM_FLOPPY, nullptr, err, sizeof err));
+		CHECK(syfs_create(&rw, SYFS_FORMAT_FAT, SYFS_MEDIUM_FLOPPY, nullptr, nullptr, err, sizeof err));
 		syfs_image *fs = syfs_open(&rw, nullptr, 0);
 		Bytes one = bytes_of(1, 1);
 		int made = 0;
@@ -2807,11 +2807,11 @@ static void test_fat_written()
 	{
 		Sparse src(4 * MB), dst(40 * MB);
 		syfs_io rs { &src, sparse_read, sparse_write, src.size }, rd { &dst, sparse_read, sparse_write, dst.size };
-		CHECK(syfs_create(&rs, SYFS_FORMAT_FAT, SYFS_MEDIUM_DISK, nullptr, err, sizeof err) == 0);
+		CHECK(syfs_create(&rs, SYFS_FORMAT_FAT, SYFS_MEDIUM_DISK, nullptr, nullptr, err, sizeof err) == 0);
 		Sparse flop(1440 * 1024);
 		rs = { &flop, sparse_read, sparse_write, flop.size };
-		CHECK(syfs_create(&rs, SYFS_FORMAT_FAT, SYFS_MEDIUM_FLOPPY, nullptr, err, sizeof err));
-		CHECK(syfs_create(&rd, SYFS_FORMAT_FAT, SYFS_MEDIUM_DISK, nullptr, err, sizeof err));
+		CHECK(syfs_create(&rs, SYFS_FORMAT_FAT, SYFS_MEDIUM_FLOPPY, nullptr, nullptr, err, sizeof err));
+		CHECK(syfs_create(&rd, SYFS_FORMAT_FAT, SYFS_MEDIUM_DISK, nullptr, nullptr, err, sizeof err));
 		syfs_image *from = syfs_open(&rs, nullptr, 0), *to = syfs_open(&rd, nullptr, 0);
 		Bytes a = bytes_of(9000, 4), b = bytes_of(123, 6);
 		const syfs_node dir = syfs_import(from, SYFS_ROOT, SYFS_TYPE_DIRECTORY, SYFS_AS_RAW, "Set", nullptr);
@@ -2842,7 +2842,7 @@ static void test_s700_taken()
 	for (syfs_key format : { SYFS_FORMAT_S760, SYFS_FORMAT_S770 }) {
 		Sparse disk(16 << 20);
 		syfs_io rw { &disk, sparse_read, sparse_write, disk.size };
-		CHECK(syfs_create(&rw, format, SYFS_MEDIUM_DISK, nullptr, err, sizeof err));
+		CHECK(syfs_create(&rw, format, SYFS_MEDIUM_DISK, nullptr, nullptr, err, sizeof err));
 		syfs_image *to = syfs_open(&rw, nullptr, 0);
 		CHECK(to && count_of(to) == 0);
 		// the patch first: with it its partials and their samples
@@ -2914,10 +2914,10 @@ static void test_s700_taken()
 	{
 		Sparse disk(16 << 20), fat(4 << 20);
 		syfs_io rw { &disk, sparse_read, sparse_write, disk.size }, rf { &fat, sparse_read, sparse_write, fat.size };
-		CHECK(syfs_create(&rw, SYFS_FORMAT_S770, SYFS_MEDIUM_DISK, nullptr, err, sizeof err));
+		CHECK(syfs_create(&rw, SYFS_FORMAT_S770, SYFS_MEDIUM_DISK, nullptr, nullptr, err, sizeof err));
 		Sparse flop(1440 * 1024);
 		rf = { &flop, sparse_read, sparse_write, flop.size };
-		CHECK(syfs_create(&rf, SYFS_FORMAT_FAT, SYFS_MEDIUM_FLOPPY, nullptr, err, sizeof err));
+		CHECK(syfs_create(&rf, SYFS_FORMAT_FAT, SYFS_MEDIUM_FLOPPY, nullptr, nullptr, err, sizeof err));
 		syfs_image *to = syfs_open(&rw, nullptr, 0), *files = syfs_open(&rf, nullptr, 0);
 		Bytes b = bytes_of(100, 1);
 		const syfs_node file = put_file(files, SYFS_ROOT, "A.BIN", b);
@@ -3761,7 +3761,7 @@ static void test_syx_xv()
 			Sparse disk(1440 * 1024);
 			syfs_io w { &disk, sparse_read, sparse_write, disk.size };
 			char err[128];
-			CHECK(syfs_create(&w, SYFS_FORMAT_FAT, SYFS_MEDIUM_FLOPPY, nullptr, err, sizeof err));
+			CHECK(syfs_create(&w, SYFS_FORMAT_FAT, SYFS_MEDIUM_FLOPPY, nullptr, nullptr, err, sizeof err));
 			syfs_image *fat = syfs_open(&w, nullptr, 0);
 			CHECK(fat && put_file(fat, SYFS_ROOT, "SOUND_00.SVD", svd) != SYFS_NO_NODE);
 			if (fat)
@@ -4380,8 +4380,8 @@ static void test_hfe()
 	// every format's floppies tell as they do raw: FAT on 2DD, an S-760's on 2HD, and 1024-byte sectors
 	Bytes fat(737280), s760(1474560);
 	syfs_io fio { &fat, mem_read, mem_write, fat.size() }, sio { &s760, mem_read, mem_write, s760.size() };
-	CHECK(syfs_create(&fio, SYFS_FORMAT_FAT, SYFS_MEDIUM_FLOPPY, "HFE", nullptr, 0));
-	CHECK(syfs_create(&sio, SYFS_FORMAT_S760, SYFS_MEDIUM_FLOPPY, nullptr, nullptr, 0));
+	CHECK(syfs_create(&fio, SYFS_FORMAT_FAT, SYFS_MEDIUM_FLOPPY, nullptr, "HFE", nullptr, 0));
+	CHECK(syfs_create(&sio, SYFS_FORMAT_S760, SYFS_MEDIUM_FLOPPY, nullptr, nullptr, nullptr, 0));
 	Bytes plain(819200);
 	for (size_t k = 0; k < plain.size(); k++)
 		plain[k] = uint8_t(k * 7 + k / 1024);
@@ -5357,6 +5357,49 @@ static void test_korg_cards()
 		// its slots are free: banks with nothing in them
 		auto kinds = kinds_of(card, m.format, SYFS_MEDIUM_CARD);
 		CHECK(!kinds[SYFS_TYPE_PROGRAM] && !kinds[SYFS_TYPE_COMBINATION] && kinds[SYFS_TYPE_BANK] == 1 + 2 * m.size / 0x8000);
+	}
+	// an M1's other two: 50 and 50 with songs, songs alone; layouts a format has not
+	for (auto [layout, crc] : { std::pair { SYFS_LAYOUT_SOUNDS, 0x937EEC8Bu }, { SYFS_LAYOUT_SOUNDS_AND_SONGS, 0x98A4D5B0u },
+			 { SYFS_LAYOUT_SONGS, 0xA85D3759u } }) {
+		Bytes card(0x8000);
+		syfs_io io { &card, mem_read, bytes_write, card.size() };
+		char err[128] = "";
+		const syfs_key options[] = { layout, SYFS_NONE };
+		CHECK(syfs_create(&io, SYFS_FORMAT_KORG_M1, SYFS_MEDIUM_CARD, options, nullptr, err, sizeof err) && crc32_of(card) == crc);
+		auto kinds = kinds_of(card, SYFS_FORMAT_KORG_M1, SYFS_MEDIUM_CARD);
+		CHECK(kinds[SYFS_TYPE_SONG] == (layout == SYFS_LAYOUT_SOUNDS ? 0u : 10u) && kinds[SYFS_TYPE_DRUM_KIT] == (layout == SYFS_LAYOUT_SONGS ? 0u : 4u));
+		if (layout != SYFS_LAYOUT_SOUNDS_AND_SONGS)
+			continue;
+		// fifty slots of each, and the songs as the dump of a sequencer with none
+		syfs_image *fs = syfs_open(&io, nullptr, 0);
+		CHECK(fs && exports(fs, at_path(fs, "Songs") - 1, "syx"));
+		if (fs) {
+			Bytes dump = korg_message(0x19, 0x40, {}, korg_records("Fifty", 1, 143));
+			for (int k = 0; k < 50; k++)
+				CHECK(korg_import(fs, at_path(fs, "Programs"), SYFS_TYPE_PROGRAM, SYFS_AS_SYX, "", dump) != SYFS_NO_NODE);
+			CHECK(korg_import(fs, at_path(fs, "Programs"), SYFS_TYPE_PROGRAM, SYFS_AS_SYX, "", dump) == SYFS_NO_NODE);
+			CHECK(!memcmp(&card[0x1D11 + 49 * 143], "Fifty0", 6));
+			syfs_close(fs);
+		}
+	}
+	{
+		Bytes card(0x10000);
+		syfs_io io { &card, mem_read, bytes_write, card.size() };
+		char err[128] = "";
+		const syfs_key songs[] = { SYFS_LAYOUT_SONGS, SYFS_NONE }, sounds[] = { SYFS_LAYOUT_SOUNDS, SYFS_NONE }, none[] = { SYFS_NONE };
+		const syfs_key unknown[] = { SYFS_LAYOUT_SOUNDS, SYFS_MEDIUM_DISK, SYFS_NONE };
+		const syfs_key two[] = { SYFS_LAYOUT_SONGS, SYFS_LAYOUT_SOUNDS, SYFS_NONE }, twice[] = { SYFS_LAYOUT_SONGS, SYFS_LAYOUT_SONGS, SYFS_NONE };
+		CHECK(!syfs_create(&io, SYFS_FORMAT_KORG_01W, SYFS_MEDIUM_CARD, songs, nullptr, err, sizeof err) && err[0]);
+		CHECK(syfs_create(&io, SYFS_FORMAT_KORG_01W, SYFS_MEDIUM_CARD, sounds, nullptr, err, sizeof err));
+		CHECK(!syfs_create(&io, SYFS_FORMAT_FAT, SYFS_MEDIUM_DISK, sounds, nullptr, err, sizeof err) && strstr(err, "sounds"));
+		// an option no format of these takes, two layouts, one twice; an empty list as none
+		CHECK(!syfs_create(&io, SYFS_FORMAT_KORG_01W, SYFS_MEDIUM_CARD, unknown, nullptr, err, sizeof err) && strstr(err, "disk"));
+		Bytes m1(0x8000), plain(0x8000);
+		syfs_io mio { &m1, mem_read, bytes_write, m1.size() }, pio { &plain, mem_read, bytes_write, plain.size() };
+		CHECK(!syfs_create(&mio, SYFS_FORMAT_KORG_M1, SYFS_MEDIUM_CARD, two, nullptr, err, sizeof err) && err[0]);
+		CHECK(syfs_create(&mio, SYFS_FORMAT_KORG_M1, SYFS_MEDIUM_CARD, twice, nullptr, err, sizeof err) && crc32_of(m1) == 0xA85D3759);
+		CHECK(syfs_create(&mio, SYFS_FORMAT_KORG_M1, SYFS_MEDIUM_CARD, none, nullptr, err, sizeof err));
+		CHECK(syfs_create(&pio, SYFS_FORMAT_KORG_M1, SYFS_MEDIUM_CARD, nullptr, nullptr, err, sizeof err) && m1 == plain);
 	}
 	for (auto [format, size] : { std::pair { SYFS_FORMAT_KORG_M1, 0x10000 }, { SYFS_FORMAT_KORG_01W, 0x4000 } }) {
 		Bytes card(size);

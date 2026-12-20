@@ -513,7 +513,8 @@ int syfs_image_io(syfs_image *im, syfs_io *out)
 	return 1;
 }
 
-int syfs_create(const syfs_io *io, syfs_key format, syfs_key medium, const char *label, char *err, size_t err_size)
+int syfs_create(const syfs_io *io, syfs_key format, syfs_key medium, const syfs_key *options, const char *label,
+	char *err, size_t err_size)
 {
 	if (!io || !io->write)
 		return say(err, err_size, "no writer given"), 0;
@@ -525,11 +526,16 @@ int syfs_create(const syfs_io *io, syfs_key format, syfs_key medium, const char 
 			return say(err, err_size, "the format holds no name"), 0;
 		std::string why;
 		try {
-			if (korg::format_card(*io, format, why))
+			if (korg::format_card(*io, format, options, why))
 				return 1;
 		} catch (...) {
 			why = "the image could not be written";
 		}
+		return say(err, err_size, why.c_str()), 0;
+	}
+	if (options && *options) {
+		const char *name = syfs_name(*options);
+		const std::string why = std::string("the format takes no option ") + (name ? name : "of that key");
 		return say(err, err_size, why.c_str()), 0;
 	}
 	if (medium == SYFS_MEDIUM_SMARTMEDIA && (format == SYFS_NONE || format == SYFS_FORMAT_FAT)) {

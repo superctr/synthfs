@@ -50,7 +50,8 @@ floppies in HFE files (version 1, MFM) or SmartMedia card dumps.
 - Creating blank images:
 	- FAT floppies (720 KB, 1.44 MB) and hard disks (FAT16, FAT32)
 	- S-760/S-770 hard disks and floppies, formatted as the machines format them
-	- Korg M1 and 01/W memory cards, formatted as the machines format them
+	- Korg M1 and 01/W memory cards, formatted as the machines format them (an M1's of sounds, sounds and songs, or
+	  songs)
 	- SmartMedia cards
 - Converting raw images to dynamic VHD and back, and HFE floppies to raw images.
 - Images shared between programs: a VHD may be written by two processes at once.

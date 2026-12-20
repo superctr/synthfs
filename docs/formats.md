@@ -1362,11 +1362,13 @@ on a 2HD disk and `;` on a 2DD one, and the line " S-760 Formatted Disk Ver. 2.2
 2.25" at 0x20; 0xFF from 0x60 to the end.  Each machine saves to either's formatted disk.
 
 **A Korg M1's or 01/W's memory card** is written whole, as the machine's own format leaves it from a memory never
-stored to (above, "Korg memory cards"): an M1's card of 100 programs and 100 combinations, 32 KB; a 01/W's of 32 or 64
-KB, a bank of sounds each.  A card holds no name.
+stored to (above, "Korg memory cards"): an M1's card of 32 KB in any of its three kinds, by the layout given among
+the options (`sounds`, the default, 100 programs and 100 combinations; `sounds-and-songs`, 50 and 50 and songs;
+`songs`); a 01/W's of 32 or 64 KB, a bank of sounds each (it takes `sounds`, and no other option).  No other format
+takes an option yet.  A card holds no name.  Each of the three M1 cards and the 01/W's two
+sizes is checked byte for byte against the machine's own.
 
-**What is not formatted**: an M1's card of 50 and 50 and songs or of songs alone, and a 01/W's with a bank of songs,
-which `syfs_create` has no way to ask for; an S-760's Volume Dump FD disk (kind `<`, `=`: the format's floppy with a header of its
+**What is not formatted**: a 01/W's card with a bank of songs; an S-760's Volume Dump FD disk (kind `<`, `=`: the format's floppy with a header of its
 own) and the system disks; a DJ-70's floppy, whose format was not read.
 
 ## Not read yet

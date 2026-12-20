@@ -227,7 +227,11 @@ private:
 };
 
 //! Writes a memory card as an M1 (32 KB) or a 01/W (32 or 64 KB) formats one from a memory it has never stored to.
-bool format_card(const syfs_io &io, syfs_key format, std::string &why);
+/*!
+ * options: ended by SYFS_NONE, or null: a layout, SYFS_LAYOUT_SOUNDS, or on an M1's SYFS_LAYOUT_SOUNDS_AND_SONGS or
+ * SYFS_LAYOUT_SONGS.
+ */
+bool format_card(const syfs_io &io, syfs_key format, const syfs_key *options, std::string &why);
 
 //! A floppy of the 01/W's own format: two files, each with the machine's banks, its songs, and MIDI data.
 class Floppy final : public Sounds {

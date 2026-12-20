@@ -141,13 +141,20 @@ int syfs_image_io(syfs_image *im, syfs_io *out);
  * \param medium SYFS_MEDIUM_DISK or SYFS_MEDIUM_FLOPPY, or SYFS_NONE for a floppy where the size is one's (720 KB,
  *               1.44 MB) and a disk otherwise.  SYFS_MEDIUM_CARD (or SYFS_NONE) with a Korg format: an M1's card
  *               of 32 KB, a 01/W's of 32 or 64 KB.
+ * \param options Choices of how the volume is made, as named keys the format defines, ended by SYFS_NONE; NULL
+ *               or an empty list for the format's defaults.  Several may be given at once, in any order; a key the
+ *               format does not take, or two that contradict each other, are refused.  The size is the image's.
+ *               An M1's card takes one layout (SYFS_LAYOUT_): SYFS_LAYOUT_SOUNDS (100 programs and 100
+ *               combinations, the default), SYFS_LAYOUT_SOUNDS_AND_SONGS (50 and 50, and songs) or
+ *               SYFS_LAYOUT_SONGS; a 01/W's card SYFS_LAYOUT_SOUNDS; the other formats none yet.
  * \param label  The volume's name, NULL or "" for none: a FAT volume's label (a DOS short name's 11 characters), an
  *               S-760's or S-770's hard disk's name (12 characters of ASCII; "Formatted" without one).  Their
  *               floppies hold none.
- * \return 1 done, or 0 with why in err: a format or medium that cannot be made, a size the layout cannot have, a
- *         label it cannot hold, a write that failed.
+ * \return 1 done, or 0 with why in err: a format or medium that cannot be made, an option it does not take, a
+ *         size the layout cannot have, a label it cannot hold, a write that failed.
  */
-int syfs_create(const syfs_io *io, syfs_key format, syfs_key medium, const char *label, char *err, size_t err_size);
+int syfs_create(const syfs_io *io, syfs_key format, syfs_key medium, const syfs_key *options, const char *label,
+	char *err, size_t err_size);
 
 //! Copies an image into another container: a raw image into a VHD, or a VHD's or HFE file's sectors out into a raw image.
 /*!

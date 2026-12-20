@@ -114,12 +114,15 @@ Nodes keep their numbers through every change.
   label;
 - S-760 and S-770: a hard disk or MO as the machine formats it, or a formatted 2DD or 2HD floppy (what a sound volume
   is saved to);
-- a Korg M1's memory card (32 KB) or a 01/W's (32 or 64 KB), as the machine formats one;
+- a Korg M1's memory card (32 KB) or a 01/W's (32 or 64 KB), as the machine formats one, an M1's of the layout given
+  among the options (`SYFS_LAYOUT_SOUNDS`, `_SOUNDS_AND_SONGS`, `_SONGS`; `synthfs create -k songs korg-m1 32K
+  songs.card`);
 - a blank SmartMedia card: no format, medium `SYFS_MEDIUM_SMARTMEDIA`.
 
 ```c
 syfs_io w = { f, NULL, file_write, 1474560 };
-if (!syfs_create(&w, SYFS_FORMAT_FAT, SYFS_MEDIUM_FLOPPY, "SAMPLES", err, sizeof err))
+/* options: a list of keys ended by SYFS_NONE, NULL for the format's defaults */
+if (!syfs_create(&w, SYFS_FORMAT_FAT, SYFS_MEDIUM_FLOPPY, NULL, "SAMPLES", err, sizeof err))
 	fprintf(stderr, "%s\n", err);
 ```
 

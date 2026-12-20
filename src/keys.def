@@ -38,6 +38,10 @@ medium SMARTMEDIA  smartmedia  "SmartMedia"
 medium FILE        file
 medium MEMORY      memory
 
+layout SOUNDS          sounds
+layout SOUNDS_AND_SONGS sounds-and-songs "sounds and songs"
+layout SONGS           songs
+
 type IMAGE         image
 type PARTITION     partition
 type VOLUME        volume
