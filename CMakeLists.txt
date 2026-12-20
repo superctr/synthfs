@@ -1,7 +1,7 @@
 # Copyright 2026 Ian Karlsson
 # synthfs: synthesizer and sampler images read (the library), synthfs (the command line tool) and the tests
 cmake_minimum_required(VERSION 3.23)
-project(synthfs VERSION 0.1.0 LANGUAGES CXX)
+project(synthfs VERSION 0.2.0 LANGUAGES CXX)
 
 option(SYNTHFS_TOOLS "Build synthfs, the command line tool" ${PROJECT_IS_TOP_LEVEL})
 option(SYNTHFS_TESTS "Build the tests" ${PROJECT_IS_TOP_LEVEL})
