@@ -487,9 +487,19 @@ int add(Session &s, const Args &a)
 		return fail(a.pos[0], "cannot be opened");
 	const syfs_io from { in, file_read, nullptr, size_of(in), nullptr, nullptr };
 	const std::string name = a.has('n') ? a.get('n') : base_name(a.pos[0].c_str());
-	const bool ok = syfs_import(s.im, dir, SYFS_TYPE_FILE, SYFS_AS_RAW, name.c_str(), &from) != SYFS_NO_NODE;
+	const syfs_node made = syfs_import(s.im, dir, SYFS_TYPE_FILE, SYFS_AS_RAW, name.c_str(), &from);
 	fclose(in);
-	return ok ? 0 : fail(a.pos[0], syfs_error(s.im));
+	if (made == SYFS_NO_NODE)
+		return fail(a.pos[0], syfs_error(s.im));
+	// a file taken in as a record of its own keeps the record's name: one asked for is given after, or nothing is kept
+	syfs_info info;
+	if (a.has('n') && syfs_node_info(s.im, made, &info) && info.type != SYFS_TYPE_FILE && name != info.name
+		&& !syfs_set_str(s.im, made, SYFS_PROP_NAME, name.c_str())) {
+		const std::string why = syfs_error(s.im);
+		syfs_remove(s.im, made);
+		return fail(name, why);
+	}
+	return 0;
 }
 
 int mkdir(Session &s, const Args &a)
@@ -630,20 +640,23 @@ int make(Session &, const Args &a)
 		size <<= 20, end++;
 	if (*end || !size || errno)
 		return fail(a.pos[1], "not a size (bytes, or K or M of them)");
+	// the options a comma between each
+	std::vector<syfs_key> options;
+	for (std::string rest = a.has('k') ? a.get('k') : ""; !rest.empty();) {
+		const size_t comma = rest.find(',');
+		const std::string option = rest.substr(0, comma);
+		if (!syfs_name(syfs_key_of(option.c_str())))
+			return fail(option, "no option of any format");
+		options.push_back(syfs_key_of(option.c_str()));
+		rest = comma == std::string::npos ? "" : rest.substr(comma + 1);
+	}
+	options.push_back(SYFS_NONE);
 	FILE *f = create(a.pos[2], a.has('f'));
 	if (!f)
 		return 1;
 	const syfs_io io { f, file_read, file_write, size, nullptr, nullptr };
 	char err[256] = "";
 	bool ok = !ftruncate(fileno(f), off_t(size));
-	// the options a comma between each
-	std::vector<syfs_key> options;
-	for (std::string rest = a.has('k') ? a.get('k') : ""; !rest.empty();) {
-		const size_t comma = rest.find(',');
-		options.push_back(syfs_key_of(rest.substr(0, comma).c_str()));
-		rest = comma == std::string::npos ? "" : rest.substr(comma + 1);
-	}
-	options.push_back(SYFS_NONE);
 	ok = ok && syfs_create(&io, format, medium, options.data(), a.get('l'), err, sizeof err);
 	if (fclose(f))
 		ok = false;
@@ -722,7 +735,8 @@ const std::vector<Command> table = {
 		"  -n  list what would be written: node number, name, frames, rate", wav },
 	{ "add", "n:", WRITES, 1, 2, "[-n NAME] FILE [DIR]",
 		"A file of the host's put in a directory (here without one); a Korg memory card takes a file that is a\n"
-		"program's or combination's dump, into a bank's first free slot (the first bank with one without DIR).",
+		"program's or combination's dump, into a bank's first free slot (the first bank with one without DIR),\n"
+		"named NAME where -n gives one.",
 		add },
 	{ "mkdir", "", WRITES, 1, 1, "PATH", "A directory made.", mkdir },
 	{ "rm", "", WRITES, 1, -1, "PATH...", "Nodes removed, with what they hold.", rm },

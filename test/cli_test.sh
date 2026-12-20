@@ -76,11 +76,16 @@ for f in drums.raw drums.m1; do
 	check '[ "$("$synthfs" export $f -t s16 Kick | od -An -tx1 | tr -d " ")" = 0100020003000400 ]'
 done
 
-# a 01/W's memory card made, a program's dump put in, given a slot and a name, read back, and removed
+# M1 memory cards made in a layout; an option no format has, named as typed; a Korg format on no card
 check '"$synthfs" create -k songs korg-m1 32K songs.card && "$synthfs" scan songs.card | grep -q "^Korg M1  *card   1 bank 10 songs  songs.card$"'
 check '! "$synthfs" create -k songs korg-01w 32K no.card 2> /dev/null'
 check '! "$synthfs" create -k songs,sounds korg-m1 32K no.card 2> /dev/null'
 check '"$synthfs" create -k songs,songs korg-m1 32K again.card && cmp -s songs.card again.card'
+check '"$synthfs" create -k Sound korg-m1 32K no.card 2>&1 | grep -q "^Sound: " && [ ! -e no.card ]'
+check '"$synthfs" create -m disk korg-m1 32K no.card 2>&1 | grep -q "memory card only"'
+
+# a 01/W's memory card made, a program's dump put in, given a slot and a name, read back, and removed; a file of two
+# dumps refused, one put in under a name of its own, one too long refused with nothing left
 check '"$synthfs" create korg-01w 32K w.card'
 cp w.card blank.card
 {
@@ -95,6 +100,10 @@ check '"$synthfs" set w.card Programs/Piano name Keys'
 check '"$synthfs" ls -l w.card | grep -q "^    program       13  Keys              172 bytes$"'
 check '"$synthfs" export w.card -o keys.syx Programs/Keys > /dev/null && [ $(wc -c < keys.syx) = 203 ]'
 check '"$synthfs" rm w.card Programs/Keys && cmp -s w.card blank.card'
+cat piano.syx piano.syx > two.syx
+check '! "$synthfs" add w.card two.syx 2> /dev/null && cmp -s w.card blank.card'
+check '"$synthfs" add -n Grand w.card piano.syx && "$synthfs" ls w.card Programs | grep -q "^  program  *1  Grand  "'
+check '! "$synthfs" add -n "Far Too Long" w.card piano.syx 2> /dev/null && [ $("$synthfs" ls w.card Programs | grep -c program) = 1 ]'
 
 if [ $failures != 0 ]; then
 	echo "$failures failed" >&2
