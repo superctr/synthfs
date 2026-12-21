@@ -80,6 +80,11 @@ def centre(p):
 
 for path in sorted((root / "maps").glob("*.json")):
     m = json.loads(path.read_text())
+    # a map of another form, which its format names, is kept for whoever shows it and has no tables
+    if "format" in m:
+        if path.stem in records:
+            sys.exit(f"maps/records/{path.name}: {path.name} has a format of its own")
+        continue
     record = records.get(path.stem, {})
     packed, lead = dict(record.get("blocks", {})), dict(record.get("lead", {}))
     # the blocks of parameters; a block of entries is a group, its blocks at their places within it
