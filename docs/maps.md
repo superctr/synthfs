@@ -19,6 +19,11 @@ same parameters.
 
 Other keys (a count of parts, lists of names) are for whoever shows the map and are not in the tables.
 
+A map with a `format` key is of another form than the one below, which that key names: `fx`, the Roland and BOSS
+effects units' (SE-70, SRV-330, SDE-330, SDX-330, SX-700), whose programs are laid out in blocks of their own;
+`korg`, the Korg M1R's and 01R/W's records and parameter changes.  It is kept here with the others for whoever shows
+it, and `tools/maps.py` makes no tables of it.
+
 `blocks.top.entries` is where the blocks are: each entry an `addr` (the address's bytes, three or four), a `name` as
 the manual prints it and the `block` found there.  A block that repeats (a patch for each of 128) has an entry each.
 A block with `entries` of its own in place of `params` is a group: its blocks at their addresses within it (a patch's
