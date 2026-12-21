@@ -2213,7 +2213,8 @@
      "bits": 4,
      "name": "Multi MIDI RX-CH 1",
      "min": 0,
-     "max": 15
+     "max": 16,
+     "display": "1 - 16, OFF"
     },
     {
      "offset": 36,
@@ -2221,7 +2222,8 @@
      "bits": 4,
      "name": "Multi MIDI RX-CH 2",
      "min": 0,
-     "max": 15
+     "max": 16,
+     "display": "1 - 16, OFF"
     },
     {
      "offset": 38,
@@ -2229,7 +2231,8 @@
      "bits": 4,
      "name": "Multi MIDI RX-CH 3",
      "min": 0,
-     "max": 15
+     "max": 16,
+     "display": "1 - 16, OFF"
     },
     {
      "offset": 40,
@@ -2237,7 +2240,8 @@
      "bits": 4,
      "name": "Multi MIDI RX-CH 4",
      "min": 0,
-     "max": 15
+     "max": 16,
+     "display": "1 - 16, OFF"
     },
     {
      "offset": 42,
@@ -2245,7 +2249,8 @@
      "bits": 4,
      "name": "Multi MIDI RX-CH 5",
      "min": 0,
-     "max": 15
+     "max": 16,
+     "display": "1 - 16, OFF"
     },
     {
      "offset": 44,
@@ -2253,7 +2258,8 @@
      "bits": 4,
      "name": "Multi MIDI RX-CH 6",
      "min": 0,
-     "max": 15
+     "max": 16,
+     "display": "1 - 16, OFF"
     },
     {
      "offset": 46,
@@ -2261,7 +2267,8 @@
      "bits": 4,
      "name": "Multi MIDI RX-CH 7",
      "min": 0,
-     "max": 15
+     "max": 16,
+     "display": "1 - 16, OFF"
     },
     {
      "offset": 48,
@@ -2269,7 +2276,8 @@
      "bits": 4,
      "name": "Multi MIDI RX-CH 8",
      "min": 0,
-     "max": 15
+     "max": 16,
+     "display": "1 - 16, OFF"
     },
     {
      "offset": 50,
@@ -3897,7 +3905,8 @@
      "bits": 4,
      "name": "Output Assign",
      "min": 0,
-     "max": 7
+     "max": 7,
+     "display": "1 - 8"
     },
     {
      "offset": 18,
@@ -3931,7 +3940,8 @@
      "bits": 4,
      "name": "Orig Key Number",
      "min": 11,
-     "max": 108
+     "max": 108,
+     "display": "C0 - C9"
     },
     {
      "offset": 26,
@@ -3948,7 +3958,8 @@
      "bits": 4,
      "name": "Wave Segment Top",
      "min": 0,
-     "max": 17
+     "max": 17,
+     "display": "1 - 18"
     },
     {
      "offset": 30,
@@ -4173,7 +4184,8 @@
      "bits": 4,
      "name": "TVA ENV Sustain Point",
      "min": 0,
-     "max": 7
+     "max": 7,
+     "display": "1 - 8"
     },
     {
      "offset": 104,
@@ -4181,7 +4193,8 @@
      "bits": 4,
      "name": "TVA ENV End Point",
      "min": 1,
-     "max": 7
+     "max": 7,
+     "display": "2 - 8"
     },
     {
      "offset": 106,
@@ -4458,7 +4471,8 @@
      "bits": 4,
      "name": "TVF ENV Sustain Point",
      "min": 0,
-     "max": 7
+     "max": 7,
+     "display": "1 - 8"
     },
     {
      "offset": 216,
@@ -4466,7 +4480,8 @@
      "bits": 4,
      "name": "TVF ENV End Point",
      "min": 1,
-     "max": 7
+     "max": 7,
+     "display": "2 - 8"
     },
     {
      "offset": 218,
