@@ -10268,6 +10268,16 @@
      "signed": true
     },
     {
+     "offset": 242,
+     "size": 2,
+     "bits": 4,
+     "name": "LFO Pan Mod Depth",
+     "min": -63,
+     "max": 63,
+     "display": "-63 - +63",
+     "signed": true
+    },
+    {
      "offset": 244,
      "size": 2,
      "bits": 4,
