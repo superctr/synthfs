@@ -3155,7 +3155,21 @@ static void test_maps()
 	namespace map = syfs::map;
 	size_t count = 0;
 	const map::Map *maps = map::all(count);
-	CHECK(count == 12 && maps == map::find("fantom") && !map::find("s7"));
+	CHECK(count == 14 && maps == map::find("fantom") && !map::find("s7"));
+	// the S-550's and S-330's: 16 and 32 patches of 512 units, the function (1024) and MIDI (512) parameters, 32
+	// and 64 tones of 256, their names at their starts, a unit a nibble
+	const std::tuple<const char *, uint32_t, uint32_t> s50s[] = { { "s550", 32, 64 }, { "s330", 16, 32 } };
+	for (auto [id, patches, tones] : s50s)
+	{
+		const map::Map *m = map::find(id);
+		const map::Block *patch = m ? m->block("s550-patch") : nullptr, *tone = m ? m->block("s550-tone") : nullptr;
+		CHECK(m && m->model_id_size == 1 && m->model_id[0] == 0x1E && m->addr_size == 4 && m->block_count == 4
+			&& patch && patch->size == 512 && patch->name_size == 12 && patch->name_units == 2 && !patch->name_at
+			&& tone && tone->size == 256 && tone->name_size == 8 && m->block("s550-function")->size == 1024
+			&& m->block("s550-midi")->size == 512 && m->areas_of("Patch") == patches && m->areas_of("Tone") == tones
+			&& m->area("Tone", 0)->addr == 3 << 14 && m->area("Patch", 1)->addr == 4 << 7
+			&& m->entry_of((2 << 14) + 0xC2)->addr == 2 << 14);
+	}
 	const std::tuple<const char *, const char *, uint32_t> models[] = { { "s750", "S-750", 5 }, { "s760", "S-760", 8 },
 		{ "s770", "S-770", 5 }, { "sp700", "SP-700", 7 } };
 	for (auto [id, model, blocks] : models)

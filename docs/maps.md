@@ -192,3 +192,18 @@ block is the start of the disk's record of the same name (`formats.md`, "The lis
 name (16 bytes, 32 units), a performance's and a patch's first 256 bytes, a partial's 128, a sample's 48.  A parameter
 at offset *n* is in the record's byte *n* / 2.  The S-750 takes the S-770's map; the S-760 adds the extended
 performance and partial, the SP-700 the extended performance.
+
+## The S-550 and S-330
+
+`s550`, `s330`: model ID `1E` both, four-byte addresses, every value in nibbles, the high one first.  Blocks
+`s550-patch` (512 units), `s550-function` (1024), `s550-midi` (512) and `s550-tone` (256); areas: the patches from
+`00 00 00 00`, a patch every `00 00 04 00` (32 on the S-550, 16 on the S-330), the function parameters at
+`00 01 00 00`, the MIDI parameters at `00 02 00 00`, the tones from `00 03 00 00`, a tone every `00 00 02 00` (64 and
+32).  The wave data from `01 00 00 00` (banks A to D, `01 20`, `01 40`, `01 60`, each of 18 segments of
+`00 01 40 00` units, a sample's 12 bits in two) and the switches at `00 04 00 00` are not in the map.
+
+The S-330's map is the S-550's but for: no External Controller and no second block's disk label in the function
+parameters, an Output Mode at `05 5E` in their place; the Multi Patch Numbers 0 to 15; tone numbers 0 to 31 where
+the S-550's run to 63; the Orig Key Number to 108.  Where its manual prints the tone's `00 42` as a second TVA LFO
+Depth, the map takes the S-550's OSC LFO Depth.  The S-550's manual prints tone numbers 0 to 31 too, but its 64
+tones are numbered 0 to 63 in its patches and tones, as the running unit answers.
