@@ -9,13 +9,17 @@ import sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 FLAGS = (("signed", "SIGNED"), ("receive_only", "RECEIVE_ONLY"))
-KNOWN = {"offset", "size", "bits", "name", "min", "max", "display", "signed", "field", "order", "frac", "receive_only", "absent", "ignored", "labels"}
+KNOWN = {"offset", "size", "bits", "name", "min", "max", "display", "signed", "field", "order", "frac", "receive_only", "absent", "ignored", "labels",
+         "default", "since", "whole", "segments", "values", "note", "read_only"}
 
 
 def param(p, where, align=False, unkept=False):
     if set(p) - KNOWN:
         sys.exit(f"{where}: {p['name']}: {sorted(set(p) - KNOWN)} not known")
     flags = [c for k, c in FLAGS if p.get(k)]
+    # a parameter the manual gives no range holds whatever its units do
+    if "min" not in p and "max" not in p:
+        p["min"], p["max"] = 0, (1 << p["bits"] * p["size"]) - 1
     if p.get("order", "be") not in ("be", "le"):
         sys.exit(f"{where}: {p['name']}: order {p['order']!r}")
     if p.get("order") == "le":
@@ -157,7 +161,7 @@ for path in sorted((root / "maps").glob("*.json")):
     # number its place among the bank's.  An entry whose group holds groups alone is an area for each of them (a
     # part's temporary patch and its temporary rhythm set), named as the group names them.  The areas alike one
     # after another, a constant step apart, are written once as a run
-    runs, sizes, last, counts = [], set(), -1, {}
+    runs, sizes, last, counts, areas = [], set(), -1, {}, []
     for e in m["blocks"]["top"]["entries"]:
         sizes.add(len(e["addr"]))
         top = m["blocks"][e["block"]]
@@ -167,31 +171,33 @@ for path in sorted((root / "maps").glob("*.json")):
         else:
             parts = [(e["name"].split(" (")[0], e["block"], number(e["addr"]))]
         for bank, group, addr in parts:
-            own = leaves(group, addr)
-            for at, block in own:
-                if at <= last:
-                    sys.exit(f"{path.name}: {e['name']}: {block} not after the block before it")
-                last = at + m["blocks"][block]["size"] - 1
-            # where each block comes in the packed record: as the records' file orders the group's blocks, a block's
-            # places together in the order of their addresses; else the order of the addresses
-            first = record.get("order", {}).get(group)
-            if first and {block for _, block in own if block in record.get("blocks", {})} - set(first):
-                sys.exit(f"maps/records/{path.name}: {group}: the order leaves out a packed block")
-            rank = sorted(range(len(own)), key=lambda n: (first.index(own[n][1]) if first and own[n][1] in first else len(own), n))
-            place = {n: k for k, n in enumerate(rank)}
-            members = table("Member", [f"{{ 0x{at - addr:07x}, {ids.index(block)}, {place[n]} }}"
-                                       for n, (at, block) in enumerate(own)])
-            n = counts.get(bank, 0)
-            counts[bank] = n + 1
-            r = runs[-1] if runs else None
-            if r and (r["group"], r["bank"], r["members"]) == (group, bank, members) and r["number"] + r["count"] == n \
-                    and (r["count"] == 1 or addr - r["last"] == r["stride"]):
-                r["stride"] = addr - r["last"]
-                r["last"] = addr
-                r["count"] += 1
-            else:
-                runs.append(dict(group=group, bank=bank, members=members, number=n, addr=addr, last=addr, stride=0,
-                                 count=1, size=len(own)))
+            areas.append((addr, counts.get(bank, 0), bank, group, e["name"]))
+            counts[bank] = counts.get(bank, 0) + 1
+    # the areas in the order of their addresses, each numbered by its place in the map
+    for addr, n, bank, group, title in sorted(areas, key=lambda a: a[0]):
+        own = leaves(group, addr)
+        for at, block in own:
+            if at <= last:
+                sys.exit(f"{path.name}: {title}: {block} not after the block before it")
+            last = at + m["blocks"][block]["size"] - 1
+        # where each block comes in the packed record: as the records' file orders the group's blocks, a block's
+        # places together in the order of their addresses; else the order of the addresses
+        first = record.get("order", {}).get(group)
+        if first and {block for _, block in own if block in record.get("blocks", {})} - set(first):
+            sys.exit(f"maps/records/{path.name}: {group}: the order leaves out a packed block")
+        rank = sorted(range(len(own)), key=lambda n: (first.index(own[n][1]) if first and own[n][1] in first else len(own), n))
+        place = {n: k for k, n in enumerate(rank)}
+        members = table("Member", [f"{{ 0x{at - addr:07x}, {ids.index(block)}, {place[n]} }}"
+                                   for n, (at, block) in enumerate(own)])
+        r = runs[-1] if runs else None
+        if r and (r["group"], r["bank"], r["members"]) == (group, bank, members) and r["number"] + r["count"] == n \
+                and (r["count"] == 1 or addr - r["last"] == r["stride"]):
+            r["stride"] = addr - r["last"]
+            r["last"] = addr
+            r["count"] += 1
+        else:
+            runs.append(dict(group=group, bank=bank, members=members, number=n, addr=addr, last=addr, stride=0,
+                             count=1, size=len(own)))
     if len(sizes) != 1 or len(m["model_id"]) > 4:
         sys.exit(f"{path.name}: addresses of {sorted(sizes)} bytes, a model ID of {len(m['model_id'])}")
     rows = [f'{{ "{r["group"]}", "{r["bank"]}", {r["number"]}, 0x{r["addr"]:07x}, 0x{r["stride"]:07x}, {r["count"]}, '

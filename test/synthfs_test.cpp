@@ -3155,7 +3155,7 @@ static void test_maps()
 	namespace map = syfs::map;
 	size_t count = 0;
 	const map::Map *maps = map::all(count);
-	CHECK(count == 14 && maps == map::find("fantom") && !map::find("s7"));
+	CHECK(count == 17 && maps == map::find("fantom") && !map::find("s7"));
 	// the S-550's and S-330's: 16 and 32 patches of 512 units, the function (1024) and MIDI (512) parameters, 32
 	// and 64 tones of 256, their names at their starts, a unit a nibble
 	const std::tuple<const char *, uint32_t, uint32_t> s50s[] = { { "s550", 32, 64 }, { "s330", 16, 32 } };

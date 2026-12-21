@@ -28,7 +28,8 @@ it, and `tools/maps.py` makes no tables of it.
 the manual prints it and the `block` found there.  A block that repeats (a patch for each of 128) has an entry each.
 A block with `entries` of its own in place of `params` is a group: its blocks at their addresses within it (a patch's
 common and tones).  An entry of the top is an area, one thing the machine keeps at a place; the areas whose names
-are the same up to a bracket ("User Patch (001)") are a bank, numbered in the map's order.
+are the same up to a bracket ("User Patch (001)") are a bank, numbered in the map's order.  The top's entries need not
+be in the order of their addresses; the tables are.
 
 A block has a `name`, a `size` and its `params`.  Sizes and offsets count the units a value is sent in, which a
 parameter's `bits` gives: 7 where a byte of the message is a unit, 4 where every value goes a nibble a byte.
@@ -38,7 +39,7 @@ parameter's `bits` gives: 7 where a byte of the message is a unit, 4 where every
 | `offset`, `size` | its first unit in the block, and how many |
 | `bits` | bits a unit |
 | `name` | the manual's name; one name once in a block.  The parameters "... Name 1", "... Name 2" on, in a row, are the block's name, a character each |
-| `min`, `max` | the range of the value |
+| `min`, `max` | the range of the value; without them, whatever its units hold (a place the manual reserves) |
 | `display` | the values' text as the manual prints it |
 | `signed` | the value is two's complement in its bits |
 | `order` | `le`: the value's bytes low first; without it the high unit is first |
@@ -46,7 +47,7 @@ parameter's `bits` gives: 7 where a byte of the message is a unit, 4 where every
 | `frac` | the low bits that are a fraction |
 | `receive_only` | taken by the machine, never sent by it |
 | `absent` | the model has no such parameter, though its place in the block and in a record is kept |
-| `ignored`, `labels` | for whoever shows the map: a parameter the machine takes no notice of, its values' names |
+| `ignored`, `labels`, `default`, `since`, `whole`, `segments`, `values`, `note`, `read_only` | for whoever shows the map, and not in the tables: a parameter the machine takes no notice of, its values' names, its value after a reset, the version it came with and the like |
 
 ## Packed records
 
