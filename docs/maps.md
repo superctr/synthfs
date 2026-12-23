@@ -271,7 +271,9 @@ and 2, stay reserved.
 `7F 00`), the sample editing and sample blocks (`fx-sample-edit`, `fx-sample`), the user and card multisample banks
 (`fx-multisample`), the patch category's names and the pitch bend range down's display.  The editor's script is one
 for the keyboards and the XR, model `00 6B` alike, and these blocks were read from it; the unit's answers to them were
-seen from an XR alone.
+seen from an XR alone.  Program 2.10 alone answers the information block's `0F xx` and `7F xx` entries (the sample memory,
+PC mode), the sample blocks and the card multisamples; program 1.07 answers the Fantom-S's subset (`fantoms`).  The map
+cannot carry a version, so the whole is kept here.
 
 **The user memory** as the XR's, the counts the keyboards' manual's specifications give (the same): 64 performances,
 256 patches, 32 rhythm sets, 64 chord forms, 128 arpeggio styles, 32 rhythm groups, and the XR's rhythm patterns (`fx-rhythm-pattern`, the temporary one and 256 user
@@ -281,9 +283,20 @@ none.  PC mode gates the Data Sets into it as on the XR.  It has no packed recor
 
 ## The Fantom-S and S88
 
-`fantoms`: model ID `00 6B`, the Fantom-X's and XR's, the same addresses and units; its blocks named `fs-`.  From the
-MIDI implementation of its Parameter List (Roland printed it apart from the owner's manual) alone: Roland's software
-for it is not read here, and the map has no user memory, information or sample blocks.
+`fantoms`: model ID `00 6B`, the Fantom-X's and XR's, the same addresses and units; its blocks named `fs-`.  The
+temporary areas are from the MIDI implementation of its Parameter List (Roland printed it apart from the owner's
+manual).  The rest is the unit's own answers to Data Requests, in the same shape as the Fantom-X's (the blocks of
+`fantomx`, named `fs-` where the S's layout differs: the setup, the system and performance controllers):
+- the temporary rhythm pattern at `1E 00 00 00` and the user area, 64 performances, 256 patches, 32 rhythm sets, 64
+  chord forms, 128 arpeggio styles with names of 16 characters, 32 rhythm groups, 256 rhythm patterns (`fs-rhythm-pattern`)
+  and 128 multisamples at `60` (`fs-multisample`: a name of 12 units and a wave for each of 128 keys), each the size
+  asked and nothing past the last record.  The user area is written only from the unit's Librarian mode, which no
+  message shows; the map keeps it as any other areas;
+- the information block at `0F 00` (`fs-system-information`), its subset alone: the boards at `00 00`, the waves at
+  `01 00` to `01 02`, and the counts and names of the performances, patches, rhythm sets, multisamples and samples at
+  `02 00`/`02` to `07 00`/`02`, each the Fantom-X's query.
+It has no sample editing or sample blocks, no PC mode, sample memory or card multisamples: the unit does not answer
+them.  The map has no packed records.
 
 Its map is the Fantom-X's but for: a setup of 47 units, with an arpeggio and pattern switch at `16` and nothing past
 the knob part select at `2E`; a performance controller of 86, with an arpeggio and pattern switch at `0D` and the pad
@@ -291,8 +304,7 @@ set and base note at `21` and `22`, the system controller's pad set and base not
 shorter lists of the pedal's, D Beam's and knobs' assigns; the performance MFX's types 0 to 127 as the rest.  Sound
 Mode is 0 to 5, PIANO the S88's alone (marked so, and in the map as a note).  The D Beam Select is printed 0 to 5 with
 four names, and is kept as printed.  Its Parameter List names the temporary rhythm pattern at `1E 00 00 00` and prints no block for it, nor lists user
-rhythm patterns: the map has none.  The X's layout is expected on the S, unconfirmed.
-It has no packed records.
+rhythm patterns: the unit's answers give them, in the X's layout.
 
 ## The S-700 series
 

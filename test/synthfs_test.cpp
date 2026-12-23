@@ -4228,14 +4228,33 @@ static void test_map_fantoms()
 		return;
 	CHECK(fs->areas_of("Temporary Patch") == 18 && fs->areas_of("Temporary Rhythm") == 18 && fs->areas_of("Temporary Performance") == 1
 		&& fs->areas_of("Temporary Arpeggio") == 2 && fs->areas_of("Temporary Chord") == 2 && fs->areas_of("Temporary Rhythm Group") == 2
-		&& fs->areas_of("Setup") == 1 && fs->areas_of("System") == 1 && fs->area_count == 1 + 1 + 1 + 18 * 2 + 6);
+		&& fs->areas_of("Setup") == 1 && fs->areas_of("System") == 1 && fs->areas_of("Temporary Rhythm Pattern") == 1
+		&& fs->areas_of("System Information") == 1);
+	CHECK(fs->areas_of("User Performance") == 64 && fs->areas_of("User Patch") == 256 && fs->areas_of("User Rhythm") == 32
+		&& fs->areas_of("User Chord") == 64 && fs->areas_of("User Arpeggio") == 128 && fs->areas_of("User Rhythm Group") == 32
+		&& fs->areas_of("User Multisample") == 128 && fs->areas_of("User Rhythm Pattern") == 256 && !fs->areas_of("Card Multisample")
+		&& !fs->areas_of("Sample") && !fs->areas_of("Sample Edit"));
 	const map::Area *perf = fs->area("Temporary Performance", 0), *pad = fs->area("Temporary Rhythm", 17);
 	const map::Area *group = fs->area("Temporary Rhythm Group", 1), *sys = fs->area("System", 0);
 	CHECK(perf && perf->addr == 0x10u << 21 && perf->count == 6 + 16 + 16 + 16 + 1 && pad
 		&& pad->addr == (0x1Fu << 21 | 0x30 << 14) && pad->count == 4 + 88 && group && group->addr == (0x1Eu << 21 | 0x13 << 14)
-		&& group->count == 1 && sys && sys->count == 4 && !fs->entry_of(0x0Fu << 21) && !fs->entry_of(0x20u << 21));
+		&& group->count == 1 && sys && sys->count == 4);
 	if (!perf || !group)
 		return;
+	// the user area as the X's: the last of each kind, and the information block's subset alone
+	const map::Area *up = fs->area("User Performance", 63), *ul = fs->area("User Patch", 255), *ur = fs->area("User Rhythm", 31);
+	const map::Area *uc = fs->area("User Chord", 63), *ua = fs->area("User Arpeggio", 127), *ug = fs->area("User Rhythm Group", 31);
+	const map::Area *um = fs->area("User Multisample", 127), *p256 = fs->area("User Rhythm Pattern", 255), *tp = fs->area("Temporary Rhythm Pattern", 0);
+	CHECK(up && up->addr == (0x20u << 21 | 0x3F << 14) && up->count == perf->count && ul && ul->addr == (0x31u << 21 | 0x7F << 14)
+		&& ur && ur->addr == (0x43u << 21 | 0x70 << 14) && uc && uc->addr == (0x50u << 21 | 0x7E << 7) && ua && ua->addr == (0x51u << 21 | 0x7F << 14)
+		&& ug && ug->addr == (0x58u << 21 | 0x1F << 7) && um && um->addr == (0x61u << 21 | 0x7E << 14) && um->count == 1 + 128
+		&& p256 && p256->addr == (0x5Au << 21 | 0x7F << 14) && p256->count == 17 && tp && tp->addr == 0x1Eu << 21 && tp->count == 17
+		&& !fs->area("User Rhythm Pattern", 256) && !fs->area("User Multisample", 128));
+	const map::Entry *info = fs->entry_of(0x0Fu << 21);
+	const map::Block *ib = info ? &fs->blocks[info->block] : nullptr;
+	CHECK(ib && ib->size == 1 << 14 && param_at(ib, 0) && param_at(ib, 0x100) && param_at(ib, 0x102) && param_at(ib, 0x382)
+		&& !param_at(ib, 0x780) && !param_at(ib, 0x3F80) && !param_at(ib, 0x3F00) && !fs->entry_of(0x0Fu << 21 | 1u << 14)
+		&& !fs->entry_of(0x0Fu << 21 | 2u << 14) && !fs->entry_of(0x68u << 21) && !fs->entry_of(0x69u << 21));
 	const map::Entry *ctl = &fs->entries[perf->first + perf->count - 1], *zone = &fs->entries[perf->first + perf->count - 2];
 	const map::Entry *key = &fs->entries[pad->first + pad->count - 1];
 	CHECK(ctl->addr == perf->addr + (0x60 << 7) && fs->blocks[ctl->block].size == 86 && !fs->entry_of(ctl->addr + 86)
@@ -4249,6 +4268,7 @@ static void test_map_fantoms()
 	const map::Param *mode = param_at(setup, 0), *arp = param_at(setup, 0x16), *pads = param_at(system, 0x1A);
 	CHECK(mode && mode->max == 5 && arp && arp->max == 1 && pads && pads->max == 2);
 	CHECK(sent_and_read(*fs, *perf) && sent_and_read(*fs, *group) && sent_and_read(*fs, *sys));
+	CHECK(sent_and_read(*fs, *ul) && sent_and_read(*fs, *up) && sent_and_read(*fs, *p256) && sent_and_read(*fs, *tp) && sent_and_read(*fs, *um));
 }
 
 // files of the Fantom-S's, Fantom-X's and XR's Data Sets, which share 00 6B: each read by its model's map, a file of
@@ -4305,6 +4325,11 @@ static void test_syx_fantomx()
 	Bytes s1;
 	file(*fs, "Temporary Performance", 0, "S Perform", s1), file(*fs, "System", 0, "", s1);
 	read(s1, { { "S Perform", SYFS_TYPE_PERFORMANCE, SYFS_FORMAT_FANTOMS }, { "System", SYFS_TYPE_SYSTEM, SYFS_FORMAT_FANTOMS } });
+	// a user performance of each: the S's by its controller's 86 units, the X's by its 88
+	Bytes s3, x3;
+	file(*fs, "User Performance", 63, "S User", s3), file(*fx, "User Performance", 63, "X User", x3);
+	read(s3, { { "S User", SYFS_TYPE_PERFORMANCE, SYFS_FORMAT_FANTOMS } });
+	read(x3, { { "X User", SYFS_TYPE_PERFORMANCE, SYFS_FORMAT_FANTOMX } });
 	// a temporary patch, laid out alike in all three: the XR's
 	Bytes s2;
 	file(*fs, "Temporary Patch", 16, "Any Patch", s2);

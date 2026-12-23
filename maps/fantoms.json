@@ -31,6 +31,16 @@
     },
     {
      "addr": [
+      15,
+      0,
+      0,
+      0
+     ],
+     "name": "System Information",
+     "block": "fs-system-information"
+    },
+    {
+     "addr": [
       16,
       0,
       0,
@@ -202,6 +212,16 @@
     {
      "addr": [
       30,
+      0,
+      0,
+      0
+     ],
+     "name": "Temporary Rhythm Pattern",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      30,
       1,
       0,
       0
@@ -278,6 +298,9606 @@
      ],
      "name": "Temporary Patch/Rhythm (Patch Mode Part 2)",
      "block": "fs-temporary-patch-rhythm"
+    },
+    {
+     "addr": [
+      32,
+      0,
+      0,
+      0
+     ],
+     "name": "User Performance (01)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      1,
+      0,
+      0
+     ],
+     "name": "User Performance (02)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      2,
+      0,
+      0
+     ],
+     "name": "User Performance (03)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      3,
+      0,
+      0
+     ],
+     "name": "User Performance (04)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      4,
+      0,
+      0
+     ],
+     "name": "User Performance (05)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      5,
+      0,
+      0
+     ],
+     "name": "User Performance (06)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      6,
+      0,
+      0
+     ],
+     "name": "User Performance (07)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      7,
+      0,
+      0
+     ],
+     "name": "User Performance (08)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      8,
+      0,
+      0
+     ],
+     "name": "User Performance (09)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      9,
+      0,
+      0
+     ],
+     "name": "User Performance (10)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      10,
+      0,
+      0
+     ],
+     "name": "User Performance (11)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      11,
+      0,
+      0
+     ],
+     "name": "User Performance (12)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      12,
+      0,
+      0
+     ],
+     "name": "User Performance (13)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      13,
+      0,
+      0
+     ],
+     "name": "User Performance (14)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      14,
+      0,
+      0
+     ],
+     "name": "User Performance (15)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      15,
+      0,
+      0
+     ],
+     "name": "User Performance (16)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      16,
+      0,
+      0
+     ],
+     "name": "User Performance (17)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      17,
+      0,
+      0
+     ],
+     "name": "User Performance (18)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      18,
+      0,
+      0
+     ],
+     "name": "User Performance (19)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      19,
+      0,
+      0
+     ],
+     "name": "User Performance (20)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      20,
+      0,
+      0
+     ],
+     "name": "User Performance (21)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      21,
+      0,
+      0
+     ],
+     "name": "User Performance (22)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      22,
+      0,
+      0
+     ],
+     "name": "User Performance (23)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      23,
+      0,
+      0
+     ],
+     "name": "User Performance (24)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      24,
+      0,
+      0
+     ],
+     "name": "User Performance (25)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      25,
+      0,
+      0
+     ],
+     "name": "User Performance (26)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      26,
+      0,
+      0
+     ],
+     "name": "User Performance (27)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      27,
+      0,
+      0
+     ],
+     "name": "User Performance (28)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      28,
+      0,
+      0
+     ],
+     "name": "User Performance (29)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      29,
+      0,
+      0
+     ],
+     "name": "User Performance (30)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      30,
+      0,
+      0
+     ],
+     "name": "User Performance (31)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      31,
+      0,
+      0
+     ],
+     "name": "User Performance (32)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      32,
+      0,
+      0
+     ],
+     "name": "User Performance (33)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      33,
+      0,
+      0
+     ],
+     "name": "User Performance (34)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      34,
+      0,
+      0
+     ],
+     "name": "User Performance (35)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      35,
+      0,
+      0
+     ],
+     "name": "User Performance (36)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      36,
+      0,
+      0
+     ],
+     "name": "User Performance (37)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      37,
+      0,
+      0
+     ],
+     "name": "User Performance (38)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      38,
+      0,
+      0
+     ],
+     "name": "User Performance (39)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      39,
+      0,
+      0
+     ],
+     "name": "User Performance (40)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      40,
+      0,
+      0
+     ],
+     "name": "User Performance (41)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      41,
+      0,
+      0
+     ],
+     "name": "User Performance (42)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      42,
+      0,
+      0
+     ],
+     "name": "User Performance (43)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      43,
+      0,
+      0
+     ],
+     "name": "User Performance (44)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      44,
+      0,
+      0
+     ],
+     "name": "User Performance (45)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      45,
+      0,
+      0
+     ],
+     "name": "User Performance (46)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      46,
+      0,
+      0
+     ],
+     "name": "User Performance (47)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      47,
+      0,
+      0
+     ],
+     "name": "User Performance (48)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      48,
+      0,
+      0
+     ],
+     "name": "User Performance (49)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      49,
+      0,
+      0
+     ],
+     "name": "User Performance (50)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      50,
+      0,
+      0
+     ],
+     "name": "User Performance (51)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      51,
+      0,
+      0
+     ],
+     "name": "User Performance (52)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      52,
+      0,
+      0
+     ],
+     "name": "User Performance (53)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      53,
+      0,
+      0
+     ],
+     "name": "User Performance (54)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      54,
+      0,
+      0
+     ],
+     "name": "User Performance (55)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      55,
+      0,
+      0
+     ],
+     "name": "User Performance (56)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      56,
+      0,
+      0
+     ],
+     "name": "User Performance (57)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      57,
+      0,
+      0
+     ],
+     "name": "User Performance (58)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      58,
+      0,
+      0
+     ],
+     "name": "User Performance (59)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      59,
+      0,
+      0
+     ],
+     "name": "User Performance (60)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      60,
+      0,
+      0
+     ],
+     "name": "User Performance (61)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      61,
+      0,
+      0
+     ],
+     "name": "User Performance (62)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      62,
+      0,
+      0
+     ],
+     "name": "User Performance (63)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      32,
+      63,
+      0,
+      0
+     ],
+     "name": "User Performance (64)",
+     "block": "fs-performance"
+    },
+    {
+     "addr": [
+      48,
+      0,
+      0,
+      0
+     ],
+     "name": "User Patch (001)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      1,
+      0,
+      0
+     ],
+     "name": "User Patch (002)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      2,
+      0,
+      0
+     ],
+     "name": "User Patch (003)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      3,
+      0,
+      0
+     ],
+     "name": "User Patch (004)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      4,
+      0,
+      0
+     ],
+     "name": "User Patch (005)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      5,
+      0,
+      0
+     ],
+     "name": "User Patch (006)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      6,
+      0,
+      0
+     ],
+     "name": "User Patch (007)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      7,
+      0,
+      0
+     ],
+     "name": "User Patch (008)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      8,
+      0,
+      0
+     ],
+     "name": "User Patch (009)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      9,
+      0,
+      0
+     ],
+     "name": "User Patch (010)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      10,
+      0,
+      0
+     ],
+     "name": "User Patch (011)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      11,
+      0,
+      0
+     ],
+     "name": "User Patch (012)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      12,
+      0,
+      0
+     ],
+     "name": "User Patch (013)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      13,
+      0,
+      0
+     ],
+     "name": "User Patch (014)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      14,
+      0,
+      0
+     ],
+     "name": "User Patch (015)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      15,
+      0,
+      0
+     ],
+     "name": "User Patch (016)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      16,
+      0,
+      0
+     ],
+     "name": "User Patch (017)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      17,
+      0,
+      0
+     ],
+     "name": "User Patch (018)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      18,
+      0,
+      0
+     ],
+     "name": "User Patch (019)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      19,
+      0,
+      0
+     ],
+     "name": "User Patch (020)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      20,
+      0,
+      0
+     ],
+     "name": "User Patch (021)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      21,
+      0,
+      0
+     ],
+     "name": "User Patch (022)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      22,
+      0,
+      0
+     ],
+     "name": "User Patch (023)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      23,
+      0,
+      0
+     ],
+     "name": "User Patch (024)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      24,
+      0,
+      0
+     ],
+     "name": "User Patch (025)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      25,
+      0,
+      0
+     ],
+     "name": "User Patch (026)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      26,
+      0,
+      0
+     ],
+     "name": "User Patch (027)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      27,
+      0,
+      0
+     ],
+     "name": "User Patch (028)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      28,
+      0,
+      0
+     ],
+     "name": "User Patch (029)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      29,
+      0,
+      0
+     ],
+     "name": "User Patch (030)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      30,
+      0,
+      0
+     ],
+     "name": "User Patch (031)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      31,
+      0,
+      0
+     ],
+     "name": "User Patch (032)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      32,
+      0,
+      0
+     ],
+     "name": "User Patch (033)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      33,
+      0,
+      0
+     ],
+     "name": "User Patch (034)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      34,
+      0,
+      0
+     ],
+     "name": "User Patch (035)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      35,
+      0,
+      0
+     ],
+     "name": "User Patch (036)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      36,
+      0,
+      0
+     ],
+     "name": "User Patch (037)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      37,
+      0,
+      0
+     ],
+     "name": "User Patch (038)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      38,
+      0,
+      0
+     ],
+     "name": "User Patch (039)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      39,
+      0,
+      0
+     ],
+     "name": "User Patch (040)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      40,
+      0,
+      0
+     ],
+     "name": "User Patch (041)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      41,
+      0,
+      0
+     ],
+     "name": "User Patch (042)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      42,
+      0,
+      0
+     ],
+     "name": "User Patch (043)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      43,
+      0,
+      0
+     ],
+     "name": "User Patch (044)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      44,
+      0,
+      0
+     ],
+     "name": "User Patch (045)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      45,
+      0,
+      0
+     ],
+     "name": "User Patch (046)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      46,
+      0,
+      0
+     ],
+     "name": "User Patch (047)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      47,
+      0,
+      0
+     ],
+     "name": "User Patch (048)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      48,
+      0,
+      0
+     ],
+     "name": "User Patch (049)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      49,
+      0,
+      0
+     ],
+     "name": "User Patch (050)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      50,
+      0,
+      0
+     ],
+     "name": "User Patch (051)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      51,
+      0,
+      0
+     ],
+     "name": "User Patch (052)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      52,
+      0,
+      0
+     ],
+     "name": "User Patch (053)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      53,
+      0,
+      0
+     ],
+     "name": "User Patch (054)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      54,
+      0,
+      0
+     ],
+     "name": "User Patch (055)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      55,
+      0,
+      0
+     ],
+     "name": "User Patch (056)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      56,
+      0,
+      0
+     ],
+     "name": "User Patch (057)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      57,
+      0,
+      0
+     ],
+     "name": "User Patch (058)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      58,
+      0,
+      0
+     ],
+     "name": "User Patch (059)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      59,
+      0,
+      0
+     ],
+     "name": "User Patch (060)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      60,
+      0,
+      0
+     ],
+     "name": "User Patch (061)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      61,
+      0,
+      0
+     ],
+     "name": "User Patch (062)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      62,
+      0,
+      0
+     ],
+     "name": "User Patch (063)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      63,
+      0,
+      0
+     ],
+     "name": "User Patch (064)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      64,
+      0,
+      0
+     ],
+     "name": "User Patch (065)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      65,
+      0,
+      0
+     ],
+     "name": "User Patch (066)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      66,
+      0,
+      0
+     ],
+     "name": "User Patch (067)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      67,
+      0,
+      0
+     ],
+     "name": "User Patch (068)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      68,
+      0,
+      0
+     ],
+     "name": "User Patch (069)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      69,
+      0,
+      0
+     ],
+     "name": "User Patch (070)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      70,
+      0,
+      0
+     ],
+     "name": "User Patch (071)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      71,
+      0,
+      0
+     ],
+     "name": "User Patch (072)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      72,
+      0,
+      0
+     ],
+     "name": "User Patch (073)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      73,
+      0,
+      0
+     ],
+     "name": "User Patch (074)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      74,
+      0,
+      0
+     ],
+     "name": "User Patch (075)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      75,
+      0,
+      0
+     ],
+     "name": "User Patch (076)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      76,
+      0,
+      0
+     ],
+     "name": "User Patch (077)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      77,
+      0,
+      0
+     ],
+     "name": "User Patch (078)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      78,
+      0,
+      0
+     ],
+     "name": "User Patch (079)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      79,
+      0,
+      0
+     ],
+     "name": "User Patch (080)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      80,
+      0,
+      0
+     ],
+     "name": "User Patch (081)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      81,
+      0,
+      0
+     ],
+     "name": "User Patch (082)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      82,
+      0,
+      0
+     ],
+     "name": "User Patch (083)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      83,
+      0,
+      0
+     ],
+     "name": "User Patch (084)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      84,
+      0,
+      0
+     ],
+     "name": "User Patch (085)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      85,
+      0,
+      0
+     ],
+     "name": "User Patch (086)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      86,
+      0,
+      0
+     ],
+     "name": "User Patch (087)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      87,
+      0,
+      0
+     ],
+     "name": "User Patch (088)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      88,
+      0,
+      0
+     ],
+     "name": "User Patch (089)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      89,
+      0,
+      0
+     ],
+     "name": "User Patch (090)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      90,
+      0,
+      0
+     ],
+     "name": "User Patch (091)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      91,
+      0,
+      0
+     ],
+     "name": "User Patch (092)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      92,
+      0,
+      0
+     ],
+     "name": "User Patch (093)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      93,
+      0,
+      0
+     ],
+     "name": "User Patch (094)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      94,
+      0,
+      0
+     ],
+     "name": "User Patch (095)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      95,
+      0,
+      0
+     ],
+     "name": "User Patch (096)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      96,
+      0,
+      0
+     ],
+     "name": "User Patch (097)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      97,
+      0,
+      0
+     ],
+     "name": "User Patch (098)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      98,
+      0,
+      0
+     ],
+     "name": "User Patch (099)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      99,
+      0,
+      0
+     ],
+     "name": "User Patch (100)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      100,
+      0,
+      0
+     ],
+     "name": "User Patch (101)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      101,
+      0,
+      0
+     ],
+     "name": "User Patch (102)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      102,
+      0,
+      0
+     ],
+     "name": "User Patch (103)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      103,
+      0,
+      0
+     ],
+     "name": "User Patch (104)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      104,
+      0,
+      0
+     ],
+     "name": "User Patch (105)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      105,
+      0,
+      0
+     ],
+     "name": "User Patch (106)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      106,
+      0,
+      0
+     ],
+     "name": "User Patch (107)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      107,
+      0,
+      0
+     ],
+     "name": "User Patch (108)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      108,
+      0,
+      0
+     ],
+     "name": "User Patch (109)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      109,
+      0,
+      0
+     ],
+     "name": "User Patch (110)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      110,
+      0,
+      0
+     ],
+     "name": "User Patch (111)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      111,
+      0,
+      0
+     ],
+     "name": "User Patch (112)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      112,
+      0,
+      0
+     ],
+     "name": "User Patch (113)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      113,
+      0,
+      0
+     ],
+     "name": "User Patch (114)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      114,
+      0,
+      0
+     ],
+     "name": "User Patch (115)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      115,
+      0,
+      0
+     ],
+     "name": "User Patch (116)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      116,
+      0,
+      0
+     ],
+     "name": "User Patch (117)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      117,
+      0,
+      0
+     ],
+     "name": "User Patch (118)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      118,
+      0,
+      0
+     ],
+     "name": "User Patch (119)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      119,
+      0,
+      0
+     ],
+     "name": "User Patch (120)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      120,
+      0,
+      0
+     ],
+     "name": "User Patch (121)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      121,
+      0,
+      0
+     ],
+     "name": "User Patch (122)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      122,
+      0,
+      0
+     ],
+     "name": "User Patch (123)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      123,
+      0,
+      0
+     ],
+     "name": "User Patch (124)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      124,
+      0,
+      0
+     ],
+     "name": "User Patch (125)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      125,
+      0,
+      0
+     ],
+     "name": "User Patch (126)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      126,
+      0,
+      0
+     ],
+     "name": "User Patch (127)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      48,
+      127,
+      0,
+      0
+     ],
+     "name": "User Patch (128)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      0,
+      0,
+      0
+     ],
+     "name": "User Patch (129)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      1,
+      0,
+      0
+     ],
+     "name": "User Patch (130)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      2,
+      0,
+      0
+     ],
+     "name": "User Patch (131)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      3,
+      0,
+      0
+     ],
+     "name": "User Patch (132)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      4,
+      0,
+      0
+     ],
+     "name": "User Patch (133)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      5,
+      0,
+      0
+     ],
+     "name": "User Patch (134)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      6,
+      0,
+      0
+     ],
+     "name": "User Patch (135)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      7,
+      0,
+      0
+     ],
+     "name": "User Patch (136)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      8,
+      0,
+      0
+     ],
+     "name": "User Patch (137)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      9,
+      0,
+      0
+     ],
+     "name": "User Patch (138)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      10,
+      0,
+      0
+     ],
+     "name": "User Patch (139)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      11,
+      0,
+      0
+     ],
+     "name": "User Patch (140)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      12,
+      0,
+      0
+     ],
+     "name": "User Patch (141)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      13,
+      0,
+      0
+     ],
+     "name": "User Patch (142)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      14,
+      0,
+      0
+     ],
+     "name": "User Patch (143)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      15,
+      0,
+      0
+     ],
+     "name": "User Patch (144)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      16,
+      0,
+      0
+     ],
+     "name": "User Patch (145)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      17,
+      0,
+      0
+     ],
+     "name": "User Patch (146)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      18,
+      0,
+      0
+     ],
+     "name": "User Patch (147)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      19,
+      0,
+      0
+     ],
+     "name": "User Patch (148)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      20,
+      0,
+      0
+     ],
+     "name": "User Patch (149)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      21,
+      0,
+      0
+     ],
+     "name": "User Patch (150)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      22,
+      0,
+      0
+     ],
+     "name": "User Patch (151)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      23,
+      0,
+      0
+     ],
+     "name": "User Patch (152)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      24,
+      0,
+      0
+     ],
+     "name": "User Patch (153)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      25,
+      0,
+      0
+     ],
+     "name": "User Patch (154)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      26,
+      0,
+      0
+     ],
+     "name": "User Patch (155)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      27,
+      0,
+      0
+     ],
+     "name": "User Patch (156)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      28,
+      0,
+      0
+     ],
+     "name": "User Patch (157)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      29,
+      0,
+      0
+     ],
+     "name": "User Patch (158)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      30,
+      0,
+      0
+     ],
+     "name": "User Patch (159)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      31,
+      0,
+      0
+     ],
+     "name": "User Patch (160)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      32,
+      0,
+      0
+     ],
+     "name": "User Patch (161)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      33,
+      0,
+      0
+     ],
+     "name": "User Patch (162)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      34,
+      0,
+      0
+     ],
+     "name": "User Patch (163)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      35,
+      0,
+      0
+     ],
+     "name": "User Patch (164)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      36,
+      0,
+      0
+     ],
+     "name": "User Patch (165)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      37,
+      0,
+      0
+     ],
+     "name": "User Patch (166)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      38,
+      0,
+      0
+     ],
+     "name": "User Patch (167)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      39,
+      0,
+      0
+     ],
+     "name": "User Patch (168)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      40,
+      0,
+      0
+     ],
+     "name": "User Patch (169)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      41,
+      0,
+      0
+     ],
+     "name": "User Patch (170)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      42,
+      0,
+      0
+     ],
+     "name": "User Patch (171)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      43,
+      0,
+      0
+     ],
+     "name": "User Patch (172)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      44,
+      0,
+      0
+     ],
+     "name": "User Patch (173)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      45,
+      0,
+      0
+     ],
+     "name": "User Patch (174)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      46,
+      0,
+      0
+     ],
+     "name": "User Patch (175)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      47,
+      0,
+      0
+     ],
+     "name": "User Patch (176)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      48,
+      0,
+      0
+     ],
+     "name": "User Patch (177)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      49,
+      0,
+      0
+     ],
+     "name": "User Patch (178)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      50,
+      0,
+      0
+     ],
+     "name": "User Patch (179)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      51,
+      0,
+      0
+     ],
+     "name": "User Patch (180)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      52,
+      0,
+      0
+     ],
+     "name": "User Patch (181)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      53,
+      0,
+      0
+     ],
+     "name": "User Patch (182)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      54,
+      0,
+      0
+     ],
+     "name": "User Patch (183)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      55,
+      0,
+      0
+     ],
+     "name": "User Patch (184)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      56,
+      0,
+      0
+     ],
+     "name": "User Patch (185)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      57,
+      0,
+      0
+     ],
+     "name": "User Patch (186)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      58,
+      0,
+      0
+     ],
+     "name": "User Patch (187)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      59,
+      0,
+      0
+     ],
+     "name": "User Patch (188)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      60,
+      0,
+      0
+     ],
+     "name": "User Patch (189)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      61,
+      0,
+      0
+     ],
+     "name": "User Patch (190)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      62,
+      0,
+      0
+     ],
+     "name": "User Patch (191)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      63,
+      0,
+      0
+     ],
+     "name": "User Patch (192)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      64,
+      0,
+      0
+     ],
+     "name": "User Patch (193)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      65,
+      0,
+      0
+     ],
+     "name": "User Patch (194)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      66,
+      0,
+      0
+     ],
+     "name": "User Patch (195)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      67,
+      0,
+      0
+     ],
+     "name": "User Patch (196)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      68,
+      0,
+      0
+     ],
+     "name": "User Patch (197)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      69,
+      0,
+      0
+     ],
+     "name": "User Patch (198)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      70,
+      0,
+      0
+     ],
+     "name": "User Patch (199)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      71,
+      0,
+      0
+     ],
+     "name": "User Patch (200)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      72,
+      0,
+      0
+     ],
+     "name": "User Patch (201)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      73,
+      0,
+      0
+     ],
+     "name": "User Patch (202)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      74,
+      0,
+      0
+     ],
+     "name": "User Patch (203)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      75,
+      0,
+      0
+     ],
+     "name": "User Patch (204)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      76,
+      0,
+      0
+     ],
+     "name": "User Patch (205)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      77,
+      0,
+      0
+     ],
+     "name": "User Patch (206)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      78,
+      0,
+      0
+     ],
+     "name": "User Patch (207)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      79,
+      0,
+      0
+     ],
+     "name": "User Patch (208)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      80,
+      0,
+      0
+     ],
+     "name": "User Patch (209)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      81,
+      0,
+      0
+     ],
+     "name": "User Patch (210)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      82,
+      0,
+      0
+     ],
+     "name": "User Patch (211)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      83,
+      0,
+      0
+     ],
+     "name": "User Patch (212)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      84,
+      0,
+      0
+     ],
+     "name": "User Patch (213)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      85,
+      0,
+      0
+     ],
+     "name": "User Patch (214)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      86,
+      0,
+      0
+     ],
+     "name": "User Patch (215)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      87,
+      0,
+      0
+     ],
+     "name": "User Patch (216)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      88,
+      0,
+      0
+     ],
+     "name": "User Patch (217)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      89,
+      0,
+      0
+     ],
+     "name": "User Patch (218)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      90,
+      0,
+      0
+     ],
+     "name": "User Patch (219)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      91,
+      0,
+      0
+     ],
+     "name": "User Patch (220)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      92,
+      0,
+      0
+     ],
+     "name": "User Patch (221)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      93,
+      0,
+      0
+     ],
+     "name": "User Patch (222)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      94,
+      0,
+      0
+     ],
+     "name": "User Patch (223)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      95,
+      0,
+      0
+     ],
+     "name": "User Patch (224)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      96,
+      0,
+      0
+     ],
+     "name": "User Patch (225)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      97,
+      0,
+      0
+     ],
+     "name": "User Patch (226)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      98,
+      0,
+      0
+     ],
+     "name": "User Patch (227)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      99,
+      0,
+      0
+     ],
+     "name": "User Patch (228)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      100,
+      0,
+      0
+     ],
+     "name": "User Patch (229)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      101,
+      0,
+      0
+     ],
+     "name": "User Patch (230)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      102,
+      0,
+      0
+     ],
+     "name": "User Patch (231)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      103,
+      0,
+      0
+     ],
+     "name": "User Patch (232)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      104,
+      0,
+      0
+     ],
+     "name": "User Patch (233)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      105,
+      0,
+      0
+     ],
+     "name": "User Patch (234)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      106,
+      0,
+      0
+     ],
+     "name": "User Patch (235)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      107,
+      0,
+      0
+     ],
+     "name": "User Patch (236)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      108,
+      0,
+      0
+     ],
+     "name": "User Patch (237)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      109,
+      0,
+      0
+     ],
+     "name": "User Patch (238)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      110,
+      0,
+      0
+     ],
+     "name": "User Patch (239)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      111,
+      0,
+      0
+     ],
+     "name": "User Patch (240)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      112,
+      0,
+      0
+     ],
+     "name": "User Patch (241)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      113,
+      0,
+      0
+     ],
+     "name": "User Patch (242)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      114,
+      0,
+      0
+     ],
+     "name": "User Patch (243)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      115,
+      0,
+      0
+     ],
+     "name": "User Patch (244)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      116,
+      0,
+      0
+     ],
+     "name": "User Patch (245)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      117,
+      0,
+      0
+     ],
+     "name": "User Patch (246)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      118,
+      0,
+      0
+     ],
+     "name": "User Patch (247)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      119,
+      0,
+      0
+     ],
+     "name": "User Patch (248)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      120,
+      0,
+      0
+     ],
+     "name": "User Patch (249)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      121,
+      0,
+      0
+     ],
+     "name": "User Patch (250)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      122,
+      0,
+      0
+     ],
+     "name": "User Patch (251)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      123,
+      0,
+      0
+     ],
+     "name": "User Patch (252)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      124,
+      0,
+      0
+     ],
+     "name": "User Patch (253)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      125,
+      0,
+      0
+     ],
+     "name": "User Patch (254)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      126,
+      0,
+      0
+     ],
+     "name": "User Patch (255)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      49,
+      127,
+      0,
+      0
+     ],
+     "name": "User Patch (256)",
+     "block": "fs-patch"
+    },
+    {
+     "addr": [
+      64,
+      0,
+      0,
+      0
+     ],
+     "name": "User Rhythm (01)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      64,
+      16,
+      0,
+      0
+     ],
+     "name": "User Rhythm (02)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      64,
+      32,
+      0,
+      0
+     ],
+     "name": "User Rhythm (03)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      64,
+      48,
+      0,
+      0
+     ],
+     "name": "User Rhythm (04)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      64,
+      64,
+      0,
+      0
+     ],
+     "name": "User Rhythm (05)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      64,
+      80,
+      0,
+      0
+     ],
+     "name": "User Rhythm (06)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      64,
+      96,
+      0,
+      0
+     ],
+     "name": "User Rhythm (07)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      64,
+      112,
+      0,
+      0
+     ],
+     "name": "User Rhythm (08)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      65,
+      0,
+      0,
+      0
+     ],
+     "name": "User Rhythm (09)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      65,
+      16,
+      0,
+      0
+     ],
+     "name": "User Rhythm (10)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      65,
+      32,
+      0,
+      0
+     ],
+     "name": "User Rhythm (11)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      65,
+      48,
+      0,
+      0
+     ],
+     "name": "User Rhythm (12)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      65,
+      64,
+      0,
+      0
+     ],
+     "name": "User Rhythm (13)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      65,
+      80,
+      0,
+      0
+     ],
+     "name": "User Rhythm (14)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      65,
+      96,
+      0,
+      0
+     ],
+     "name": "User Rhythm (15)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      65,
+      112,
+      0,
+      0
+     ],
+     "name": "User Rhythm (16)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      66,
+      0,
+      0,
+      0
+     ],
+     "name": "User Rhythm (17)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      66,
+      16,
+      0,
+      0
+     ],
+     "name": "User Rhythm (18)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      66,
+      32,
+      0,
+      0
+     ],
+     "name": "User Rhythm (19)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      66,
+      48,
+      0,
+      0
+     ],
+     "name": "User Rhythm (20)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      66,
+      64,
+      0,
+      0
+     ],
+     "name": "User Rhythm (21)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      66,
+      80,
+      0,
+      0
+     ],
+     "name": "User Rhythm (22)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      66,
+      96,
+      0,
+      0
+     ],
+     "name": "User Rhythm (23)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      66,
+      112,
+      0,
+      0
+     ],
+     "name": "User Rhythm (24)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      67,
+      0,
+      0,
+      0
+     ],
+     "name": "User Rhythm (25)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      67,
+      16,
+      0,
+      0
+     ],
+     "name": "User Rhythm (26)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      67,
+      32,
+      0,
+      0
+     ],
+     "name": "User Rhythm (27)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      67,
+      48,
+      0,
+      0
+     ],
+     "name": "User Rhythm (28)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      67,
+      64,
+      0,
+      0
+     ],
+     "name": "User Rhythm (29)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      67,
+      80,
+      0,
+      0
+     ],
+     "name": "User Rhythm (30)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      67,
+      96,
+      0,
+      0
+     ],
+     "name": "User Rhythm (31)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      67,
+      112,
+      0,
+      0
+     ],
+     "name": "User Rhythm (32)",
+     "block": "fs-rhythm"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      0,
+      0
+     ],
+     "name": "User Chord (01)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      2,
+      0
+     ],
+     "name": "User Chord (02)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      4,
+      0
+     ],
+     "name": "User Chord (03)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      6,
+      0
+     ],
+     "name": "User Chord (04)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      8,
+      0
+     ],
+     "name": "User Chord (05)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      10,
+      0
+     ],
+     "name": "User Chord (06)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      12,
+      0
+     ],
+     "name": "User Chord (07)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      14,
+      0
+     ],
+     "name": "User Chord (08)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      16,
+      0
+     ],
+     "name": "User Chord (09)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      18,
+      0
+     ],
+     "name": "User Chord (10)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      20,
+      0
+     ],
+     "name": "User Chord (11)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      22,
+      0
+     ],
+     "name": "User Chord (12)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      24,
+      0
+     ],
+     "name": "User Chord (13)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      26,
+      0
+     ],
+     "name": "User Chord (14)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      28,
+      0
+     ],
+     "name": "User Chord (15)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      30,
+      0
+     ],
+     "name": "User Chord (16)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      32,
+      0
+     ],
+     "name": "User Chord (17)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      34,
+      0
+     ],
+     "name": "User Chord (18)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      36,
+      0
+     ],
+     "name": "User Chord (19)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      38,
+      0
+     ],
+     "name": "User Chord (20)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      40,
+      0
+     ],
+     "name": "User Chord (21)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      42,
+      0
+     ],
+     "name": "User Chord (22)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      44,
+      0
+     ],
+     "name": "User Chord (23)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      46,
+      0
+     ],
+     "name": "User Chord (24)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      48,
+      0
+     ],
+     "name": "User Chord (25)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      50,
+      0
+     ],
+     "name": "User Chord (26)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      52,
+      0
+     ],
+     "name": "User Chord (27)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      54,
+      0
+     ],
+     "name": "User Chord (28)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      56,
+      0
+     ],
+     "name": "User Chord (29)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      58,
+      0
+     ],
+     "name": "User Chord (30)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      60,
+      0
+     ],
+     "name": "User Chord (31)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      62,
+      0
+     ],
+     "name": "User Chord (32)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      64,
+      0
+     ],
+     "name": "User Chord (33)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      66,
+      0
+     ],
+     "name": "User Chord (34)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      68,
+      0
+     ],
+     "name": "User Chord (35)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      70,
+      0
+     ],
+     "name": "User Chord (36)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      72,
+      0
+     ],
+     "name": "User Chord (37)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      74,
+      0
+     ],
+     "name": "User Chord (38)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      76,
+      0
+     ],
+     "name": "User Chord (39)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      78,
+      0
+     ],
+     "name": "User Chord (40)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      80,
+      0
+     ],
+     "name": "User Chord (41)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      82,
+      0
+     ],
+     "name": "User Chord (42)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      84,
+      0
+     ],
+     "name": "User Chord (43)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      86,
+      0
+     ],
+     "name": "User Chord (44)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      88,
+      0
+     ],
+     "name": "User Chord (45)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      90,
+      0
+     ],
+     "name": "User Chord (46)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      92,
+      0
+     ],
+     "name": "User Chord (47)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      94,
+      0
+     ],
+     "name": "User Chord (48)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      96,
+      0
+     ],
+     "name": "User Chord (49)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      98,
+      0
+     ],
+     "name": "User Chord (50)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      100,
+      0
+     ],
+     "name": "User Chord (51)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      102,
+      0
+     ],
+     "name": "User Chord (52)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      104,
+      0
+     ],
+     "name": "User Chord (53)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      106,
+      0
+     ],
+     "name": "User Chord (54)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      108,
+      0
+     ],
+     "name": "User Chord (55)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      110,
+      0
+     ],
+     "name": "User Chord (56)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      112,
+      0
+     ],
+     "name": "User Chord (57)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      114,
+      0
+     ],
+     "name": "User Chord (58)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      116,
+      0
+     ],
+     "name": "User Chord (59)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      118,
+      0
+     ],
+     "name": "User Chord (60)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      120,
+      0
+     ],
+     "name": "User Chord (61)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      122,
+      0
+     ],
+     "name": "User Chord (62)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      124,
+      0
+     ],
+     "name": "User Chord (63)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      126,
+      0
+     ],
+     "name": "User Chord (64)",
+     "block": "fs-chord"
+    },
+    {
+     "addr": [
+      81,
+      0,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (001)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      1,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (002)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      2,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (003)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      3,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (004)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      4,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (005)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      5,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (006)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      6,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (007)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      7,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (008)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      8,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (009)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      9,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (010)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      10,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (011)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      11,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (012)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      12,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (013)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      13,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (014)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      14,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (015)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      15,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (016)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      16,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (017)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      17,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (018)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      18,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (019)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      19,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (020)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      20,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (021)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      21,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (022)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      22,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (023)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      23,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (024)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      24,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (025)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      25,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (026)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      26,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (027)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      27,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (028)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      28,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (029)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      29,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (030)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      30,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (031)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      31,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (032)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      32,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (033)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      33,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (034)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      34,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (035)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      35,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (036)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      36,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (037)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      37,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (038)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      38,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (039)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      39,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (040)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      40,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (041)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      41,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (042)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      42,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (043)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      43,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (044)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      44,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (045)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      45,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (046)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      46,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (047)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      47,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (048)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      48,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (049)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      49,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (050)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      50,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (051)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      51,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (052)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      52,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (053)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      53,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (054)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      54,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (055)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      55,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (056)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      56,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (057)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      57,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (058)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      58,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (059)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      59,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (060)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      60,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (061)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      61,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (062)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      62,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (063)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      63,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (064)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      64,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (065)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      65,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (066)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      66,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (067)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      67,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (068)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      68,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (069)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      69,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (070)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      70,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (071)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      71,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (072)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      72,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (073)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      73,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (074)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      74,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (075)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      75,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (076)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      76,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (077)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      77,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (078)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      78,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (079)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      79,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (080)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      80,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (081)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      81,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (082)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      82,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (083)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      83,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (084)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      84,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (085)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      85,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (086)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      86,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (087)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      87,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (088)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      88,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (089)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      89,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (090)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      90,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (091)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      91,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (092)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      92,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (093)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      93,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (094)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      94,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (095)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      95,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (096)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      96,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (097)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      97,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (098)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      98,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (099)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      99,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (100)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      100,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (101)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      101,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (102)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      102,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (103)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      103,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (104)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      104,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (105)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      105,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (106)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      106,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (107)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      107,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (108)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      108,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (109)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      109,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (110)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      110,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (111)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      111,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (112)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      112,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (113)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      113,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (114)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      114,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (115)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      115,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (116)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      116,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (117)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      117,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (118)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      118,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (119)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      119,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (120)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      120,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (121)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      121,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (122)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      122,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (123)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      123,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (124)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      124,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (125)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      125,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (126)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      126,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (127)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      127,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (128)",
+     "block": "fs-arpeggio"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      0,
+      0
+     ],
+     "name": "User Rhythm Group (01)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      1,
+      0
+     ],
+     "name": "User Rhythm Group (02)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      2,
+      0
+     ],
+     "name": "User Rhythm Group (03)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      3,
+      0
+     ],
+     "name": "User Rhythm Group (04)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      4,
+      0
+     ],
+     "name": "User Rhythm Group (05)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      5,
+      0
+     ],
+     "name": "User Rhythm Group (06)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      6,
+      0
+     ],
+     "name": "User Rhythm Group (07)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      7,
+      0
+     ],
+     "name": "User Rhythm Group (08)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      8,
+      0
+     ],
+     "name": "User Rhythm Group (09)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      9,
+      0
+     ],
+     "name": "User Rhythm Group (10)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      10,
+      0
+     ],
+     "name": "User Rhythm Group (11)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      11,
+      0
+     ],
+     "name": "User Rhythm Group (12)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      12,
+      0
+     ],
+     "name": "User Rhythm Group (13)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      13,
+      0
+     ],
+     "name": "User Rhythm Group (14)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      14,
+      0
+     ],
+     "name": "User Rhythm Group (15)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      15,
+      0
+     ],
+     "name": "User Rhythm Group (16)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      16,
+      0
+     ],
+     "name": "User Rhythm Group (17)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      17,
+      0
+     ],
+     "name": "User Rhythm Group (18)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      18,
+      0
+     ],
+     "name": "User Rhythm Group (19)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      19,
+      0
+     ],
+     "name": "User Rhythm Group (20)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      20,
+      0
+     ],
+     "name": "User Rhythm Group (21)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      21,
+      0
+     ],
+     "name": "User Rhythm Group (22)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      22,
+      0
+     ],
+     "name": "User Rhythm Group (23)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      23,
+      0
+     ],
+     "name": "User Rhythm Group (24)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      24,
+      0
+     ],
+     "name": "User Rhythm Group (25)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      25,
+      0
+     ],
+     "name": "User Rhythm Group (26)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      26,
+      0
+     ],
+     "name": "User Rhythm Group (27)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      27,
+      0
+     ],
+     "name": "User Rhythm Group (28)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      28,
+      0
+     ],
+     "name": "User Rhythm Group (29)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      29,
+      0
+     ],
+     "name": "User Rhythm Group (30)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      30,
+      0
+     ],
+     "name": "User Rhythm Group (31)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      31,
+      0
+     ],
+     "name": "User Rhythm Group (32)",
+     "block": "fs-rhythm-group"
+    },
+    {
+     "addr": [
+      89,
+      0,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (001)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      1,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (002)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      2,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (003)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      3,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (004)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      4,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (005)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      5,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (006)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      6,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (007)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      7,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (008)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      8,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (009)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      9,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (010)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      10,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (011)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      11,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (012)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      12,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (013)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      13,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (014)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      14,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (015)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      15,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (016)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      16,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (017)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      17,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (018)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      18,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (019)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      19,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (020)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      20,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (021)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      21,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (022)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      22,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (023)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      23,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (024)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      24,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (025)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      25,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (026)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      26,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (027)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      27,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (028)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      28,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (029)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      29,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (030)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      30,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (031)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      31,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (032)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      32,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (033)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      33,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (034)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      34,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (035)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      35,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (036)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      36,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (037)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      37,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (038)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      38,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (039)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      39,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (040)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      40,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (041)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      41,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (042)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      42,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (043)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      43,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (044)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      44,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (045)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      45,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (046)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      46,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (047)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      47,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (048)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      48,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (049)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      49,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (050)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      50,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (051)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      51,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (052)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      52,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (053)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      53,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (054)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      54,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (055)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      55,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (056)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      56,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (057)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      57,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (058)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      58,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (059)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      59,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (060)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      60,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (061)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      61,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (062)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      62,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (063)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      63,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (064)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      64,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (065)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      65,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (066)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      66,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (067)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      67,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (068)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      68,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (069)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      69,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (070)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      70,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (071)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      71,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (072)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      72,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (073)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      73,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (074)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      74,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (075)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      75,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (076)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      76,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (077)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      77,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (078)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      78,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (079)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      79,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (080)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      80,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (081)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      81,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (082)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      82,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (083)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      83,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (084)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      84,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (085)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      85,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (086)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      86,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (087)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      87,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (088)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      88,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (089)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      89,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (090)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      90,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (091)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      91,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (092)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      92,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (093)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      93,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (094)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      94,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (095)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      95,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (096)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      96,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (097)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      97,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (098)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      98,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (099)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      99,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (100)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      100,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (101)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      101,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (102)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      102,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (103)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      103,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (104)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      104,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (105)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      105,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (106)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      106,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (107)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      107,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (108)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      108,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (109)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      109,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (110)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      110,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (111)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      111,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (112)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      112,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (113)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      113,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (114)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      114,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (115)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      115,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (116)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      116,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (117)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      117,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (118)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      118,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (119)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      119,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (120)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      120,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (121)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      121,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (122)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      122,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (123)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      123,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (124)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      124,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (125)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      125,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (126)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      126,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (127)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      127,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (128)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      0,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (129)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      1,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (130)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      2,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (131)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      3,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (132)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      4,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (133)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      5,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (134)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      6,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (135)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      7,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (136)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      8,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (137)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      9,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (138)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      10,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (139)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      11,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (140)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      12,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (141)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      13,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (142)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      14,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (143)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      15,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (144)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      16,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (145)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      17,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (146)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      18,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (147)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      19,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (148)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      20,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (149)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      21,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (150)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      22,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (151)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      23,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (152)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      24,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (153)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      25,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (154)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      26,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (155)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      27,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (156)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      28,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (157)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      29,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (158)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      30,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (159)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      31,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (160)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      32,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (161)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      33,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (162)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      34,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (163)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      35,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (164)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      36,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (165)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      37,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (166)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      38,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (167)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      39,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (168)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      40,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (169)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      41,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (170)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      42,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (171)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      43,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (172)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      44,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (173)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      45,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (174)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      46,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (175)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      47,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (176)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      48,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (177)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      49,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (178)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      50,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (179)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      51,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (180)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      52,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (181)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      53,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (182)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      54,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (183)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      55,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (184)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      56,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (185)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      57,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (186)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      58,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (187)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      59,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (188)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      60,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (189)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      61,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (190)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      62,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (191)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      63,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (192)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      64,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (193)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      65,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (194)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      66,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (195)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      67,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (196)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      68,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (197)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      69,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (198)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      70,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (199)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      71,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (200)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      72,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (201)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      73,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (202)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      74,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (203)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      75,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (204)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      76,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (205)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      77,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (206)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      78,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (207)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      79,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (208)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      80,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (209)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      81,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (210)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      82,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (211)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      83,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (212)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      84,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (213)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      85,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (214)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      86,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (215)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      87,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (216)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      88,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (217)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      89,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (218)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      90,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (219)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      91,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (220)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      92,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (221)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      93,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (222)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      94,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (223)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      95,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (224)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      96,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (225)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      97,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (226)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      98,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (227)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      99,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (228)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      100,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (229)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      101,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (230)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      102,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (231)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      103,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (232)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      104,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (233)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      105,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (234)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      106,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (235)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      107,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (236)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      108,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (237)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      109,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (238)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      110,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (239)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      111,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (240)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      112,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (241)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      113,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (242)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      114,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (243)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      115,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (244)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      116,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (245)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      117,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (246)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      118,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (247)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      119,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (248)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      120,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (249)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      121,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (250)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      122,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (251)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      123,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (252)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      124,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (253)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      125,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (254)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      126,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (255)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      127,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (256)",
+     "block": "fs-rhythm-pattern"
+    },
+    {
+     "addr": [
+      96,
+      0,
+      0,
+      0
+     ],
+     "name": "User Multisample (001)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      2,
+      0,
+      0
+     ],
+     "name": "User Multisample (002)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      4,
+      0,
+      0
+     ],
+     "name": "User Multisample (003)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      6,
+      0,
+      0
+     ],
+     "name": "User Multisample (004)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      8,
+      0,
+      0
+     ],
+     "name": "User Multisample (005)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      10,
+      0,
+      0
+     ],
+     "name": "User Multisample (006)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      12,
+      0,
+      0
+     ],
+     "name": "User Multisample (007)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      14,
+      0,
+      0
+     ],
+     "name": "User Multisample (008)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      16,
+      0,
+      0
+     ],
+     "name": "User Multisample (009)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      18,
+      0,
+      0
+     ],
+     "name": "User Multisample (010)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      20,
+      0,
+      0
+     ],
+     "name": "User Multisample (011)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      22,
+      0,
+      0
+     ],
+     "name": "User Multisample (012)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      24,
+      0,
+      0
+     ],
+     "name": "User Multisample (013)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      26,
+      0,
+      0
+     ],
+     "name": "User Multisample (014)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      28,
+      0,
+      0
+     ],
+     "name": "User Multisample (015)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      30,
+      0,
+      0
+     ],
+     "name": "User Multisample (016)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      32,
+      0,
+      0
+     ],
+     "name": "User Multisample (017)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      34,
+      0,
+      0
+     ],
+     "name": "User Multisample (018)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      36,
+      0,
+      0
+     ],
+     "name": "User Multisample (019)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      38,
+      0,
+      0
+     ],
+     "name": "User Multisample (020)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      40,
+      0,
+      0
+     ],
+     "name": "User Multisample (021)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      42,
+      0,
+      0
+     ],
+     "name": "User Multisample (022)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      44,
+      0,
+      0
+     ],
+     "name": "User Multisample (023)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      46,
+      0,
+      0
+     ],
+     "name": "User Multisample (024)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      48,
+      0,
+      0
+     ],
+     "name": "User Multisample (025)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      50,
+      0,
+      0
+     ],
+     "name": "User Multisample (026)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      52,
+      0,
+      0
+     ],
+     "name": "User Multisample (027)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      54,
+      0,
+      0
+     ],
+     "name": "User Multisample (028)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      56,
+      0,
+      0
+     ],
+     "name": "User Multisample (029)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      58,
+      0,
+      0
+     ],
+     "name": "User Multisample (030)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      60,
+      0,
+      0
+     ],
+     "name": "User Multisample (031)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      62,
+      0,
+      0
+     ],
+     "name": "User Multisample (032)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      64,
+      0,
+      0
+     ],
+     "name": "User Multisample (033)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      66,
+      0,
+      0
+     ],
+     "name": "User Multisample (034)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      68,
+      0,
+      0
+     ],
+     "name": "User Multisample (035)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      70,
+      0,
+      0
+     ],
+     "name": "User Multisample (036)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      72,
+      0,
+      0
+     ],
+     "name": "User Multisample (037)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      74,
+      0,
+      0
+     ],
+     "name": "User Multisample (038)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      76,
+      0,
+      0
+     ],
+     "name": "User Multisample (039)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      78,
+      0,
+      0
+     ],
+     "name": "User Multisample (040)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      80,
+      0,
+      0
+     ],
+     "name": "User Multisample (041)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      82,
+      0,
+      0
+     ],
+     "name": "User Multisample (042)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      84,
+      0,
+      0
+     ],
+     "name": "User Multisample (043)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      86,
+      0,
+      0
+     ],
+     "name": "User Multisample (044)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      88,
+      0,
+      0
+     ],
+     "name": "User Multisample (045)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      90,
+      0,
+      0
+     ],
+     "name": "User Multisample (046)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      92,
+      0,
+      0
+     ],
+     "name": "User Multisample (047)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      94,
+      0,
+      0
+     ],
+     "name": "User Multisample (048)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      96,
+      0,
+      0
+     ],
+     "name": "User Multisample (049)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      98,
+      0,
+      0
+     ],
+     "name": "User Multisample (050)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      100,
+      0,
+      0
+     ],
+     "name": "User Multisample (051)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      102,
+      0,
+      0
+     ],
+     "name": "User Multisample (052)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      104,
+      0,
+      0
+     ],
+     "name": "User Multisample (053)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      106,
+      0,
+      0
+     ],
+     "name": "User Multisample (054)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      108,
+      0,
+      0
+     ],
+     "name": "User Multisample (055)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      110,
+      0,
+      0
+     ],
+     "name": "User Multisample (056)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      112,
+      0,
+      0
+     ],
+     "name": "User Multisample (057)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      114,
+      0,
+      0
+     ],
+     "name": "User Multisample (058)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      116,
+      0,
+      0
+     ],
+     "name": "User Multisample (059)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      118,
+      0,
+      0
+     ],
+     "name": "User Multisample (060)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      120,
+      0,
+      0
+     ],
+     "name": "User Multisample (061)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      122,
+      0,
+      0
+     ],
+     "name": "User Multisample (062)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      124,
+      0,
+      0
+     ],
+     "name": "User Multisample (063)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      96,
+      126,
+      0,
+      0
+     ],
+     "name": "User Multisample (064)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      0,
+      0,
+      0
+     ],
+     "name": "User Multisample (065)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      2,
+      0,
+      0
+     ],
+     "name": "User Multisample (066)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      4,
+      0,
+      0
+     ],
+     "name": "User Multisample (067)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      6,
+      0,
+      0
+     ],
+     "name": "User Multisample (068)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      8,
+      0,
+      0
+     ],
+     "name": "User Multisample (069)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      10,
+      0,
+      0
+     ],
+     "name": "User Multisample (070)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      12,
+      0,
+      0
+     ],
+     "name": "User Multisample (071)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      14,
+      0,
+      0
+     ],
+     "name": "User Multisample (072)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      16,
+      0,
+      0
+     ],
+     "name": "User Multisample (073)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      18,
+      0,
+      0
+     ],
+     "name": "User Multisample (074)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      20,
+      0,
+      0
+     ],
+     "name": "User Multisample (075)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      22,
+      0,
+      0
+     ],
+     "name": "User Multisample (076)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      24,
+      0,
+      0
+     ],
+     "name": "User Multisample (077)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      26,
+      0,
+      0
+     ],
+     "name": "User Multisample (078)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      28,
+      0,
+      0
+     ],
+     "name": "User Multisample (079)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      30,
+      0,
+      0
+     ],
+     "name": "User Multisample (080)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      32,
+      0,
+      0
+     ],
+     "name": "User Multisample (081)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      34,
+      0,
+      0
+     ],
+     "name": "User Multisample (082)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      36,
+      0,
+      0
+     ],
+     "name": "User Multisample (083)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      38,
+      0,
+      0
+     ],
+     "name": "User Multisample (084)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      40,
+      0,
+      0
+     ],
+     "name": "User Multisample (085)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      42,
+      0,
+      0
+     ],
+     "name": "User Multisample (086)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      44,
+      0,
+      0
+     ],
+     "name": "User Multisample (087)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      46,
+      0,
+      0
+     ],
+     "name": "User Multisample (088)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      48,
+      0,
+      0
+     ],
+     "name": "User Multisample (089)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      50,
+      0,
+      0
+     ],
+     "name": "User Multisample (090)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      52,
+      0,
+      0
+     ],
+     "name": "User Multisample (091)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      54,
+      0,
+      0
+     ],
+     "name": "User Multisample (092)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      56,
+      0,
+      0
+     ],
+     "name": "User Multisample (093)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      58,
+      0,
+      0
+     ],
+     "name": "User Multisample (094)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      60,
+      0,
+      0
+     ],
+     "name": "User Multisample (095)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      62,
+      0,
+      0
+     ],
+     "name": "User Multisample (096)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      64,
+      0,
+      0
+     ],
+     "name": "User Multisample (097)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      66,
+      0,
+      0
+     ],
+     "name": "User Multisample (098)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      68,
+      0,
+      0
+     ],
+     "name": "User Multisample (099)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      70,
+      0,
+      0
+     ],
+     "name": "User Multisample (100)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      72,
+      0,
+      0
+     ],
+     "name": "User Multisample (101)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      74,
+      0,
+      0
+     ],
+     "name": "User Multisample (102)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      76,
+      0,
+      0
+     ],
+     "name": "User Multisample (103)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      78,
+      0,
+      0
+     ],
+     "name": "User Multisample (104)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      80,
+      0,
+      0
+     ],
+     "name": "User Multisample (105)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      82,
+      0,
+      0
+     ],
+     "name": "User Multisample (106)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      84,
+      0,
+      0
+     ],
+     "name": "User Multisample (107)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      86,
+      0,
+      0
+     ],
+     "name": "User Multisample (108)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      88,
+      0,
+      0
+     ],
+     "name": "User Multisample (109)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      90,
+      0,
+      0
+     ],
+     "name": "User Multisample (110)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      92,
+      0,
+      0
+     ],
+     "name": "User Multisample (111)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      94,
+      0,
+      0
+     ],
+     "name": "User Multisample (112)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      96,
+      0,
+      0
+     ],
+     "name": "User Multisample (113)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      98,
+      0,
+      0
+     ],
+     "name": "User Multisample (114)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      100,
+      0,
+      0
+     ],
+     "name": "User Multisample (115)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      102,
+      0,
+      0
+     ],
+     "name": "User Multisample (116)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      104,
+      0,
+      0
+     ],
+     "name": "User Multisample (117)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      106,
+      0,
+      0
+     ],
+     "name": "User Multisample (118)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      108,
+      0,
+      0
+     ],
+     "name": "User Multisample (119)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      110,
+      0,
+      0
+     ],
+     "name": "User Multisample (120)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      112,
+      0,
+      0
+     ],
+     "name": "User Multisample (121)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      114,
+      0,
+      0
+     ],
+     "name": "User Multisample (122)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      116,
+      0,
+      0
+     ],
+     "name": "User Multisample (123)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      118,
+      0,
+      0
+     ],
+     "name": "User Multisample (124)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      120,
+      0,
+      0
+     ],
+     "name": "User Multisample (125)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      122,
+      0,
+      0
+     ],
+     "name": "User Multisample (126)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      124,
+      0,
+      0
+     ],
+     "name": "User Multisample (127)",
+     "block": "fs-multisample"
+    },
+    {
+     "addr": [
+      97,
+      126,
+      0,
+      0
+     ],
+     "name": "User Multisample (128)",
+     "block": "fs-multisample"
     }
    ]
   },
@@ -14619,6 +24239,2037 @@
     }
    ],
    "size": 195
+  },
+  "fs-rhythm-pattern": {
+   "name": "Rhythm Pattern",
+   "entries": [
+    {
+     "addr": [
+      0,
+      0,
+      0
+     ],
+     "name": "Rhythm Pattern Common",
+     "block": "fs-rhythm-pattern-common"
+    },
+    {
+     "addr": [
+      0,
+      16,
+      0
+     ],
+     "name": "Rhythm Pattern Row 1",
+     "block": "fs-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      17,
+      0
+     ],
+     "name": "Rhythm Pattern Row 2",
+     "block": "fs-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      18,
+      0
+     ],
+     "name": "Rhythm Pattern Row 3",
+     "block": "fs-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      19,
+      0
+     ],
+     "name": "Rhythm Pattern Row 4",
+     "block": "fs-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      20,
+      0
+     ],
+     "name": "Rhythm Pattern Row 5",
+     "block": "fs-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      21,
+      0
+     ],
+     "name": "Rhythm Pattern Row 6",
+     "block": "fs-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      22,
+      0
+     ],
+     "name": "Rhythm Pattern Row 7",
+     "block": "fs-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      23,
+      0
+     ],
+     "name": "Rhythm Pattern Row 8",
+     "block": "fs-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      24,
+      0
+     ],
+     "name": "Rhythm Pattern Row 9",
+     "block": "fs-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      25,
+      0
+     ],
+     "name": "Rhythm Pattern Row 10",
+     "block": "fs-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      26,
+      0
+     ],
+     "name": "Rhythm Pattern Row 11",
+     "block": "fs-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      27,
+      0
+     ],
+     "name": "Rhythm Pattern Row 12",
+     "block": "fs-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      28,
+      0
+     ],
+     "name": "Rhythm Pattern Row 13",
+     "block": "fs-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      29,
+      0
+     ],
+     "name": "Rhythm Pattern Row 14",
+     "block": "fs-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      30,
+      0
+     ],
+     "name": "Rhythm Pattern Row 15",
+     "block": "fs-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      31,
+      0
+     ],
+     "name": "Rhythm Pattern Row 16",
+     "block": "fs-rhythm-pattern-row"
+    }
+   ]
+  },
+  "fs-rhythm-pattern-common": {
+   "name": "Rhythm Pattern Common",
+   "params": [
+    {
+     "offset": 0,
+     "size": 2,
+     "bits": 4,
+     "name": "End Step",
+     "min": 1,
+     "max": 32
+    },
+    {
+     "offset": 2,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 1",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 3,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 2",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 4,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 3",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 5,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 4",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 6,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 5",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 7,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 6",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 8,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 7",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 9,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 8",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 10,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 9",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 11,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 10",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 12,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 11",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 13,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 12",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 14,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 13",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 15,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 14",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 16,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 15",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 17,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 16",
+     "min": 32,
+     "max": 127
+    }
+   ],
+   "size": 18
+  },
+  "fs-rhythm-pattern-row": {
+   "name": "Rhythm Pattern Row",
+   "params": [
+    {
+     "offset": 0,
+     "size": 2,
+     "bits": 4,
+     "name": "Note",
+     "min": 0,
+     "max": 128,
+     "display": "0 - 127, 128 = unused"
+    },
+    {
+     "offset": 2,
+     "size": 2,
+     "bits": 4,
+     "name": "Step1 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 4,
+     "size": 2,
+     "bits": 4,
+     "name": "Step2 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 6,
+     "size": 2,
+     "bits": 4,
+     "name": "Step3 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 8,
+     "size": 2,
+     "bits": 4,
+     "name": "Step4 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 10,
+     "size": 2,
+     "bits": 4,
+     "name": "Step5 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 12,
+     "size": 2,
+     "bits": 4,
+     "name": "Step6 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 14,
+     "size": 2,
+     "bits": 4,
+     "name": "Step7 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 16,
+     "size": 2,
+     "bits": 4,
+     "name": "Step8 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 18,
+     "size": 2,
+     "bits": 4,
+     "name": "Step9 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 20,
+     "size": 2,
+     "bits": 4,
+     "name": "Step10 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 22,
+     "size": 2,
+     "bits": 4,
+     "name": "Step11 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 24,
+     "size": 2,
+     "bits": 4,
+     "name": "Step12 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 26,
+     "size": 2,
+     "bits": 4,
+     "name": "Step13 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 28,
+     "size": 2,
+     "bits": 4,
+     "name": "Step14 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 30,
+     "size": 2,
+     "bits": 4,
+     "name": "Step15 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 32,
+     "size": 2,
+     "bits": 4,
+     "name": "Step16 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 34,
+     "size": 2,
+     "bits": 4,
+     "name": "Step17 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 36,
+     "size": 2,
+     "bits": 4,
+     "name": "Step18 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 38,
+     "size": 2,
+     "bits": 4,
+     "name": "Step19 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 40,
+     "size": 2,
+     "bits": 4,
+     "name": "Step20 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 42,
+     "size": 2,
+     "bits": 4,
+     "name": "Step21 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 44,
+     "size": 2,
+     "bits": 4,
+     "name": "Step22 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 46,
+     "size": 2,
+     "bits": 4,
+     "name": "Step23 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 48,
+     "size": 2,
+     "bits": 4,
+     "name": "Step24 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 50,
+     "size": 2,
+     "bits": 4,
+     "name": "Step25 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 52,
+     "size": 2,
+     "bits": 4,
+     "name": "Step26 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 54,
+     "size": 2,
+     "bits": 4,
+     "name": "Step27 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 56,
+     "size": 2,
+     "bits": 4,
+     "name": "Step28 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 58,
+     "size": 2,
+     "bits": 4,
+     "name": "Step29 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 60,
+     "size": 2,
+     "bits": 4,
+     "name": "Step30 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 62,
+     "size": 2,
+     "bits": 4,
+     "name": "Step31 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 64,
+     "size": 2,
+     "bits": 4,
+     "name": "Step32 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    }
+   ],
+   "size": 66
+  },
+  "fs-multisample": {
+   "name": "Multisample",
+   "entries": [
+    {
+     "addr": [
+      0,
+      0,
+      0
+     ],
+     "name": "Multisample Common",
+     "block": "fs-multisample-common"
+    },
+    {
+     "addr": [
+      0,
+      16,
+      0
+     ],
+     "name": "Multisample Wave (Key # 0)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      17,
+      0
+     ],
+     "name": "Multisample Wave (Key # 1)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      18,
+      0
+     ],
+     "name": "Multisample Wave (Key # 2)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      19,
+      0
+     ],
+     "name": "Multisample Wave (Key # 3)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      20,
+      0
+     ],
+     "name": "Multisample Wave (Key # 4)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      21,
+      0
+     ],
+     "name": "Multisample Wave (Key # 5)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      22,
+      0
+     ],
+     "name": "Multisample Wave (Key # 6)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      23,
+      0
+     ],
+     "name": "Multisample Wave (Key # 7)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      24,
+      0
+     ],
+     "name": "Multisample Wave (Key # 8)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      25,
+      0
+     ],
+     "name": "Multisample Wave (Key # 9)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      26,
+      0
+     ],
+     "name": "Multisample Wave (Key # 10)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      27,
+      0
+     ],
+     "name": "Multisample Wave (Key # 11)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      28,
+      0
+     ],
+     "name": "Multisample Wave (Key # 12)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      29,
+      0
+     ],
+     "name": "Multisample Wave (Key # 13)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      30,
+      0
+     ],
+     "name": "Multisample Wave (Key # 14)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      31,
+      0
+     ],
+     "name": "Multisample Wave (Key # 15)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      32,
+      0
+     ],
+     "name": "Multisample Wave (Key # 16)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      33,
+      0
+     ],
+     "name": "Multisample Wave (Key # 17)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      34,
+      0
+     ],
+     "name": "Multisample Wave (Key # 18)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      35,
+      0
+     ],
+     "name": "Multisample Wave (Key # 19)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      36,
+      0
+     ],
+     "name": "Multisample Wave (Key # 20)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      37,
+      0
+     ],
+     "name": "Multisample Wave (Key # 21)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      38,
+      0
+     ],
+     "name": "Multisample Wave (Key # 22)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      39,
+      0
+     ],
+     "name": "Multisample Wave (Key # 23)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      40,
+      0
+     ],
+     "name": "Multisample Wave (Key # 24)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      41,
+      0
+     ],
+     "name": "Multisample Wave (Key # 25)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      42,
+      0
+     ],
+     "name": "Multisample Wave (Key # 26)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      43,
+      0
+     ],
+     "name": "Multisample Wave (Key # 27)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      44,
+      0
+     ],
+     "name": "Multisample Wave (Key # 28)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      45,
+      0
+     ],
+     "name": "Multisample Wave (Key # 29)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      46,
+      0
+     ],
+     "name": "Multisample Wave (Key # 30)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      47,
+      0
+     ],
+     "name": "Multisample Wave (Key # 31)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      48,
+      0
+     ],
+     "name": "Multisample Wave (Key # 32)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      49,
+      0
+     ],
+     "name": "Multisample Wave (Key # 33)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      50,
+      0
+     ],
+     "name": "Multisample Wave (Key # 34)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      51,
+      0
+     ],
+     "name": "Multisample Wave (Key # 35)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      52,
+      0
+     ],
+     "name": "Multisample Wave (Key # 36)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      53,
+      0
+     ],
+     "name": "Multisample Wave (Key # 37)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      54,
+      0
+     ],
+     "name": "Multisample Wave (Key # 38)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      55,
+      0
+     ],
+     "name": "Multisample Wave (Key # 39)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      56,
+      0
+     ],
+     "name": "Multisample Wave (Key # 40)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      57,
+      0
+     ],
+     "name": "Multisample Wave (Key # 41)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      58,
+      0
+     ],
+     "name": "Multisample Wave (Key # 42)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      59,
+      0
+     ],
+     "name": "Multisample Wave (Key # 43)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      60,
+      0
+     ],
+     "name": "Multisample Wave (Key # 44)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      61,
+      0
+     ],
+     "name": "Multisample Wave (Key # 45)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      62,
+      0
+     ],
+     "name": "Multisample Wave (Key # 46)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      63,
+      0
+     ],
+     "name": "Multisample Wave (Key # 47)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      64,
+      0
+     ],
+     "name": "Multisample Wave (Key # 48)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      65,
+      0
+     ],
+     "name": "Multisample Wave (Key # 49)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      66,
+      0
+     ],
+     "name": "Multisample Wave (Key # 50)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      67,
+      0
+     ],
+     "name": "Multisample Wave (Key # 51)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      68,
+      0
+     ],
+     "name": "Multisample Wave (Key # 52)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      69,
+      0
+     ],
+     "name": "Multisample Wave (Key # 53)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      70,
+      0
+     ],
+     "name": "Multisample Wave (Key # 54)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      71,
+      0
+     ],
+     "name": "Multisample Wave (Key # 55)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      72,
+      0
+     ],
+     "name": "Multisample Wave (Key # 56)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      73,
+      0
+     ],
+     "name": "Multisample Wave (Key # 57)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      74,
+      0
+     ],
+     "name": "Multisample Wave (Key # 58)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      75,
+      0
+     ],
+     "name": "Multisample Wave (Key # 59)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      76,
+      0
+     ],
+     "name": "Multisample Wave (Key # 60)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      77,
+      0
+     ],
+     "name": "Multisample Wave (Key # 61)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      78,
+      0
+     ],
+     "name": "Multisample Wave (Key # 62)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      79,
+      0
+     ],
+     "name": "Multisample Wave (Key # 63)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      80,
+      0
+     ],
+     "name": "Multisample Wave (Key # 64)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      81,
+      0
+     ],
+     "name": "Multisample Wave (Key # 65)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      82,
+      0
+     ],
+     "name": "Multisample Wave (Key # 66)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      83,
+      0
+     ],
+     "name": "Multisample Wave (Key # 67)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      84,
+      0
+     ],
+     "name": "Multisample Wave (Key # 68)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      85,
+      0
+     ],
+     "name": "Multisample Wave (Key # 69)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      86,
+      0
+     ],
+     "name": "Multisample Wave (Key # 70)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      87,
+      0
+     ],
+     "name": "Multisample Wave (Key # 71)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      88,
+      0
+     ],
+     "name": "Multisample Wave (Key # 72)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      89,
+      0
+     ],
+     "name": "Multisample Wave (Key # 73)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      90,
+      0
+     ],
+     "name": "Multisample Wave (Key # 74)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      91,
+      0
+     ],
+     "name": "Multisample Wave (Key # 75)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      92,
+      0
+     ],
+     "name": "Multisample Wave (Key # 76)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      93,
+      0
+     ],
+     "name": "Multisample Wave (Key # 77)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      94,
+      0
+     ],
+     "name": "Multisample Wave (Key # 78)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      95,
+      0
+     ],
+     "name": "Multisample Wave (Key # 79)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      96,
+      0
+     ],
+     "name": "Multisample Wave (Key # 80)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      97,
+      0
+     ],
+     "name": "Multisample Wave (Key # 81)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      98,
+      0
+     ],
+     "name": "Multisample Wave (Key # 82)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      99,
+      0
+     ],
+     "name": "Multisample Wave (Key # 83)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      100,
+      0
+     ],
+     "name": "Multisample Wave (Key # 84)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      101,
+      0
+     ],
+     "name": "Multisample Wave (Key # 85)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      102,
+      0
+     ],
+     "name": "Multisample Wave (Key # 86)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      103,
+      0
+     ],
+     "name": "Multisample Wave (Key # 87)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      104,
+      0
+     ],
+     "name": "Multisample Wave (Key # 88)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      105,
+      0
+     ],
+     "name": "Multisample Wave (Key # 89)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      106,
+      0
+     ],
+     "name": "Multisample Wave (Key # 90)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      107,
+      0
+     ],
+     "name": "Multisample Wave (Key # 91)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      108,
+      0
+     ],
+     "name": "Multisample Wave (Key # 92)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      109,
+      0
+     ],
+     "name": "Multisample Wave (Key # 93)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      110,
+      0
+     ],
+     "name": "Multisample Wave (Key # 94)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      111,
+      0
+     ],
+     "name": "Multisample Wave (Key # 95)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      112,
+      0
+     ],
+     "name": "Multisample Wave (Key # 96)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      113,
+      0
+     ],
+     "name": "Multisample Wave (Key # 97)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      114,
+      0
+     ],
+     "name": "Multisample Wave (Key # 98)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      115,
+      0
+     ],
+     "name": "Multisample Wave (Key # 99)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      116,
+      0
+     ],
+     "name": "Multisample Wave (Key # 100)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      117,
+      0
+     ],
+     "name": "Multisample Wave (Key # 101)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      118,
+      0
+     ],
+     "name": "Multisample Wave (Key # 102)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      119,
+      0
+     ],
+     "name": "Multisample Wave (Key # 103)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      120,
+      0
+     ],
+     "name": "Multisample Wave (Key # 104)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      121,
+      0
+     ],
+     "name": "Multisample Wave (Key # 105)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      122,
+      0
+     ],
+     "name": "Multisample Wave (Key # 106)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      123,
+      0
+     ],
+     "name": "Multisample Wave (Key # 107)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      124,
+      0
+     ],
+     "name": "Multisample Wave (Key # 108)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      125,
+      0
+     ],
+     "name": "Multisample Wave (Key # 109)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      126,
+      0
+     ],
+     "name": "Multisample Wave (Key # 110)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      127,
+      0
+     ],
+     "name": "Multisample Wave (Key # 111)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      0,
+      0
+     ],
+     "name": "Multisample Wave (Key # 112)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      1,
+      0
+     ],
+     "name": "Multisample Wave (Key # 113)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      2,
+      0
+     ],
+     "name": "Multisample Wave (Key # 114)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      3,
+      0
+     ],
+     "name": "Multisample Wave (Key # 115)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      4,
+      0
+     ],
+     "name": "Multisample Wave (Key # 116)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      5,
+      0
+     ],
+     "name": "Multisample Wave (Key # 117)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      6,
+      0
+     ],
+     "name": "Multisample Wave (Key # 118)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      7,
+      0
+     ],
+     "name": "Multisample Wave (Key # 119)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      8,
+      0
+     ],
+     "name": "Multisample Wave (Key # 120)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      9,
+      0
+     ],
+     "name": "Multisample Wave (Key # 121)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      10,
+      0
+     ],
+     "name": "Multisample Wave (Key # 122)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      11,
+      0
+     ],
+     "name": "Multisample Wave (Key # 123)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      12,
+      0
+     ],
+     "name": "Multisample Wave (Key # 124)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      13,
+      0
+     ],
+     "name": "Multisample Wave (Key # 125)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      14,
+      0
+     ],
+     "name": "Multisample Wave (Key # 126)",
+     "block": "fs-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      15,
+      0
+     ],
+     "name": "Multisample Wave (Key # 127)",
+     "block": "fs-multisample-wave"
+    }
+   ]
+  },
+  "fs-multisample-common": {
+   "name": "Multisample Common",
+   "size": 12,
+   "params": [
+    {
+     "offset": 0,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 1",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 1,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 2",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 2,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 3",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 3,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 4",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 4,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 5",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 5,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 6",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 6,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 7",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 7,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 8",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 8,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 9",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 9,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 10",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 10,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 11",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 11,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 12",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    }
+   ]
+  },
+  "fs-multisample-wave": {
+   "name": "Multisample Wave",
+   "size": 12,
+   "params": [
+    {
+     "offset": 0,
+     "size": 4,
+     "bits": 4,
+     "name": "Wave Group ID",
+     "min": 0,
+     "max": 16384
+    },
+    {
+     "offset": 4,
+     "size": 4,
+     "bits": 4,
+     "name": "Wave Number L",
+     "min": 0,
+     "max": 16384
+    },
+    {
+     "offset": 8,
+     "size": 4,
+     "bits": 4,
+     "name": "Wave Number R",
+     "min": 0,
+     "max": 16384
+    }
+   ]
+  },
+  "fs-system-information": {
+   "name": "System Information",
+   "size": 16384,
+   "params": [
+    {
+     "offset": 0,
+     "size": 1,
+     "bits": 7,
+     "name": "UEXP Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 128,
+     "size": 1,
+     "bits": 7,
+     "name": "Wave Number Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 129,
+     "size": 1,
+     "bits": 7,
+     "name": "Wave A Name Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 130,
+     "size": 1,
+     "bits": 7,
+     "name": "Wave A Name Information 2",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 256,
+     "size": 1,
+     "bits": 7,
+     "name": "Performance Number Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 258,
+     "size": 1,
+     "bits": 7,
+     "name": "Performance Name Information 2",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 384,
+     "size": 1,
+     "bits": 7,
+     "name": "Patch Number Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 386,
+     "size": 1,
+     "bits": 7,
+     "name": "Patch Name Information 2",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 512,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Set Number Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 514,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Set Name Information 2",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 768,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Number Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 770,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name Information 2",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 896,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Number Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 898,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name Information 2",
+     "min": 0,
+     "max": 127
+    }
+   ]
   }
  }
 }
