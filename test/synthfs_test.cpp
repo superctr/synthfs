@@ -3155,7 +3155,7 @@ static void test_maps()
 	namespace map = syfs::map;
 	size_t count = 0;
 	const map::Map *maps = map::all(count);
-	CHECK(count == 18 && maps == map::find("fantom") && !map::find("s7"));
+	CHECK(count == 19 && maps == map::find("fantom") && !map::find("s7"));
 	// the S-550's and S-330's: 16 and 32 patches of 512 units, the function (1024) and MIDI (512) parameters, 32
 	// and 64 tones of 256, their names at their starts, a unit a nibble
 	const std::tuple<const char *, uint32_t, uint32_t> s50s[] = { { "s550", 32, 64 }, { "s330", 16, 32 } };
@@ -4091,6 +4091,108 @@ static void test_map_fantomxr()
 		at = end + 1;
 	}
 	CHECK(got == sent && got.size() == 9);
+}
+
+// an area's blocks as Data Sets by syx::put, none over a row of 128 addresses, each with its sum, and the units read
+// back by the map's places
+static bool sent_and_read(const syfs::map::Map &m, const syfs::map::Area &a)
+{
+	std::vector<uint8_t> out;
+	std::map<uint32_t, std::vector<uint8_t>> sent, got;
+	for (uint32_t k = 0; k < a.count; k++) {
+		const syfs::map::Entry &e = m.entries[a.first + k];
+		std::vector<uint8_t> units(m.blocks[e.block].size);
+		for (size_t u = 0; u < units.size(); u++)
+			units[u] = uint8_t((u * 29 + k * 7 + 3) & 127);
+		syfs::roland::syx::put(out, m, 0x10, e.addr, units.data(), units.size());
+		sent[e.addr] = units;
+	}
+	const size_t head = 3 + m.model_id_size + 1;
+	for (size_t at = 0; at < out.size();) {
+		size_t end = at;
+		while (end < out.size() && out[end] != 0xF7)
+			end++;
+		if (end >= out.size() || end - at < head + m.addr_size + 2 || out[at] != 0xF0 || out[at + 1] != 0x41
+			|| memcmp(&out[at + 3], m.model_id, m.model_id_size) || out[at + head - 1] != 0x12)
+			return false;
+		unsigned sum = 0;
+		uint32_t addr = 0;
+		for (size_t k = at + head; k < end; k++)
+			sum += out[k];
+		for (size_t k = 0; k < m.addr_size; k++)
+			addr = addr << 7 | out[at + head + k];
+		const size_t n = end - 1 - (at + head + m.addr_size);
+		const syfs::map::Entry *e = m.entry_of(addr);
+		if (sum % 128 || !n || addr / 128 != (addr + n - 1) / 128 || !e || m.entry_of(uint32_t(addr + n - 1)) != e)
+			return false;
+		std::vector<uint8_t> &units = got[e->addr];
+		units.resize(m.blocks[e->block].size);
+		std::copy(out.begin() + at + head + m.addr_size, out.begin() + end - 1, units.begin() + (addr - e->addr));
+		at = end + 1;
+	}
+	return got == sent && got.size() == a.count;
+}
+
+// a parameter of a block by its offset
+static const syfs::map::Param *param_at(const syfs::map::Block *b, uint32_t offset)
+{
+	for (uint32_t n = 0; b && n < b->count; n++)
+		if (b->params[n].offset == offset)
+			return &b->params[n];
+	return nullptr;
+}
+
+// the Fantom-X6/X7/X8's map: the XR's and the keyboards' own, the zones, the system controller, the second patch-mode
+// part, sixteen-character arpeggio and rhythm group names, a rhythm group's pads; the editor's blocks and the user
+// memory as the XR's; a user performance with its zones as Data Sets and back
+static void test_map_fantomx()
+{
+	namespace map = syfs::map;
+	const map::Map *fx = map::find("fantomx");
+	CHECK(fx && !strcmp(fx->model, "Fantom-X6/X7/X8") && fx->model_id_size == 2 && fx->model_id[0] == 0
+		&& fx->model_id[1] == 0x6B && fx->addr_size == 4 && !fx->high_first);
+	if (!fx)
+		return;
+	CHECK(fx->areas_of("Temporary Patch") == 18 && fx->areas_of("Temporary Rhythm") == 18 && fx->areas_of("Temporary Performance") == 1
+		&& fx->areas_of("Temporary Arpeggio") == 2 && fx->areas_of("Temporary Chord") == 2 && fx->areas_of("Temporary Rhythm Group") == 2
+		&& fx->areas_of("Setup") == 1 && fx->areas_of("System") == 1 && fx->areas_of("System Information") == 1
+		&& fx->areas_of("Sample Edit") == 1 && fx->areas_of("Sample") == 1);
+	CHECK(fx->areas_of("User Performance") == 64 && fx->areas_of("User Patch") == 256 && fx->areas_of("User Rhythm") == 32
+		&& fx->areas_of("User Chord") == 64 && fx->areas_of("User Arpeggio") == 128 && fx->areas_of("User Rhythm Group") == 32
+		&& fx->areas_of("User Multisample") == 128 && fx->areas_of("Card Multisample") == 128 && !fx->areas_of("User Rhythm Pattern"));
+	const map::Area *perf = fx->area("Temporary Performance", 0), *pad = fx->area("Temporary Patch", 17);
+	const map::Area *pad_rhythm = fx->area("Temporary Rhythm", 17), *sys = fx->area("System", 0);
+	const map::Area *up = fx->area("User Performance", 63), *ul = fx->area("User Patch", 255), *ur = fx->area("User Rhythm", 31);
+	const map::Area *ug = fx->area("User Rhythm Group", 31), *cm = fx->area("Card Multisample", 127);
+	CHECK(perf && perf->count == 6 + 16 + 16 + 16 + 1 && pad && pad->addr == (0x1Fu << 21 | 0x20 << 14) && pad->count == 9
+		&& pad_rhythm && pad_rhythm->addr == (0x1Fu << 21 | 0x30 << 14) && pad_rhythm->count == 4 + 88 && sys && sys->count == 4
+		&& up && up->addr == (0x20u << 21 | 0x3F << 14) && up->count == perf->count && ul && ul->addr == (0x31u << 21 | 0x7F << 14)
+		&& ur && ur->addr == (0x43u << 21 | 0x70 << 14) && ug && ug->addr == (0x58u << 21 | 0x1F << 7) && cm
+		&& cm->addr == (0x69u << 21 | 0x7E << 14) && cm->count == 1 + 128);
+	if (!perf || !up)
+		return;
+	// a zone, 27 units from 00 50 00 on, before the controller; the system controller, 76 units at 02 00 40 00
+	const map::Entry *zone = fx->entry_of(perf->addr + (0x5F << 7)), *ctl = fx->entry_of(0x02u << 21 | 0x40 << 7);
+	const map::Entry *info = fx->entry_of(0x0Fu << 21 | 0x7F << 7), *last = &fx->entries[perf->first + perf->count - 1];
+	CHECK(zone && zone->addr == perf->addr + (0x5F << 7) && fx->blocks[zone->block].size == 27 && !fx->entry_of(zone->addr + 27)
+		&& ctl && ctl->addr == (0x02u << 21 | 0x40 << 7) && fx->blocks[ctl->block].size == 76 && fx->entry_of(ctl->addr + 75) == ctl
+		&& !fx->entry_of(ctl->addr + 76) && last->addr == perf->addr + (0x60 << 7) && fx->blocks[last->block].size == 88
+		&& info && info->addr == 0x0Fu << 21 && fx->blocks[info->block].size == 1 << 14);
+	const map::Block *setup = fx->block("fx-setup"), *arpeggio = fx->block("fx-arpeggio-common"), *group = fx->block("fx-rhythm-group-params");
+	const map::Block *controller = fx->block("fx-performance-controller"), *common = fx->block("fx-patch-common");
+	const map::Block *part = fx->block("fx-performance-part"), *system = fx->block("fx-system-controller");
+	CHECK(setup && setup->size == 52 && arpeggio && arpeggio->size == 18 && arpeggio->name_at == 2 && arpeggio->name_size == 16
+		&& group && group->size == 115 && !group->name_at && group->name_size == 16 && controller && controller->size == 88
+		&& common && common->size == 79 && common->name_size == 12 && part && part->size == 49 && system && system->size == 76);
+	// Sound Mode with PIANO, the transpose, the D Beam select; a part's keyboard range reserved, which the zone has; a
+	// rhythm group's pad mode; the controller's arpeggio zone; the system controller's pad 16 velocity
+	const map::Param *mode = param_at(setup, 0), *transpose = param_at(setup, 0x12), *beam = param_at(setup, 0x14);
+	const map::Param *range = param_at(part, 0x17), *pad_mode = param_at(group, 0x13), *zone_number = param_at(controller, 0x18);
+	const map::Param *velocity = param_at(system, 0x4B);
+	CHECK(mode && mode->max == 5 && transpose && transpose->bits == 4 && transpose->min == 59 && transpose->max == 70 && beam
+		&& beam->max == 3 && range && range->max == 127 && pad_mode && pad_mode->max == 2 && zone_number && zone_number->max == 15
+		&& velocity && velocity->max == 127);
+	CHECK(sent_and_read(*fx, *up) && sent_and_read(*fx, *pad_rhythm) && sent_and_read(*fx, *sys));
 }
 
 // the JV-880's records: each parameter in a field of a byte of its own block, a signed value kept less 64
@@ -5999,6 +6101,7 @@ int main()
 	test_syx_xv();
 	test_syx_fantom();
 	test_map_fantomxr();
+	test_map_fantomx();
 	test_syx_jv880();
 	test_syx_jd990();
 	test_korg_syx();

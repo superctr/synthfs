@@ -194,7 +194,7 @@ starting on a byte (the 22 bytes of an XV's part, then 14), and a zone's six con
 
 ## The Fantom-XR
 
-`fantomxr`: model ID `00 6B`, which the Fantom-X6, X7, X8 and the Fantom-S share; four-byte
+`fantomxr`: model ID `00 6B`, which the Fantom-X6, X7, X8 (`fantomx`) and the Fantom-S share; four-byte
 addresses, a value of more than one unit in nibbles.
 
 **From the XR's manual's MIDI implementation**: the setup at `01`, the system at `02` (`xr-system`: its common,
@@ -208,7 +208,7 @@ sixteen steps after its LFOs, a rhythm key with two more at its end.  The manual
 `1E 00 00 00` but gives it no block, nor does anything else: it is not in the map, nor are the user rhythm patterns.
 The places it reserves keep their bits and no range, each named by its offset ("(reserved 0x0e)"), the keyboards'
 parameters among them (the setup's pad patch, the patch mode's effect sources, transpose and octave shift, the pad
-patch's channel, which are the keyboards').  It has no zones and one patch-mode part.  It has no packed records.
+patch's channel, which `fantomx` has).  It has no zones and one patch-mode part.  It has no packed records.
 
 **From Roland's Fantom-X Editor**, which the manuals leave out, read from the editor's script and answered by an XR:
 - the information block at `0F 00` (`xr-system-information`): a Data Request to one of its places asks for a list (of
@@ -233,6 +233,43 @@ Where the editor and the XR's manual differ, the manual's reading is kept: Sound
 has the keyboards' PIANO), the MFX's, chorus's and reverb's Output Assign 0 to 3 (the editor's 0 to 1), the setup's
 52 units (the editor's 20 and then 22 at `14`), the performance controller's 88 (the editor's 31, of three
 switches).
+
+## The Fantom-X6, X7 and X8
+
+`fantomx`: model ID `00 6B`, the XR's, the same addresses and units; its blocks named `fx-` as the XR's are `xr-`.
+
+**From the keyboards' owner's manual's MIDI implementation** (its whole map, model `00 6B`), the XR's map and in its
+reserved places and beyond them:
+- the setup's pad patch (`07` to `09`, the patch the setup's `04` to `06`, the Kbd patch), the patch mode's chorus and
+  reverb source, transpose and octave shift (`10` to `13`), the D Beam and knob selects (`14`, `15`), the bender and
+  modulation's, beam's and knob's part selects (`2C` to `2E`); Sound Mode 0 to 5 with PIANO;
+- the system: its common's Kbd and pad patch channels (`0A`, `0B`), and the system controller at `02 00 40 00`
+  (`fx-system-controller`, 76 units: program change and bank select transmit, the keyboard's and pads' velocity and
+  sensitivity, the pedals, the D Beam, the knobs and switches, the pads' notes and velocities);
+- the performance's sixteen zones at `00 50` (`fx-performance-zone`: the external bank, program, level and pan, the
+  keyboard range, the controllers each zone takes), a part's keyboard range and fade widths reserved in their place;
+  the performance controller whole (`fx-performance-controller`, 88 units: the D Beam, knobs, switches, the arpeggio's
+  zone, the pads' channel and their notes and velocities);
+- the arpeggio's and the rhythm group's names of sixteen characters, the chord pattern's too; the rhythm group's
+  recommended rhythm set and its sixteen pads (mode, note or pattern each);
+- the patch mode's second part, the pads', its patch at `1F 20` and rhythm set at `1F 30`.
+
+Where the manual prints a slip, the map reads: a performance MFX's type 0 to 78, the manual's range, without the
+display of 0 to 127 under it; the performance controller's Beam Trigger Pad 1 to 16 for its 0 to 15, as the
+system controller's.  What the editor and the XR's manual disagree on, the keyboards' manual settles: Sound Mode has
+PIANO, the setup is 52 units and the controller 88; a zone's `19` and `1A`, which the editor names Control Switch 1
+and 2, stay reserved.
+
+**From Roland's Fantom-X Editor**, as in `fantomxr`: the information block (`fx-system-information`, PC mode at
+`7F 00`), the sample editing and sample blocks (`fx-sample-edit`, `fx-sample`), the user and card multisample banks
+(`fx-multisample`), the patch category's names and the pitch bend range down's display.  The editor's script is one
+for the keyboards and the XR, model `00 6B` alike, and these blocks were read from it; the unit's answers to them were
+seen from an XR alone.
+
+**The user memory** as the XR's, the counts the keyboards' manual's specifications give (the same): 64 performances,
+256 patches, 32 rhythm sets, 64 chord forms, 128 arpeggio styles, 32 rhythm groups.  Each record is laid out as the
+temporary one, so a performance has its zones; the librarian's reading of it was seen from an XR alone, which keeps
+none.  PC mode gates the Data Sets into it as on the XR.  It has no packed records.
 
 ## The S-700 series
 
