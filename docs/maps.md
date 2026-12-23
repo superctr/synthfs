@@ -205,7 +205,7 @@ rhythm group at `1E 01` to `1E 03` and the patch mode's at `1E 11` to `1E 13` (`
 `xr-rhythm-group`), and the patch mode's patch and rhythm set at `1F`.  A patch and a rhythm set have the Fantom's
 blocks at its places but for its controller, the chorus with twenty parameters, a tone with the step LFO's type and
 sixteen steps after its LFOs, a rhythm key with two more at its end.  The manual names a temporary rhythm pattern at
-`1E 00 00 00` but gives it no block, nor does anything else: it is not in the map, nor are the user rhythm patterns.
+`1E 00 00 00` but prints no block for it (see the user memory below).
 The places it reserves keep their bits and no range, each named by its offset ("(reserved 0x0e)"), the keyboards'
 parameters among them (the setup's pad patch, the patch mode's effect sources, transpose and octave shift, the pad
 patch's channel, which `fantomx` has).  It has no zones and one patch-mode part.  It has no packed records.
@@ -226,7 +226,14 @@ patch's channel, which `fantomx` has).  It has no zones and one patch-mode part.
 **The user memory**, as Roland's Fantom-X Librarian reads it from an XR, each record laid out as the temporary one of
 its kind and as many as the XR's manual's specifications give: 64 performances at `20 nn`, 256 patches at `30 nn` and
 `31 nn`, 32 rhythm sets from `40 00` every `00 10`, 64 chord forms from `50 00 00 00` every `00 00 02 00`, 128
-arpeggio styles at `51 nn`, 32 rhythm groups at `58 00 nn`.  The unit takes Data Sets into the user memory only in PC
+arpeggio styles at `51 nn`, 32 rhythm groups at `58 00 nn`.  The rhythm patterns, which the manuals do not print and
+the editor leaves out, come from the librarian alone, checked against the unit's answers: the temporary one at
+`1E 00 00 00` and 256 user ones, 128 at `59 nn 00 00` and 128 at `5A nn 00 00` (`xr-rhythm-pattern`).  A pattern is
+a common block of 18 units (the end step, 1 to 32, in nibbles, and a name of 16 characters) and sixteen rows of 66 at
+`00 10 00` on, each a note (0 to 127, 128 for an unused row, in nibbles) and 32 steps of two nibbles (0 off, 1 to 127
+the velocity).  The unit answered for the temporary and the first and last user pattern, and not for a 17th row.  The
+user arpeggio's name is 16 characters where the manual prints 12 and reserves the rest, and is read so (the
+temporary arpeggio shares the block).  The unit takes Data Sets into the user memory only in PC
 mode; it answers Data Requests there in either.  The map cannot say so, and keeps them as any other areas.
 
 Where the editor and the XR's manual differ, the manual's reading is kept: Sound Mode 0 to 4 (the editor's 0 to 5
@@ -267,7 +274,8 @@ for the keyboards and the XR, model `00 6B` alike, and these blocks were read fr
 seen from an XR alone.
 
 **The user memory** as the XR's, the counts the keyboards' manual's specifications give (the same): 64 performances,
-256 patches, 32 rhythm sets, 64 chord forms, 128 arpeggio styles, 32 rhythm groups.  Each record is laid out as the
+256 patches, 32 rhythm sets, 64 chord forms, 128 arpeggio styles, 32 rhythm groups, and the XR's rhythm patterns (`fx-rhythm-pattern`, the temporary one and 256 user
+ones, as read from an XR).  Each record is laid out as the
 temporary one, so a performance has its zones; the librarian's reading of it was seen from an XR alone, which keeps
 none.  PC mode gates the Data Sets into it as on the XR.  It has no packed records.
 
@@ -282,7 +290,8 @@ the knob part select at `2E`; a performance controller of 86, with an arpeggio a
 set and base note at `21` and `22`, the system controller's pad set and base note at `1A` and `1B` likewise; the
 shorter lists of the pedal's, D Beam's and knobs' assigns; the performance MFX's types 0 to 127 as the rest.  Sound
 Mode is 0 to 5, PIANO the S88's alone (marked so, and in the map as a note).  The D Beam Select is printed 0 to 5 with
-four names, and is kept as printed.  The temporary rhythm pattern at `1E 00 00 00` has no block, as on the X and XR.
+four names, and is kept as printed.  Its Parameter List names the temporary rhythm pattern at `1E 00 00 00` and prints no block for it, nor lists user
+rhythm patterns: the map has none.  The X's layout is expected on the S, unconfirmed.
 It has no packed records.
 
 ## The S-700 series

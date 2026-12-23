@@ -3253,11 +3253,47 @@ static const Param params69[] = {
 	{ 8, 4, 4, 0, 0, 0, 0, 0, 16384 },
 };
 
-static const Member members70[] = {
-	{ 0x0000000, 28, 0 },
+static const Param params70[] = {
+	{ 0, 2, 4, 0, 0, 0, 0, 0, 128 },
+	{ 2, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 4, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 6, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 8, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 10, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 12, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 14, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 16, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 18, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 20, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 22, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 24, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 26, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 28, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 30, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 32, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 34, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 36, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 38, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 40, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 42, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 44, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 46, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 48, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 50, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 52, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 54, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 56, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 58, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 60, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 62, 2, 4, 0, 0, 0, 0, 0, 127 },
+	{ 64, 2, 4, 0, 0, 0, 0, 0, 127 },
 };
 
 static const Member members71[] = {
+	{ 0x0000000, 28, 0 },
+};
+
+static const Member members72[] = {
 	{ 0x0000000, 29, 0 },
 	{ 0x0000800, 30, 1 },
 	{ 0x0001000, 31, 2 },
@@ -3265,13 +3301,33 @@ static const Member members71[] = {
 	{ 0x0002000, 33, 4 },
 };
 
-static const Member members72[] = {
+static const Member members73[] = {
 	{ 0x0000000, 34, 0 },
 	{ 0x0000024, 35, 1 },
 	{ 0x000021c, 36, 2 },
 };
 
-static const Member members73[] = {
+static const Member members74[] = {
+	{ 0x0000000, 39, 0 },
+	{ 0x0000800, 40, 1 },
+	{ 0x0000880, 40, 2 },
+	{ 0x0000900, 40, 3 },
+	{ 0x0000980, 40, 4 },
+	{ 0x0000a00, 40, 5 },
+	{ 0x0000a80, 40, 6 },
+	{ 0x0000b00, 40, 7 },
+	{ 0x0000b80, 40, 8 },
+	{ 0x0000c00, 40, 9 },
+	{ 0x0000c80, 40, 10 },
+	{ 0x0000d00, 40, 11 },
+	{ 0x0000d80, 40, 12 },
+	{ 0x0000e00, 40, 13 },
+	{ 0x0000e80, 40, 14 },
+	{ 0x0000f00, 40, 15 },
+	{ 0x0000f80, 40, 16 },
+};
+
+static const Member members75[] = {
 	{ 0x0000000, 37, 0 },
 	{ 0x0000800, 38, 1 },
 	{ 0x0000880, 38, 2 },
@@ -3403,7 +3459,7 @@ static const Member members73[] = {
 	{ 0x0004780, 38, 128 },
 };
 
-static const Block blocks74[] = {
+static const Block blocks76[] = {
 	{ "fx-setup", 52, params56, 51, 0, 0, 0, 0, 0, nullptr },
 	{ "fx-system-common", 30, params28, 27, 0, 0, 0, 0, 0, nullptr },
 	{ "fx-system-mastering", 18, params29, 18, 0, 0, 0, 0, 0, nullptr },
@@ -3443,14 +3499,16 @@ static const Block blocks74[] = {
 	{ "fx-sample-misc", 16, params67, 11, 0, 0, 0, 0, 0, nullptr },
 	{ "fx-multisample-common", 12, params68, 12, 0, 12, 1, 0, 0, nullptr },
 	{ "fx-multisample-wave", 12, params69, 3, 0, 0, 0, 0, 0, nullptr },
+	{ "fx-rhythm-pattern-common", 18, params38, 17, 2, 16, 1, 0, 0, nullptr },
+	{ "fx-rhythm-pattern-row", 66, params70, 33, 0, 0, 0, 0, 0, nullptr },
 };
 
-static const Run runs75[] = {
+static const Run runs77[] = {
 	{ "fx-setup", "Setup", 0, 0x0200000, 0x0000000, 1, members19, 1 },
 	{ "fx-system", "System", 0, 0x0400000, 0x0000000, 1, members47, 4 },
-	{ "fx-system-information", "System Information", 0, 0x1e00000, 0x0000000, 1, members70, 1 },
-	{ "fx-sample-edit", "Sample Edit", 0, 0x1e04000, 0x0000000, 1, members71, 5 },
-	{ "fx-sample", "Sample", 0, 0x1e08000, 0x0000000, 1, members72, 3 },
+	{ "fx-system-information", "System Information", 0, 0x1e00000, 0x0000000, 1, members71, 1 },
+	{ "fx-sample-edit", "Sample Edit", 0, 0x1e04000, 0x0000000, 1, members72, 5 },
+	{ "fx-sample", "Sample", 0, 0x1e08000, 0x0000000, 1, members73, 3 },
 	{ "fx-performance", "Temporary Performance", 0, 0x2000000, 0x0000000, 1, members48, 55 },
 	{ "fx-patch", "Temporary Patch", 0, 0x2200000, 0x0000000, 1, members49, 9 },
 	{ "fx-rhythm", "Temporary Rhythm", 0, 0x2240000, 0x0000000, 1, members50, 92 },
@@ -3484,6 +3542,7 @@ static const Run runs75[] = {
 	{ "fx-rhythm", "Temporary Rhythm", 14, 0x2940000, 0x0000000, 1, members50, 92 },
 	{ "fx-patch", "Temporary Patch", 15, 0x2980000, 0x0000000, 1, members49, 9 },
 	{ "fx-rhythm", "Temporary Rhythm", 15, 0x29c0000, 0x0000000, 1, members50, 92 },
+	{ "fx-rhythm-pattern", "Temporary Rhythm Pattern", 0, 0x3c00000, 0x0000000, 1, members74, 17 },
 	{ "fx-arpeggio", "Temporary Arpeggio", 0, 0x3c04000, 0x0000000, 1, members51, 17 },
 	{ "fx-chord", "Temporary Chord", 0, 0x3c08000, 0x0000000, 1, members52, 1 },
 	{ "fx-rhythm-group", "Temporary Rhythm Group", 0, 0x3c0c000, 0x0000000, 1, members53, 1 },
@@ -3500,11 +3559,12 @@ static const Run runs75[] = {
 	{ "fx-chord", "User Chord", 0, 0xa000000, 0x0000100, 64, members52, 1 },
 	{ "fx-arpeggio", "User Arpeggio", 0, 0xa200000, 0x0004000, 128, members51, 17 },
 	{ "fx-rhythm-group", "User Rhythm Group", 0, 0xb000000, 0x0000080, 32, members53, 1 },
-	{ "fx-multisample", "User Multisample", 0, 0xc000000, 0x0008000, 128, members73, 129 },
-	{ "fx-multisample", "Card Multisample", 0, 0xd000000, 0x0008000, 128, members73, 129 },
+	{ "fx-rhythm-pattern", "User Rhythm Pattern", 0, 0xb200000, 0x0004000, 256, members74, 17 },
+	{ "fx-multisample", "User Multisample", 0, 0xc000000, 0x0008000, 128, members75, 129 },
+	{ "fx-multisample", "Card Multisample", 0, 0xd000000, 0x0008000, 128, members75, 129 },
 };
 
-static const Param params76[] = {
+static const Param params78[] = {
 	{ 0, 1, 3, 0, 0, 0, 0, 0, 4 },
 	{ 1, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 0, 127 },
@@ -3558,7 +3618,7 @@ static const Param params76[] = {
 	{ 51, 1, 6, 0, 0, 0, 0, 0, 32 },
 };
 
-static const Param params77[] = {
+static const Param params79[] = {
 	{ 0, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 1, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 0, 127 },
@@ -3648,27 +3708,7 @@ static const Param params77[] = {
 	{ 87, 1, 2, 0, 0, 0, 0, 0, 2 },
 };
 
-static const Param params78[] = {
-	{ 0, 2, 4, 0, 0, 0, 0, 1, 32 },
-	{ 2, 1, 7, 0, 0, 0, 0, 32, 127 },
-	{ 3, 1, 7, 0, 0, 0, 0, 32, 127 },
-	{ 4, 1, 7, 0, 0, 0, 0, 32, 127 },
-	{ 5, 1, 7, 0, 0, 0, 0, 32, 127 },
-	{ 6, 1, 7, 0, 0, 0, 0, 32, 127 },
-	{ 7, 1, 7, 0, 0, 0, 0, 32, 127 },
-	{ 8, 1, 7, 0, 0, 0, 0, 32, 127 },
-	{ 9, 1, 7, 0, 0, 0, 0, 32, 127 },
-	{ 10, 1, 7, 0, 0, 0, 0, 32, 127 },
-	{ 11, 1, 7, 0, 0, 0, 0, 32, 127 },
-	{ 12, 1, 7, 0, 0, 0, 0, 32, 127 },
-	{ 13, 1, 7, 0, 0, 0, 0, 32, 127 },
-	{ 14, 1, 7, 0, 0, 0, 0, 0, 127 },
-	{ 15, 1, 7, 0, 0, 0, 0, 0, 127 },
-	{ 16, 1, 7, 0, 0, 0, 0, 0, 127 },
-	{ 17, 1, 7, 0, 0, 0, 0, 0, 127 },
-};
-
-static const Param params79[] = {
+static const Param params80[] = {
 	{ 0, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 1, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 2, 1, 1, 0, 0, 0, 0, 0, 1 },
@@ -3815,7 +3855,7 @@ static const Param params79[] = {
 	{ 143, 1, 7, 0, 0, 0, 0, 0, 127 },
 };
 
-static const Param params80[] = {
+static const Param params81[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 127 },
@@ -3917,17 +3957,17 @@ static const Param params80[] = {
 	{ 113, 2, 4, 0, 0, 0, 0, 0, 255 },
 };
 
-static const Member members81[] = {
+static const Member members82[] = {
 	{ 0x0000000, 1, 0 },
 	{ 0x0000100, 2, 1 },
 	{ 0x0000180, 3, 2 },
 };
 
-static const Member members82[] = {
+static const Member members83[] = {
 	{ 0x0000000, 26, 0 },
 };
 
-static const Member members83[] = {
+static const Member members84[] = {
 	{ 0x0000000, 27, 0 },
 	{ 0x0000800, 28, 1 },
 	{ 0x0001000, 29, 2 },
@@ -3935,13 +3975,13 @@ static const Member members83[] = {
 	{ 0x0002000, 31, 4 },
 };
 
-static const Member members84[] = {
+static const Member members85[] = {
 	{ 0x0000000, 32, 0 },
 	{ 0x0000024, 33, 1 },
 	{ 0x000021c, 34, 2 },
 };
 
-static const Member members85[] = {
+static const Member members86[] = {
 	{ 0x0000000, 4, 0 },
 	{ 0x0000100, 5, 1 },
 	{ 0x0000200, 6, 2 },
@@ -3983,7 +4023,7 @@ static const Member members85[] = {
 	{ 0x0003000, 10, 38 },
 };
 
-static const Member members86[] = {
+static const Member members87[] = {
 	{ 0x0000000, 15, 0 },
 	{ 0x0000100, 16, 1 },
 	{ 0x0000200, 17, 2 },
@@ -3995,7 +4035,7 @@ static const Member members86[] = {
 	{ 0x0001300, 20, 8 },
 };
 
-static const Member members87[] = {
+static const Member members88[] = {
 	{ 0x0000000, 21, 0 },
 	{ 0x0000100, 22, 1 },
 	{ 0x0000200, 23, 2 },
@@ -4090,7 +4130,27 @@ static const Member members87[] = {
 	{ 0x0005f00, 25, 91 },
 };
 
-static const Member members88[] = {
+static const Member members89[] = {
+	{ 0x0000000, 37, 0 },
+	{ 0x0000800, 38, 1 },
+	{ 0x0000880, 38, 2 },
+	{ 0x0000900, 38, 3 },
+	{ 0x0000980, 38, 4 },
+	{ 0x0000a00, 38, 5 },
+	{ 0x0000a80, 38, 6 },
+	{ 0x0000b00, 38, 7 },
+	{ 0x0000b80, 38, 8 },
+	{ 0x0000c00, 38, 9 },
+	{ 0x0000c80, 38, 10 },
+	{ 0x0000d00, 38, 11 },
+	{ 0x0000d80, 38, 12 },
+	{ 0x0000e00, 38, 13 },
+	{ 0x0000e80, 38, 14 },
+	{ 0x0000f00, 38, 15 },
+	{ 0x0000f80, 38, 16 },
+};
+
+static const Member members90[] = {
 	{ 0x0000000, 11, 0 },
 	{ 0x0000800, 12, 1 },
 	{ 0x0000880, 12, 2 },
@@ -4110,15 +4170,15 @@ static const Member members88[] = {
 	{ 0x0000f80, 12, 16 },
 };
 
-static const Member members89[] = {
+static const Member members91[] = {
 	{ 0x0000000, 13, 0 },
 };
 
-static const Member members90[] = {
+static const Member members92[] = {
 	{ 0x0000000, 14, 0 },
 };
 
-static const Member members91[] = {
+static const Member members93[] = {
 	{ 0x0000000, 35, 0 },
 	{ 0x0000800, 36, 1 },
 	{ 0x0000880, 36, 2 },
@@ -4250,8 +4310,8 @@ static const Member members91[] = {
 	{ 0x0004780, 36, 128 },
 };
 
-static const Block blocks92[] = {
-	{ "xr-setup", 52, params76, 51, 0, 0, 0, 0, 0, nullptr },
+static const Block blocks94[] = {
+	{ "xr-setup", 52, params78, 51, 0, 0, 0, 0, 0, nullptr },
 	{ "xr-system-common", 30, params28, 27, 0, 0, 0, 0, 0, nullptr },
 	{ "xr-system-mastering", 18, params29, 18, 0, 0, 0, 0, 0, nullptr },
 	{ "xr-system-external-input", 86, params30, 26, 0, 0, 0, 0, 0, nullptr },
@@ -4261,11 +4321,11 @@ static const Block blocks92[] = {
 	{ "xr-performance-common-reverb", 83, params7, 23, 0, 0, 0, 0, 0, nullptr },
 	{ "xr-performance-midi", 12, params8, 12, 0, 0, 0, 0, 0, nullptr },
 	{ "xr-performance-part", 49, params35, 48, 0, 0, 0, 0, 0, nullptr },
-	{ "xr-performance-controller", 88, params77, 87, 0, 0, 0, 0, 0, nullptr },
-	{ "xr-arpeggio-common", 18, params78, 17, 2, 12, 1, 0, 0, nullptr },
+	{ "xr-performance-controller", 88, params79, 87, 0, 0, 0, 0, 0, nullptr },
+	{ "xr-arpeggio-common", 18, params38, 17, 2, 16, 1, 0, 0, nullptr },
 	{ "xr-arpeggio-pattern", 66, params39, 33, 0, 0, 0, 0, 0, nullptr },
-	{ "xr-chord-pattern", 144, params79, 144, 128, 12, 1, 0, 0, nullptr },
-	{ "xr-rhythm-group-params", 115, params80, 99, 0, 12, 1, 0, 0, nullptr },
+	{ "xr-chord-pattern", 144, params80, 144, 128, 12, 1, 0, 0, nullptr },
+	{ "xr-rhythm-group-params", 115, params81, 99, 0, 12, 1, 0, 0, nullptr },
 	{ "xr-patch-common", 79, params42, 78, 0, 12, 1, 0, 0, nullptr },
 	{ "xr-patch-common-mfx", 145, params33, 49, 0, 0, 0, 0, 0, nullptr },
 	{ "xr-patch-common-chorus", 84, params34, 24, 0, 0, 0, 0, 0, nullptr },
@@ -4288,66 +4348,70 @@ static const Block blocks92[] = {
 	{ "xr-sample-misc", 16, params67, 11, 0, 0, 0, 0, 0, nullptr },
 	{ "xr-multisample-common", 12, params68, 12, 0, 12, 1, 0, 0, nullptr },
 	{ "xr-multisample-wave", 12, params69, 3, 0, 0, 0, 0, 0, nullptr },
+	{ "xr-rhythm-pattern-common", 18, params38, 17, 2, 16, 1, 0, 0, nullptr },
+	{ "xr-rhythm-pattern-row", 66, params70, 33, 0, 0, 0, 0, 0, nullptr },
 };
 
-static const Run runs93[] = {
+static const Run runs95[] = {
 	{ "xr-setup", "Setup", 0, 0x0200000, 0x0000000, 1, members19, 1 },
-	{ "xr-system", "System", 0, 0x0400000, 0x0000000, 1, members81, 3 },
-	{ "xr-system-information", "System Information", 0, 0x1e00000, 0x0000000, 1, members82, 1 },
-	{ "xr-sample-edit", "Sample Edit", 0, 0x1e04000, 0x0000000, 1, members83, 5 },
-	{ "xr-sample", "Sample", 0, 0x1e08000, 0x0000000, 1, members84, 3 },
-	{ "xr-performance", "Temporary Performance", 0, 0x2000000, 0x0000000, 1, members85, 39 },
-	{ "xr-patch", "Temporary Patch", 0, 0x2200000, 0x0000000, 1, members86, 9 },
-	{ "xr-rhythm", "Temporary Rhythm", 0, 0x2240000, 0x0000000, 1, members87, 92 },
-	{ "xr-patch", "Temporary Patch", 1, 0x2280000, 0x0000000, 1, members86, 9 },
-	{ "xr-rhythm", "Temporary Rhythm", 1, 0x22c0000, 0x0000000, 1, members87, 92 },
-	{ "xr-patch", "Temporary Patch", 2, 0x2300000, 0x0000000, 1, members86, 9 },
-	{ "xr-rhythm", "Temporary Rhythm", 2, 0x2340000, 0x0000000, 1, members87, 92 },
-	{ "xr-patch", "Temporary Patch", 3, 0x2380000, 0x0000000, 1, members86, 9 },
-	{ "xr-rhythm", "Temporary Rhythm", 3, 0x23c0000, 0x0000000, 1, members87, 92 },
-	{ "xr-patch", "Temporary Patch", 4, 0x2400000, 0x0000000, 1, members86, 9 },
-	{ "xr-rhythm", "Temporary Rhythm", 4, 0x2440000, 0x0000000, 1, members87, 92 },
-	{ "xr-patch", "Temporary Patch", 5, 0x2480000, 0x0000000, 1, members86, 9 },
-	{ "xr-rhythm", "Temporary Rhythm", 5, 0x24c0000, 0x0000000, 1, members87, 92 },
-	{ "xr-patch", "Temporary Patch", 6, 0x2500000, 0x0000000, 1, members86, 9 },
-	{ "xr-rhythm", "Temporary Rhythm", 6, 0x2540000, 0x0000000, 1, members87, 92 },
-	{ "xr-patch", "Temporary Patch", 7, 0x2580000, 0x0000000, 1, members86, 9 },
-	{ "xr-rhythm", "Temporary Rhythm", 7, 0x25c0000, 0x0000000, 1, members87, 92 },
-	{ "xr-patch", "Temporary Patch", 8, 0x2600000, 0x0000000, 1, members86, 9 },
-	{ "xr-rhythm", "Temporary Rhythm", 8, 0x2640000, 0x0000000, 1, members87, 92 },
-	{ "xr-patch", "Temporary Patch", 9, 0x2680000, 0x0000000, 1, members86, 9 },
-	{ "xr-rhythm", "Temporary Rhythm", 9, 0x26c0000, 0x0000000, 1, members87, 92 },
-	{ "xr-patch", "Temporary Patch", 10, 0x2700000, 0x0000000, 1, members86, 9 },
-	{ "xr-rhythm", "Temporary Rhythm", 10, 0x2740000, 0x0000000, 1, members87, 92 },
-	{ "xr-patch", "Temporary Patch", 11, 0x2780000, 0x0000000, 1, members86, 9 },
-	{ "xr-rhythm", "Temporary Rhythm", 11, 0x27c0000, 0x0000000, 1, members87, 92 },
-	{ "xr-patch", "Temporary Patch", 12, 0x2800000, 0x0000000, 1, members86, 9 },
-	{ "xr-rhythm", "Temporary Rhythm", 12, 0x2840000, 0x0000000, 1, members87, 92 },
-	{ "xr-patch", "Temporary Patch", 13, 0x2880000, 0x0000000, 1, members86, 9 },
-	{ "xr-rhythm", "Temporary Rhythm", 13, 0x28c0000, 0x0000000, 1, members87, 92 },
-	{ "xr-patch", "Temporary Patch", 14, 0x2900000, 0x0000000, 1, members86, 9 },
-	{ "xr-rhythm", "Temporary Rhythm", 14, 0x2940000, 0x0000000, 1, members87, 92 },
-	{ "xr-patch", "Temporary Patch", 15, 0x2980000, 0x0000000, 1, members86, 9 },
-	{ "xr-rhythm", "Temporary Rhythm", 15, 0x29c0000, 0x0000000, 1, members87, 92 },
-	{ "xr-arpeggio", "Temporary Arpeggio", 0, 0x3c04000, 0x0000000, 1, members88, 17 },
-	{ "xr-chord", "Temporary Chord", 0, 0x3c08000, 0x0000000, 1, members89, 1 },
-	{ "xr-rhythm-group", "Temporary Rhythm Group", 0, 0x3c0c000, 0x0000000, 1, members90, 1 },
-	{ "xr-arpeggio", "Temporary Arpeggio", 1, 0x3c44000, 0x0000000, 1, members88, 17 },
-	{ "xr-chord", "Temporary Chord", 1, 0x3c48000, 0x0000000, 1, members89, 1 },
-	{ "xr-rhythm-group", "Temporary Rhythm Group", 1, 0x3c4c000, 0x0000000, 1, members90, 1 },
-	{ "xr-patch", "Temporary Patch", 16, 0x3e00000, 0x0000000, 1, members86, 9 },
-	{ "xr-rhythm", "Temporary Rhythm", 16, 0x3e40000, 0x0000000, 1, members87, 92 },
-	{ "xr-performance", "User Performance", 0, 0x4000000, 0x0004000, 64, members85, 39 },
-	{ "xr-patch", "User Patch", 0, 0x6000000, 0x0004000, 256, members86, 9 },
-	{ "xr-rhythm", "User Rhythm", 0, 0x8000000, 0x0040000, 32, members87, 92 },
-	{ "xr-chord", "User Chord", 0, 0xa000000, 0x0000100, 64, members89, 1 },
-	{ "xr-arpeggio", "User Arpeggio", 0, 0xa200000, 0x0004000, 128, members88, 17 },
-	{ "xr-rhythm-group", "User Rhythm Group", 0, 0xb000000, 0x0000080, 32, members90, 1 },
-	{ "xr-multisample", "User Multisample", 0, 0xc000000, 0x0008000, 128, members91, 129 },
-	{ "xr-multisample", "Card Multisample", 0, 0xd000000, 0x0008000, 128, members91, 129 },
+	{ "xr-system", "System", 0, 0x0400000, 0x0000000, 1, members82, 3 },
+	{ "xr-system-information", "System Information", 0, 0x1e00000, 0x0000000, 1, members83, 1 },
+	{ "xr-sample-edit", "Sample Edit", 0, 0x1e04000, 0x0000000, 1, members84, 5 },
+	{ "xr-sample", "Sample", 0, 0x1e08000, 0x0000000, 1, members85, 3 },
+	{ "xr-performance", "Temporary Performance", 0, 0x2000000, 0x0000000, 1, members86, 39 },
+	{ "xr-patch", "Temporary Patch", 0, 0x2200000, 0x0000000, 1, members87, 9 },
+	{ "xr-rhythm", "Temporary Rhythm", 0, 0x2240000, 0x0000000, 1, members88, 92 },
+	{ "xr-patch", "Temporary Patch", 1, 0x2280000, 0x0000000, 1, members87, 9 },
+	{ "xr-rhythm", "Temporary Rhythm", 1, 0x22c0000, 0x0000000, 1, members88, 92 },
+	{ "xr-patch", "Temporary Patch", 2, 0x2300000, 0x0000000, 1, members87, 9 },
+	{ "xr-rhythm", "Temporary Rhythm", 2, 0x2340000, 0x0000000, 1, members88, 92 },
+	{ "xr-patch", "Temporary Patch", 3, 0x2380000, 0x0000000, 1, members87, 9 },
+	{ "xr-rhythm", "Temporary Rhythm", 3, 0x23c0000, 0x0000000, 1, members88, 92 },
+	{ "xr-patch", "Temporary Patch", 4, 0x2400000, 0x0000000, 1, members87, 9 },
+	{ "xr-rhythm", "Temporary Rhythm", 4, 0x2440000, 0x0000000, 1, members88, 92 },
+	{ "xr-patch", "Temporary Patch", 5, 0x2480000, 0x0000000, 1, members87, 9 },
+	{ "xr-rhythm", "Temporary Rhythm", 5, 0x24c0000, 0x0000000, 1, members88, 92 },
+	{ "xr-patch", "Temporary Patch", 6, 0x2500000, 0x0000000, 1, members87, 9 },
+	{ "xr-rhythm", "Temporary Rhythm", 6, 0x2540000, 0x0000000, 1, members88, 92 },
+	{ "xr-patch", "Temporary Patch", 7, 0x2580000, 0x0000000, 1, members87, 9 },
+	{ "xr-rhythm", "Temporary Rhythm", 7, 0x25c0000, 0x0000000, 1, members88, 92 },
+	{ "xr-patch", "Temporary Patch", 8, 0x2600000, 0x0000000, 1, members87, 9 },
+	{ "xr-rhythm", "Temporary Rhythm", 8, 0x2640000, 0x0000000, 1, members88, 92 },
+	{ "xr-patch", "Temporary Patch", 9, 0x2680000, 0x0000000, 1, members87, 9 },
+	{ "xr-rhythm", "Temporary Rhythm", 9, 0x26c0000, 0x0000000, 1, members88, 92 },
+	{ "xr-patch", "Temporary Patch", 10, 0x2700000, 0x0000000, 1, members87, 9 },
+	{ "xr-rhythm", "Temporary Rhythm", 10, 0x2740000, 0x0000000, 1, members88, 92 },
+	{ "xr-patch", "Temporary Patch", 11, 0x2780000, 0x0000000, 1, members87, 9 },
+	{ "xr-rhythm", "Temporary Rhythm", 11, 0x27c0000, 0x0000000, 1, members88, 92 },
+	{ "xr-patch", "Temporary Patch", 12, 0x2800000, 0x0000000, 1, members87, 9 },
+	{ "xr-rhythm", "Temporary Rhythm", 12, 0x2840000, 0x0000000, 1, members88, 92 },
+	{ "xr-patch", "Temporary Patch", 13, 0x2880000, 0x0000000, 1, members87, 9 },
+	{ "xr-rhythm", "Temporary Rhythm", 13, 0x28c0000, 0x0000000, 1, members88, 92 },
+	{ "xr-patch", "Temporary Patch", 14, 0x2900000, 0x0000000, 1, members87, 9 },
+	{ "xr-rhythm", "Temporary Rhythm", 14, 0x2940000, 0x0000000, 1, members88, 92 },
+	{ "xr-patch", "Temporary Patch", 15, 0x2980000, 0x0000000, 1, members87, 9 },
+	{ "xr-rhythm", "Temporary Rhythm", 15, 0x29c0000, 0x0000000, 1, members88, 92 },
+	{ "xr-rhythm-pattern", "Temporary Rhythm Pattern", 0, 0x3c00000, 0x0000000, 1, members89, 17 },
+	{ "xr-arpeggio", "Temporary Arpeggio", 0, 0x3c04000, 0x0000000, 1, members90, 17 },
+	{ "xr-chord", "Temporary Chord", 0, 0x3c08000, 0x0000000, 1, members91, 1 },
+	{ "xr-rhythm-group", "Temporary Rhythm Group", 0, 0x3c0c000, 0x0000000, 1, members92, 1 },
+	{ "xr-arpeggio", "Temporary Arpeggio", 1, 0x3c44000, 0x0000000, 1, members90, 17 },
+	{ "xr-chord", "Temporary Chord", 1, 0x3c48000, 0x0000000, 1, members91, 1 },
+	{ "xr-rhythm-group", "Temporary Rhythm Group", 1, 0x3c4c000, 0x0000000, 1, members92, 1 },
+	{ "xr-patch", "Temporary Patch", 16, 0x3e00000, 0x0000000, 1, members87, 9 },
+	{ "xr-rhythm", "Temporary Rhythm", 16, 0x3e40000, 0x0000000, 1, members88, 92 },
+	{ "xr-performance", "User Performance", 0, 0x4000000, 0x0004000, 64, members86, 39 },
+	{ "xr-patch", "User Patch", 0, 0x6000000, 0x0004000, 256, members87, 9 },
+	{ "xr-rhythm", "User Rhythm", 0, 0x8000000, 0x0040000, 32, members88, 92 },
+	{ "xr-chord", "User Chord", 0, 0xa000000, 0x0000100, 64, members91, 1 },
+	{ "xr-arpeggio", "User Arpeggio", 0, 0xa200000, 0x0004000, 128, members90, 17 },
+	{ "xr-rhythm-group", "User Rhythm Group", 0, 0xb000000, 0x0000080, 32, members92, 1 },
+	{ "xr-rhythm-pattern", "User Rhythm Pattern", 0, 0xb200000, 0x0004000, 256, members89, 17 },
+	{ "xr-multisample", "User Multisample", 0, 0xc000000, 0x0008000, 128, members93, 129 },
+	{ "xr-multisample", "Card Multisample", 0, 0xd000000, 0x0008000, 128, members93, 129 },
 };
 
-static const Param params94[] = {
+static const Param params96[] = {
 	{ 0, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 1, 1, 5, 0, 0, 0, 0, 0, 30 },
 	{ 2, 1, 5, 0, 0, 0, 0, 0, 16 },
@@ -4360,7 +4424,7 @@ static const Param params94[] = {
 	{ 9, 1, 5, 0, 0, 0, 0, 0, 26 },
 };
 
-static const Param params95[] = {
+static const Param params97[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 127 },
@@ -4378,7 +4442,7 @@ static const Param params95[] = {
 	{ 14, 1, 7, 0, 0, 0, 0, 0, 100 },
 };
 
-static const Param params96[] = {
+static const Param params98[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 0, 100 },
 	{ 1, 1, 4, 0, 0, 0, 0, 0, 10 },
 	{ 2, 1, 4, 0, 0, 0, 0, 0, 10 },
@@ -4406,7 +4470,7 @@ static const Param params96[] = {
 	{ 24, 1, 7, 0, 0, 0, 0, 0, 100 },
 };
 
-static const Param params97[] = {
+static const Param params99[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 0, 100 },
 	{ 1, 1, 6, 0, 0, 0, 0, 0, 60 },
 	{ 2, 1, 5, 0, 0, 0, 0, 0, 16 },
@@ -4415,13 +4479,13 @@ static const Param params97[] = {
 	{ 5, 1, 7, 0, 0, 0, 0, 0, 100 },
 };
 
-static const Param params98[] = {
+static const Param params100[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 0, 100 },
 	{ 1, 1, 5, 0, 0, 0, 0, 0, 16 },
 	{ 2, 1, 1, 0, 0, 0, 0, 0, 1 },
 };
 
-static const Param params99[] = {
+static const Param params101[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 127 },
@@ -4473,7 +4537,7 @@ static const Param params99[] = {
 	{ 48, 1, 2, 0, 0, 0, 0, 0, 2 },
 };
 
-static const Param params100[] = {
+static const Param params102[] = {
 	{ 0, 1, 5, 0, 0, 0, 0, 0, 23 },
 	{ 1, 1, 3, 0, 0, 0, 0, 0, 5 },
 	{ 2, 1, 1, 0, 0, 0, 0, 0, 1 },
@@ -4521,7 +4585,7 @@ static const Param params100[] = {
 	{ 44, 1, 7, 0, 0, 0, 0, 0, 100 },
 };
 
-static const Param params101[] = {
+static const Param params103[] = {
 	{ 0, 1, 2, 0, 0, 0, 0, 0, 3 },
 	{ 1, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 2, 1, 7, 0, 0, 0, 0, 0, 100 },
@@ -4595,7 +4659,7 @@ static const Param params101[] = {
 	{ 71, 1, 7, 0, 0, 0, 0, 0, 100 },
 };
 
-static const Param params102[] = {
+static const Param params104[] = {
 	{ 0, 1, 7, RECEIVE_ONLY, 0, 0, 0, 32, 127 },
 	{ 1, 1, 7, RECEIVE_ONLY, 0, 0, 0, 32, 127 },
 	{ 2, 1, 7, RECEIVE_ONLY, 0, 0, 0, 32, 127 },
@@ -4642,7 +4706,7 @@ static const Param params102[] = {
 	{ 43, 1, 7, RECEIVE_ONLY, 0, 0, 0, 32, 127 },
 };
 
-static const Member members103[] = {
+static const Member members105[] = {
 	{ 0x0000000, 5, 0 },
 	{ 0x0000032, 6, 1 },
 	{ 0x0000060, 7, 2 },
@@ -4651,7 +4715,7 @@ static const Member members103[] = {
 	{ 0x0000138, 7, 5 },
 };
 
-static const Member members104[] = {
+static const Member members106[] = {
 	{ 0x0000000, 5, 0 },
 	{ 0x0000032, 7, 1 },
 	{ 0x000007a, 7, 2 },
@@ -4659,7 +4723,7 @@ static const Member members104[] = {
 	{ 0x000010a, 7, 4 },
 };
 
-static const Member members105[] = {
+static const Member members107[] = {
 	{ 0x0000000, 0, 0 },
 	{ 0x000000a, 1, 1 },
 	{ 0x000001a, 7, 2 },
@@ -4785,11 +4849,11 @@ static const Member members105[] = {
 	{ 0x00014ba, 7, 122 },
 };
 
-static const Member members106[] = {
+static const Member members108[] = {
 	{ 0x0000000, 2, 0 },
 };
 
-static const Member members107[] = {
+static const Member members109[] = {
 	{ 0x0000000, 3, 0 },
 	{ 0x0000006, 3, 1 },
 	{ 0x000000c, 3, 2 },
@@ -4798,34 +4862,34 @@ static const Member members107[] = {
 	{ 0x000001e, 4, 5 },
 };
 
-static const Member members108[] = {
+static const Member members110[] = {
 	{ 0x0000000, 8, 0 },
 };
 
-static const Block blocks109[] = {
-	{ "4-2-1", 10, params94, 10, 0, 0, 0, 0, 0, nullptr },
-	{ "4-2-2-1", 16, params95, 15, 0, 10, 1, 0, 0, nullptr },
-	{ "4-3", 25, params96, 25, 0, 0, 0, 0, 0, nullptr },
-	{ "4-4-1", 6, params97, 6, 0, 0, 0, 0, 0, nullptr },
-	{ "4-4-2", 4, params98, 3, 0, 0, 0, 0, 0, nullptr },
-	{ "4-5-1-1", 50, params99, 49, 0, 16, 1, 0, 0, nullptr },
-	{ "4-5-1-2", 46, params100, 45, 0, 0, 0, 0, 0, nullptr },
-	{ "4-5-1-3", 72, params101, 71, 0, 0, 0, 0, 0, nullptr },
-	{ "4-6", 44, params102, 44, 0, 0, 0, 0, 0, nullptr },
+static const Block blocks111[] = {
+	{ "4-2-1", 10, params96, 10, 0, 0, 0, 0, 0, nullptr },
+	{ "4-2-2-1", 16, params97, 15, 0, 10, 1, 0, 0, nullptr },
+	{ "4-3", 25, params98, 25, 0, 0, 0, 0, 0, nullptr },
+	{ "4-4-1", 6, params99, 6, 0, 0, 0, 0, 0, nullptr },
+	{ "4-4-2", 4, params100, 3, 0, 0, 0, 0, 0, nullptr },
+	{ "4-5-1-1", 50, params101, 49, 0, 16, 1, 0, 0, nullptr },
+	{ "4-5-1-2", 46, params102, 45, 0, 0, 0, 0, 0, nullptr },
+	{ "4-5-1-3", 72, params103, 71, 0, 0, 0, 0, 0, nullptr },
+	{ "4-6", 44, params104, 44, 0, 0, 0, 0, 0, nullptr },
 };
 
-static const Run runs110[] = {
-	{ "4-5-1", "Temporary Patch", 0, 0x0000000, 0x0000000, 1, members103, 6 },
-	{ "4-1-2", "Temporary Patch", 1, 0x0000800, 0x0000152, 5, members104, 5 },
-	{ "4-2", "Temporary Special Setup", 0, 0x0004000, 0x0000000, 1, members105, 123 },
-	{ "4-3", "System", 0, 0x0008000, 0x0000000, 1, members106, 1 },
-	{ "4-4", "Part", 0, 0x000c000, 0x0000000, 1, members107, 6 },
-	{ "4-2", "Internal Special Setup", 0, 0x0010000, 0x0000000, 1, members105, 123 },
-	{ "4-5-1", "Internal Patch", 0, 0x0014000, 0x0000180, 64, members103, 6 },
-	{ "4-6", "Display", 0, 0x001c000, 0x0000000, 1, members108, 1 },
+static const Run runs112[] = {
+	{ "4-5-1", "Temporary Patch", 0, 0x0000000, 0x0000000, 1, members105, 6 },
+	{ "4-1-2", "Temporary Patch", 1, 0x0000800, 0x0000152, 5, members106, 5 },
+	{ "4-2", "Temporary Special Setup", 0, 0x0004000, 0x0000000, 1, members107, 123 },
+	{ "4-3", "System", 0, 0x0008000, 0x0000000, 1, members108, 1 },
+	{ "4-4", "Part", 0, 0x000c000, 0x0000000, 1, members109, 6 },
+	{ "4-2", "Internal Special Setup", 0, 0x0010000, 0x0000000, 1, members107, 123 },
+	{ "4-5-1", "Internal Patch", 0, 0x0014000, 0x0000180, 64, members105, 6 },
+	{ "4-6", "Display", 0, 0x001c000, 0x0000000, 1, members110, 1 },
 };
 
-static const Param params111[] = {
+static const Param params113[] = {
 	{ 0, 1, 2, 0, 0, 0, 0, 0, 2 },
 	{ 1, 1, 7, 0, 0, 0, 0, 0, 100 },
 	{ 2, 1, 3, 0, 0, 0, 0, 0, 7 },
@@ -4866,7 +4930,7 @@ static const Param params111[] = {
 	{ 37, 1, 7, 0, 0, 0, 0, 1, 127 },
 };
 
-static const Param params112[] = {
+static const Param params114[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 127 },
@@ -4914,7 +4978,7 @@ static const Param params112[] = {
 	{ 47, 1, 1, 0, 0, 0, 0, 0, 0 },
 };
 
-static const Place places113[] = {
+static const Place places115[] = {
 	{ 0, 0, 7, 0 },
 	{ 1, 0, 7, 0 },
 	{ 2, 0, 7, 0 },
@@ -4962,7 +5026,7 @@ static const Place places113[] = {
 	{ 0, 0, 0, 0 },
 };
 
-static const Param params114[] = {
+static const Param params116[] = {
 	{ 0, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 1, 1, 4, 0, 0, 0, 0, 0, 15 },
 	{ 2, 1, 1, 0, 0, 0, 0, 0, 1 },
@@ -4977,7 +5041,7 @@ static const Param params114[] = {
 	{ 11, 1, 1, 0, 0, 0, 0, 0, 0 },
 };
 
-static const Place places115[] = {
+static const Place places117[] = {
 	{ 0, 4, 1, 0 },
 	{ 0, 0, 4, 0 },
 	{ 1, 7, 1, 0 },
@@ -4992,7 +5056,7 @@ static const Place places115[] = {
 	{ 0, 0, 0, 0 },
 };
 
-static const Param params116[] = {
+static const Param params118[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 127 },
@@ -5110,7 +5174,7 @@ static const Param params116[] = {
 	{ 117, 1, 2, 0, 0, 0, 0, 0, 2 },
 };
 
-static const Place places117[] = {
+static const Place places119[] = {
 	{ 1, 0, 7, 0 },
 	{ 2, 0, 7, 0 },
 	{ 3, 0, 7, 0 },
@@ -5228,7 +5292,7 @@ static const Place places117[] = {
 	{ 22, 6, 2, 1 },
 };
 
-static const Param params118[] = {
+static const Param params120[] = {
 	{ 0, 1, 2, 0, 0, 0, 0, 0, 2 },
 	{ 1, 2, 7, 0, 0, 0, 0, 0, 255 },
 	{ 3, 1, 3, 0, 0, 0, 0, 0, 7 },
@@ -5322,7 +5386,7 @@ static const Param params118[] = {
 	{ 91, 1, 7, 0, 0, 0, 0, 0, 100 },
 };
 
-static const Place places119[] = {
+static const Place places121[] = {
 	{ 0, 1, 2, 0 },
 	{ 1, 0, 8, 0 },
 	{ 19, 5, 3, 0 },
@@ -5416,7 +5480,7 @@ static const Place places119[] = {
 	{ 72, 0, 7, 0 },
 };
 
-static const Param params120[] = {
+static const Param params122[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 127 },
@@ -5474,7 +5538,7 @@ static const Param params120[] = {
 	{ 57, 1, 7, 0, 0, 0, 0, 0, 100 },
 };
 
-static const Place places121[] = {
+static const Place places123[] = {
 	{ 0, 0, 7, 0 },
 	{ 1, 0, 7, 0 },
 	{ 2, 0, 7, 0 },
@@ -5532,7 +5596,7 @@ static const Place places121[] = {
 	{ 46, 0, 7, 0 },
 };
 
-static const Param params122[] = {
+static const Param params124[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 127 },
@@ -5640,7 +5704,7 @@ static const Param params122[] = {
 	{ 105, 1, 7, 0, 0, 0, 0, 0, 100 },
 };
 
-static const Place places123[] = {
+static const Place places125[] = {
 	{ 74, 0, 7, 0 },
 	{ 75, 0, 7, 0 },
 	{ 76, 0, 7, 0 },
@@ -5748,7 +5812,7 @@ static const Place places123[] = {
 	{ 73, 0, 7, 0 },
 };
 
-static const Member members124[] = {
+static const Member members126[] = {
 	{ 0x0000000, 1, 0 },
 	{ 0x0000030, 2, 1 },
 	{ 0x000003c, 2, 2 },
@@ -5760,7 +5824,7 @@ static const Member members124[] = {
 	{ 0x0000084, 2, 8 },
 };
 
-static const Member members125[] = {
+static const Member members127[] = {
 	{ 0x0000000, 3, 0 },
 	{ 0x0000076, 4, 1 },
 	{ 0x00000d2, 4, 2 },
@@ -5768,7 +5832,7 @@ static const Member members125[] = {
 	{ 0x000018a, 4, 4 },
 };
 
-static const Member members126[] = {
+static const Member members128[] = {
 	{ 0x0000000, 5, 0 },
 	{ 0x000003a, 6, 1 },
 	{ 0x00000a4, 6, 2 },
@@ -5833,32 +5897,32 @@ static const Member members126[] = {
 	{ 0x0001912, 6, 61 },
 };
 
-static const Block blocks127[] = {
-	{ "1-1-1", 38, params111, 38, 0, 0, 0, 0, 0, nullptr },
-	{ "1-2-1", 48, params112, 45, 0, 16, 1, 35, 0, places113 },
-	{ "1-2-2", 12, params114, 12, 0, 0, 0, 9, 0, places115 },
-	{ "1-3-1", 118, params116, 115, 0, 16, 1, 87, 0, places117 },
-	{ "1-3-2", 92, params118, 91, 0, 0, 0, 73, 0, places119 },
-	{ "1-4-1", 58, params120, 55, 0, 16, 1, 47, 0, places121 },
-	{ "1-4-2", 106, params122, 105, 0, 10, 1, 86, 0, places123 },
+static const Block blocks129[] = {
+	{ "1-1-1", 38, params113, 38, 0, 0, 0, 0, 0, nullptr },
+	{ "1-2-1", 48, params114, 45, 0, 16, 1, 35, 0, places115 },
+	{ "1-2-2", 12, params116, 12, 0, 0, 0, 9, 0, places117 },
+	{ "1-3-1", 118, params118, 115, 0, 16, 1, 87, 0, places119 },
+	{ "1-3-2", 92, params120, 91, 0, 0, 0, 73, 0, places121 },
+	{ "1-4-1", 58, params122, 55, 0, 16, 1, 47, 0, places123 },
+	{ "1-4-2", 106, params124, 105, 0, 10, 1, 86, 0, places125 },
 };
 
-static const Run runs128[] = {
+static const Run runs130[] = {
 	{ "1-1", "System", 0, 0x0000000, 0x0000000, 1, members19, 1 },
-	{ "1-2", "Temporary Performance", 0, 0x0200000, 0x0000000, 1, members124, 9 },
-	{ "1-3", "Temporary Patch", 0, 0x0400000, 0x0004000, 7, members125, 5 },
-	{ "1-3", "Temporary Patch", 7, 0x0600000, 0x0000000, 1, members125, 5 },
-	{ "1-4", "Temporary Rhythm", 0, 0x0800000, 0x0000000, 1, members126, 62 },
-	{ "1-2", "User Performance", 0, 0x0a00000, 0x0004000, 16, members124, 9 },
-	{ "1-3", "User Patch", 0, 0x0c00000, 0x0004000, 64, members125, 5 },
-	{ "1-4", "User Rhythm", 0, 0x0e00000, 0x0000000, 1, members126, 62 },
+	{ "1-2", "Temporary Performance", 0, 0x0200000, 0x0000000, 1, members126, 9 },
+	{ "1-3", "Temporary Patch", 0, 0x0400000, 0x0004000, 7, members127, 5 },
+	{ "1-3", "Temporary Patch", 7, 0x0600000, 0x0000000, 1, members127, 5 },
+	{ "1-4", "Temporary Rhythm", 0, 0x0800000, 0x0000000, 1, members128, 62 },
+	{ "1-2", "User Performance", 0, 0x0a00000, 0x0004000, 16, members126, 9 },
+	{ "1-3", "User Patch", 0, 0x0c00000, 0x0004000, 64, members127, 5 },
+	{ "1-4", "User Rhythm", 0, 0x0e00000, 0x0000000, 1, members128, 62 },
 	{ "1-1", "Card System", 0, 0x1000000, 0x0000000, 1, members19, 1 },
-	{ "1-2", "Card Performance", 0, 0x1200000, 0x0004000, 16, members124, 9 },
-	{ "1-3", "Card Patch", 0, 0x1400000, 0x0004000, 64, members125, 5 },
-	{ "1-4", "Card Rhythm", 0, 0x1600000, 0x0000000, 1, members126, 62 },
+	{ "1-2", "Card Performance", 0, 0x1200000, 0x0004000, 16, members126, 9 },
+	{ "1-3", "Card Patch", 0, 0x1400000, 0x0004000, 64, members127, 5 },
+	{ "1-4", "Card Rhythm", 0, 0x1600000, 0x0000000, 1, members128, 62 },
 };
 
-static const Param params129[] = {
+static const Param params131[] = {
 	{ 0, 1, 2, 0, 0, 0, 0, 0, 2 },
 	{ 1, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 2, 1, 2, 0, 0, 0, 0, 0, 2 },
@@ -5900,7 +5964,7 @@ static const Param params129[] = {
 	{ 39, 1, 7, 0, 0, 0, 0, 0, 127 },
 };
 
-static const Param params130[] = {
+static const Param params132[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 0, 127 },
@@ -5915,7 +5979,7 @@ static const Param params130[] = {
 	{ 11, 1, 7, 0, 0, 0, 0, 0, 127 },
 };
 
-static const Param params131[] = {
+static const Param params133[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 127 },
@@ -5981,7 +6045,7 @@ static const Param params131[] = {
 	{ 63, 1, 7, 0, 0, 0, 0, 0, 64 },
 };
 
-static const Param params132[] = {
+static const Param params134[] = {
 	{ 0, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 1, 1, 4, 0, 0, 0, 0, 0, 15 },
 	{ 2, 1, 2, 0, 0, 0, 0, 0, 2 },
@@ -6002,7 +6066,7 @@ static const Param params132[] = {
 	{ 18, 1, 7, 0, 0, 0, 0, 0, 127 },
 };
 
-static const Param params133[] = {
+static const Param params135[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 127 },
@@ -6076,7 +6140,7 @@ static const Param params133[] = {
 	{ 71, 1, 2, 0, 0, 0, 0, 0, 3 },
 };
 
-static const Param params134[] = {
+static const Param params136[] = {
 	{ 0, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 1, 1, 2, 0, 0, 0, 0, 0, 2 },
 	{ 2, 1, 7, 0, 0, 0, 0, 0, 127 },
@@ -6207,7 +6271,7 @@ static const Param params134[] = {
 	{ 128, 1, 7, 0, 0, 0, 0, 0, 127 },
 };
 
-static const Param params135[] = {
+static const Param params137[] = {
 	{ 0, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 1, 1, 2, 0, 0, 0, 0, 0, 2 },
 	{ 2, 1, 7, 0, 0, 0, 0, 0, 127 },
@@ -6267,7 +6331,7 @@ static const Param params135[] = {
 	{ 57, 1, 7, 0, 0, 0, 0, 0, 127 },
 };
 
-static const Member members136[] = {
+static const Member members138[] = {
 	{ 0x0000000, 0, 0 },
 	{ 0x0000800, 1, 1 },
 	{ 0x0000880, 1, 2 },
@@ -6288,7 +6352,7 @@ static const Member members136[] = {
 	{ 0x0001000, 1, 17 },
 };
 
-static const Member members137[] = {
+static const Member members139[] = {
 	{ 0x0000000, 2, 0 },
 	{ 0x0000800, 3, 1 },
 	{ 0x0000880, 3, 2 },
@@ -6308,7 +6372,7 @@ static const Member members137[] = {
 	{ 0x0000f80, 3, 16 },
 };
 
-static const Member members138[] = {
+static const Member members140[] = {
 	{ 0x0000000, 4, 0 },
 	{ 0x0000800, 5, 1 },
 	{ 0x0000900, 5, 2 },
@@ -6316,7 +6380,7 @@ static const Member members138[] = {
 	{ 0x0000b00, 5, 4 },
 };
 
-static const Member members139[] = {
+static const Member members141[] = {
 	{ 0x0000000, 6, 0 },
 	{ 0x0001180, 7, 1 },
 	{ 0x0001200, 7, 2 },
@@ -6384,33 +6448,33 @@ static const Member members139[] = {
 	{ 0x0003100, 7, 64 },
 };
 
-static const Block blocks140[] = {
-	{ "1-1-1", 40, params129, 39, 0, 0, 0, 0, 0, nullptr },
-	{ "1-1-2", 12, params130, 12, 0, 0, 0, 0, 0, nullptr },
-	{ "1-2-1", 64, params131, 63, 0, 12, 1, 53, 0, nullptr },
-	{ "1-2-2", 19, params132, 18, 0, 0, 0, 12, 0, nullptr },
-	{ "1-3-1", 72, params133, 71, 0, 12, 1, 49, 0, nullptr },
-	{ "1-3-2", 129, params134, 128, 0, 0, 0, 88, 0, nullptr },
+static const Block blocks142[] = {
+	{ "1-1-1", 40, params131, 39, 0, 0, 0, 0, 0, nullptr },
+	{ "1-1-2", 12, params132, 12, 0, 0, 0, 0, 0, nullptr },
+	{ "1-2-1", 64, params133, 63, 0, 12, 1, 53, 0, nullptr },
+	{ "1-2-2", 19, params134, 18, 0, 0, 0, 12, 0, nullptr },
+	{ "1-3-1", 72, params135, 71, 0, 12, 1, 49, 0, nullptr },
+	{ "1-3-2", 129, params136, 128, 0, 0, 0, 88, 0, nullptr },
 	{ "1-4-1", 12, params68, 12, 0, 12, 1, 11, 0, nullptr },
-	{ "1-4-2", 58, params135, 57, 0, 0, 0, 42, 0, nullptr },
+	{ "1-4-2", 58, params137, 57, 0, 0, 0, 42, 0, nullptr },
 };
 
-static const Run runs141[] = {
-	{ "1-1", "System", 0, 0x0000000, 0x0000000, 1, members136, 18 },
-	{ "1-2", "Temporary Performance", 0, 0x0200000, 0x0000000, 1, members137, 17 },
-	{ "1-3", "Temporary Patch", 0, 0x0400000, 0x0004000, 9, members138, 5 },
-	{ "1-4", "Temporary Rhythm", 0, 0x0424000, 0x0000000, 1, members139, 65 },
-	{ "1-3", "Temporary Patch", 9, 0x0428000, 0x0004000, 6, members138, 5 },
-	{ "1-3", "Temporary Patch", 15, 0x0600000, 0x0000000, 1, members138, 5 },
-	{ "1-2", "User Performance", 0, 0x2000000, 0x0004000, 32, members137, 17 },
-	{ "1-4", "User Rhythm", 0, 0x2100000, 0x0004000, 2, members139, 65 },
-	{ "1-3", "User Patch", 0, 0x2200000, 0x0004000, 128, members138, 5 },
-	{ "1-2", "Card Performance", 0, 0x4000000, 0x0004000, 32, members137, 17 },
-	{ "1-4", "Card Rhythm", 0, 0x4100000, 0x0004000, 2, members139, 65 },
-	{ "1-3", "Card Patch", 0, 0x4200000, 0x0004000, 128, members138, 5 },
+static const Run runs143[] = {
+	{ "1-1", "System", 0, 0x0000000, 0x0000000, 1, members138, 18 },
+	{ "1-2", "Temporary Performance", 0, 0x0200000, 0x0000000, 1, members139, 17 },
+	{ "1-3", "Temporary Patch", 0, 0x0400000, 0x0004000, 9, members140, 5 },
+	{ "1-4", "Temporary Rhythm", 0, 0x0424000, 0x0000000, 1, members141, 65 },
+	{ "1-3", "Temporary Patch", 9, 0x0428000, 0x0004000, 6, members140, 5 },
+	{ "1-3", "Temporary Patch", 15, 0x0600000, 0x0000000, 1, members140, 5 },
+	{ "1-2", "User Performance", 0, 0x2000000, 0x0004000, 32, members139, 17 },
+	{ "1-4", "User Rhythm", 0, 0x2100000, 0x0004000, 2, members141, 65 },
+	{ "1-3", "User Patch", 0, 0x2200000, 0x0004000, 128, members140, 5 },
+	{ "1-2", "Card Performance", 0, 0x4000000, 0x0004000, 32, members139, 17 },
+	{ "1-4", "Card Rhythm", 0, 0x4100000, 0x0004000, 2, members141, 65 },
+	{ "1-3", "Card Patch", 0, 0x4200000, 0x0004000, 128, members140, 5 },
 };
 
-static const Param params142[] = {
+static const Param params144[] = {
 	{ 0, 1, 2, 0, 0, 0, 0, 0, 2 },
 	{ 1, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 2, 1, 2, 0, 0, 0, 0, 0, 2 },
@@ -6509,7 +6573,7 @@ static const Param params142[] = {
 	{ 96, 2, 4, 0, 0, 0, 0, 20, 250 },
 };
 
-static const Param params143[] = {
+static const Param params145[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 125 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 125 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 125 },
@@ -6579,7 +6643,7 @@ static const Param params143[] = {
 	{ 67, 1, 4, 0, 0, 0, 0, 0, 15 },
 };
 
-static const Param params144[] = {
+static const Param params146[] = {
 	{ 0, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 1, 1, 4, 0, 0, 0, 0, 0, 15 },
 	{ 2, 1, 2, 0, 0, 0, 0, 0, 2 },
@@ -6606,7 +6670,7 @@ static const Param params144[] = {
 	{ 25, 1, 2, 0, 0, 0, 0, 0, 2 },
 };
 
-static const Param params145[] = {
+static const Param params147[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 125 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 125 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 125 },
@@ -6682,7 +6746,7 @@ static const Param params145[] = {
 	{ 73, 1, 7, 0, 0, 0, 0, 0, 127 },
 };
 
-static const Param params146[] = {
+static const Param params148[] = {
 	{ 0, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 1, 1, 2, 0, 0, 0, 0, 0, 2 },
 	{ 2, 1, 7, 0, 0, 0, 0, 0, 127 },
@@ -6813,7 +6877,7 @@ static const Param params146[] = {
 	{ 128, 1, 7, 0, 0, 0, 0, 0, 127 },
 };
 
-static const Param params147[] = {
+static const Param params149[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 125 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 125 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 125 },
@@ -6828,18 +6892,18 @@ static const Param params147[] = {
 	{ 11, 1, 7, 0, 0, 0, 0, 32, 125 },
 };
 
-static const Block blocks148[] = {
-	{ "1-1-1", 98, params142, 96, 0, 0, 0, 0, 0, nullptr },
-	{ "1-1-2", 12, params130, 12, 0, 0, 0, 0, 0, nullptr },
-	{ "1-2-1", 68, params143, 67, 0, 12, 1, 53, 0, nullptr },
-	{ "1-2-2", 26, params144, 24, 0, 0, 0, 12, 0, nullptr },
-	{ "1-3-1", 74, params145, 73, 0, 12, 1, 49, 0, nullptr },
-	{ "1-3-2", 129, params146, 128, 0, 0, 0, 88, 0, nullptr },
-	{ "1-4-1", 12, params147, 12, 0, 12, 1, 11, 0, nullptr },
-	{ "1-4-2", 58, params135, 57, 0, 0, 0, 42, 0, nullptr },
+static const Block blocks150[] = {
+	{ "1-1-1", 98, params144, 96, 0, 0, 0, 0, 0, nullptr },
+	{ "1-1-2", 12, params132, 12, 0, 0, 0, 0, 0, nullptr },
+	{ "1-2-1", 68, params145, 67, 0, 12, 1, 53, 0, nullptr },
+	{ "1-2-2", 26, params146, 24, 0, 0, 0, 12, 0, nullptr },
+	{ "1-3-1", 74, params147, 73, 0, 12, 1, 49, 0, nullptr },
+	{ "1-3-2", 129, params148, 128, 0, 0, 0, 88, 0, nullptr },
+	{ "1-4-1", 12, params149, 12, 0, 12, 1, 11, 0, nullptr },
+	{ "1-4-2", 58, params137, 57, 0, 0, 0, 42, 0, nullptr },
 };
 
-static const Param params149[] = {
+static const Param params151[] = {
 	{ 0, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 1, 1, 7, 0, 0, 0, 0, 1, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 28, 100 },
@@ -6986,7 +7050,7 @@ static const Param params149[] = {
 	{ 143, 1, 7, 0, 0, 0, 0, 0, 127 },
 };
 
-static const Param params150[] = {
+static const Param params152[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 127 },
@@ -7020,7 +7084,7 @@ static const Param params150[] = {
 	{ 30, 1, 5, 0, 0, 0, 0, 0, 28 },
 };
 
-static const Place places151[] = {
+static const Place places153[] = {
 	{ 0, 0, 7, 0 },
 	{ 1, 0, 7, 0 },
 	{ 2, 0, 7, 0 },
@@ -7054,7 +7118,7 @@ static const Place places151[] = {
 	{ 27, 0, 5, 0 },
 };
 
-static const Param params152[] = {
+static const Param params154[] = {
 	{ 0, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 1, 1, 4, 0, 0, 0, 0, 0, 15 },
 	{ 2, 2, 4, 0, 0, 0, 0, 0, 128 },
@@ -7088,7 +7152,7 @@ static const Param params152[] = {
 	{ 34, 1, 2, 0, 0, 0, 0, 0, 2 },
 };
 
-static const Place places153[] = {
+static const Place places155[] = {
 	{ 0, 6, 1, 0 },
 	{ 0, 0, 4, 0 },
 	{ 1, 0, 8, 0 },
@@ -7122,7 +7186,7 @@ static const Place places153[] = {
 	{ 0, 4, 2, 0 },
 };
 
-static const Param params154[] = {
+static const Param params156[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 127 },
@@ -7159,7 +7223,7 @@ static const Param params154[] = {
 	{ 33, 1, 7, 0, 0, 0, 0, 0, 127 },
 };
 
-static const Place places155[] = {
+static const Place places157[] = {
 	{ 0, 0, 7, 0 },
 	{ 1, 0, 7, 0 },
 	{ 2, 0, 7, 0 },
@@ -7196,7 +7260,7 @@ static const Place places155[] = {
 	{ 25, 0, 7, 0 },
 };
 
-static const Param params156[] = {
+static const Param params158[] = {
 	{ 0, 1, 2, 0, 0, 0, 0, 0, 2 },
 	{ 1, 2, 4, 0, 0, 0, 0, 0, 254 },
 	{ 3, 1, 1, 0, 0, 0, 0, 0, 1 },
@@ -7310,7 +7374,7 @@ static const Param params156[] = {
 	{ 115, 1, 1, 0, 0, 0, 0, 0, 1 },
 };
 
-static const Place places157[] = {
+static const Place places159[] = {
 	{ 0, 0, 2, 0 },
 	{ 1, 0, 8, 0 },
 	{ 0, 7, 1, 0 },
@@ -7424,7 +7488,7 @@ static const Place places157[] = {
 	{ 0, 4, 1, 0 },
 };
 
-static const Param params158[] = {
+static const Param params160[] = {
 	{ 0, 1, 2, 0, 0, 0, 0, 0, 2 },
 	{ 1, 2, 4, 0, 0, 0, 0, 0, 254 },
 	{ 3, 1, 1, 0, 0, 0, 0, 0, 1 },
@@ -7477,7 +7541,7 @@ static const Param params158[] = {
 	{ 51, 1, 1, 0, 0, 0, 0, 0, 1 },
 };
 
-static const Place places159[] = {
+static const Place places161[] = {
 	{ 0, 0, 2, 0 },
 	{ 1, 0, 8, 0 },
 	{ 0, 7, 1, 0 },
@@ -7530,7 +7594,7 @@ static const Place places159[] = {
 	{ 0, 4, 1, 0 },
 };
 
-static const Member members160[] = {
+static const Member members162[] = {
 	{ 0x0000000, 1, 0 },
 	{ 0x0000400, 2, 1 },
 	{ 0x0000480, 2, 2 },
@@ -7542,7 +7606,7 @@ static const Member members160[] = {
 	{ 0x0000780, 2, 8 },
 };
 
-static const Member members161[] = {
+static const Member members163[] = {
 	{ 0x0000000, 3, 0 },
 	{ 0x0000400, 4, 1 },
 	{ 0x0000480, 4, 2 },
@@ -7550,7 +7614,7 @@ static const Member members161[] = {
 	{ 0x0000580, 4, 4 },
 };
 
-static const Member members162[] = {
+static const Member members164[] = {
 	{ 0x0000000, 5, 0 },
 	{ 0x0000080, 5, 1 },
 	{ 0x0000100, 5, 2 },
@@ -7614,30 +7678,30 @@ static const Member members162[] = {
 	{ 0x0001e00, 5, 60 },
 };
 
-static const Block blocks163[] = {
-	{ "1-1-1", 144, params149, 144, 0, 0, 0, 0, 0, nullptr },
-	{ "1-2-1", 31, params150, 31, 0, 12, 1, 28, 0, places151 },
-	{ "1-2-2", 35, params152, 31, 0, 0, 0, 22, 0, places153 },
-	{ "1-3-1", 34, params154, 34, 0, 12, 1, 26, 0, places155 },
-	{ "1-3-2", 116, params156, 111, 0, 0, 0, 84, 0, places157 },
-	{ "1-4-1", 52, params158, 50, 0, 0, 0, 44, 0, places159 },
+static const Block blocks165[] = {
+	{ "1-1-1", 144, params151, 144, 0, 0, 0, 0, 0, nullptr },
+	{ "1-2-1", 31, params152, 31, 0, 12, 1, 28, 0, places153 },
+	{ "1-2-2", 35, params154, 31, 0, 0, 0, 22, 0, places155 },
+	{ "1-3-1", 34, params156, 34, 0, 12, 1, 26, 0, places157 },
+	{ "1-3-2", 116, params158, 111, 0, 0, 0, 84, 0, places159 },
+	{ "1-4-1", 52, params160, 50, 0, 0, 0, 44, 0, places161 },
 };
 
-static const Run runs164[] = {
+static const Run runs166[] = {
 	{ "1-1", "System", 0, 0x0000000, 0x0000000, 1, members19, 1 },
-	{ "1-2", "Temporary Performance", 0, 0x0000800, 0x0000000, 1, members160, 9 },
-	{ "1-3", "Temporary Patch", 0, 0x0001000, 0x0004000, 7, members161, 5 },
-	{ "1-4", "Temporary Rhythm", 0, 0x001e000, 0x0000000, 1, members162, 61 },
-	{ "1-3", "Temporary Patch", 7, 0x0021000, 0x0000000, 1, members161, 5 },
-	{ "1-2", "User Performance", 0, 0x0200800, 0x0004000, 16, members160, 9 },
-	{ "1-3", "User Patch", 0, 0x0301000, 0x0004000, 64, members161, 5 },
-	{ "1-4", "User Rhythm", 0, 0x03fe000, 0x0000000, 1, members162, 61 },
-	{ "1-2", "Card Performance", 0, 0x0400800, 0x0004000, 16, members160, 9 },
-	{ "1-3", "Card Patch", 0, 0x0501000, 0x0004000, 64, members161, 5 },
-	{ "1-4", "Card Rhythm", 0, 0x05fe000, 0x0000000, 1, members162, 61 },
+	{ "1-2", "Temporary Performance", 0, 0x0000800, 0x0000000, 1, members162, 9 },
+	{ "1-3", "Temporary Patch", 0, 0x0001000, 0x0004000, 7, members163, 5 },
+	{ "1-4", "Temporary Rhythm", 0, 0x001e000, 0x0000000, 1, members164, 61 },
+	{ "1-3", "Temporary Patch", 7, 0x0021000, 0x0000000, 1, members163, 5 },
+	{ "1-2", "User Performance", 0, 0x0200800, 0x0004000, 16, members162, 9 },
+	{ "1-3", "User Patch", 0, 0x0301000, 0x0004000, 64, members163, 5 },
+	{ "1-4", "User Rhythm", 0, 0x03fe000, 0x0000000, 1, members164, 61 },
+	{ "1-2", "Card Performance", 0, 0x0400800, 0x0004000, 16, members162, 9 },
+	{ "1-3", "Card Patch", 0, 0x0501000, 0x0004000, 64, members163, 5 },
+	{ "1-4", "Card Rhythm", 0, 0x05fe000, 0x0000000, 1, members164, 61 },
 };
 
-static const Param params165[] = {
+static const Param params167[] = {
 	{ 0, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 2, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 4, 2, 4, 0, 0, 0, 0, 32, 127 },
@@ -7882,7 +7946,7 @@ static const Param params165[] = {
 	{ 486, 2, 4, 0, 0, 0, 0, 0, 8 },
 };
 
-static const Param params166[] = {
+static const Param params168[] = {
 	{ 0, 2, 4, SIGNED, 0, 0, 0, -64, 63 },
 	{ 32, 2, 4, 0, 0, 0, 0, 0, 23 },
 	{ 34, 2, 4, 0, 0, 0, 0, 0, 16 },
@@ -7973,7 +8037,7 @@ static const Param params166[] = {
 	{ 734, 2, 4, 0, 0, 0, 0, 0, 1 },
 };
 
-static const Param params167[] = {
+static const Param params169[] = {
 	{ 64, 2, 4, 0, 0, 0, 0, 0, 16 },
 	{ 66, 2, 4, 0, 0, 0, 0, 0, 16 },
 	{ 68, 2, 4, 0, 0, 0, 0, 0, 16 },
@@ -8074,7 +8138,7 @@ static const Param params167[] = {
 	{ 260, 2, 4, 0, 0, 0, 0, 0, 127 },
 };
 
-static const Param params168[] = {
+static const Param params170[] = {
 	{ 0, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 2, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 4, 2, 4, 0, 0, 0, 0, 32, 127 },
@@ -8172,29 +8236,29 @@ static const Param params168[] = {
 	{ 250, 2, 4, 0, 0, 0, 0, 0, 1 },
 };
 
-static const Member members169[] = {
+static const Member members171[] = {
 	{ 0x0000000, 1, 0 },
 };
 
-static const Member members170[] = {
+static const Member members172[] = {
 	{ 0x0000000, 3, 0 },
 };
 
-static const Block blocks171[] = {
-	{ "s550-patch", 512, params165, 242, 0, 12, 2, 0, 0, nullptr },
-	{ "s550-function", 1024, params166, 88, 0, 0, 0, 0, 0, nullptr },
-	{ "s550-midi", 512, params167, 98, 0, 0, 0, 0, 0, nullptr },
-	{ "s550-tone", 256, params168, 95, 0, 8, 2, 0, 0, nullptr },
+static const Block blocks173[] = {
+	{ "s550-patch", 512, params167, 242, 0, 12, 2, 0, 0, nullptr },
+	{ "s550-function", 1024, params168, 88, 0, 0, 0, 0, 0, nullptr },
+	{ "s550-midi", 512, params169, 98, 0, 0, 0, 0, 0, nullptr },
+	{ "s550-tone", 256, params170, 95, 0, 8, 2, 0, 0, nullptr },
 };
 
-static const Run runs172[] = {
+static const Run runs174[] = {
 	{ "s550-patch", "Patch", 0, 0x0000000, 0x0000200, 16, members19, 1 },
-	{ "s550-function", "Function", 0, 0x0004000, 0x0000000, 1, members169, 1 },
-	{ "s550-midi", "MIDI", 0, 0x0008000, 0x0000000, 1, members106, 1 },
-	{ "s550-tone", "Tone", 0, 0x000c000, 0x0000100, 32, members170, 1 },
+	{ "s550-function", "Function", 0, 0x0004000, 0x0000000, 1, members171, 1 },
+	{ "s550-midi", "MIDI", 0, 0x0008000, 0x0000000, 1, members108, 1 },
+	{ "s550-tone", "Tone", 0, 0x000c000, 0x0000100, 32, members172, 1 },
 };
 
-static const Param params173[] = {
+static const Param params175[] = {
 	{ 0, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 2, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 4, 2, 4, 0, 0, 0, 0, 32, 127 },
@@ -8439,7 +8503,7 @@ static const Param params173[] = {
 	{ 486, 2, 4, 0, 0, 0, 0, 0, 8 },
 };
 
-static const Param params174[] = {
+static const Param params176[] = {
 	{ 0, 2, 4, SIGNED, 0, 0, 0, -64, 63 },
 	{ 32, 2, 4, 0, 0, 0, 0, 0, 23 },
 	{ 34, 2, 4, 0, 0, 0, 0, 0, 16 },
@@ -8590,7 +8654,7 @@ static const Param params174[] = {
 	{ 732, 2, 4, 0, 0, 0, 0, 32, 127 },
 };
 
-static const Param params175[] = {
+static const Param params177[] = {
 	{ 0, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 2, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 4, 2, 4, 0, 0, 0, 0, 32, 127 },
@@ -8688,21 +8752,21 @@ static const Param params175[] = {
 	{ 250, 2, 4, 0, 0, 0, 0, 0, 1 },
 };
 
-static const Block blocks176[] = {
-	{ "s550-patch", 512, params173, 242, 0, 12, 2, 0, 0, nullptr },
-	{ "s550-function", 1024, params174, 148, 0, 0, 0, 0, 0, nullptr },
-	{ "s550-midi", 512, params167, 98, 0, 0, 0, 0, 0, nullptr },
-	{ "s550-tone", 256, params175, 95, 0, 8, 2, 0, 0, nullptr },
+static const Block blocks178[] = {
+	{ "s550-patch", 512, params175, 242, 0, 12, 2, 0, 0, nullptr },
+	{ "s550-function", 1024, params176, 148, 0, 0, 0, 0, 0, nullptr },
+	{ "s550-midi", 512, params169, 98, 0, 0, 0, 0, 0, nullptr },
+	{ "s550-tone", 256, params177, 95, 0, 8, 2, 0, 0, nullptr },
 };
 
-static const Run runs177[] = {
+static const Run runs179[] = {
 	{ "s550-patch", "Patch", 0, 0x0000000, 0x0000200, 32, members19, 1 },
-	{ "s550-function", "Function", 0, 0x0004000, 0x0000000, 1, members169, 1 },
-	{ "s550-midi", "MIDI", 0, 0x0008000, 0x0000000, 1, members106, 1 },
-	{ "s550-tone", "Tone", 0, 0x000c000, 0x0000100, 64, members170, 1 },
+	{ "s550-function", "Function", 0, 0x0004000, 0x0000000, 1, members171, 1 },
+	{ "s550-midi", "MIDI", 0, 0x0008000, 0x0000000, 1, members108, 1 },
+	{ "s550-tone", "Tone", 0, 0x000c000, 0x0000100, 64, members172, 1 },
 };
 
-static const Param params178[] = {
+static const Param params180[] = {
 	{ 0, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 2, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 4, 2, 4, 0, 0, 0, 0, 32, 127 },
@@ -8721,7 +8785,7 @@ static const Param params178[] = {
 	{ 30, 2, 4, 0, 0, 0, 0, 32, 127 },
 };
 
-static const Param params179[] = {
+static const Param params181[] = {
 	{ 0, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 2, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 4, 2, 4, 0, 0, 0, 0, 32, 127 },
@@ -9140,7 +9204,7 @@ static const Param params179[] = {
 	{ 510, 2, 4, 0, 0, 0, 0, 0, 7 },
 };
 
-static const Param params180[] = {
+static const Param params182[] = {
 	{ 0, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 2, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 4, 2, 4, 0, 0, 0, 0, 32, 127 },
@@ -9371,7 +9435,7 @@ static const Param params180[] = {
 	{ 494, 2, 4, SIGNED, 0, 0, 0, -63, 63 },
 };
 
-static const Param params181[] = {
+static const Param params183[] = {
 	{ 0, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 2, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 4, 2, 4, 0, 0, 0, 0, 32, 127 },
@@ -9482,7 +9546,7 @@ static const Param params181[] = {
 	{ 240, 2, 4, SIGNED, 0, 0, 0, -63, 63 },
 };
 
-static const Param params182[] = {
+static const Param params184[] = {
 	{ 0, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 2, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 4, 2, 4, 0, 0, 0, 0, 32, 127 },
@@ -9515,27 +9579,27 @@ static const Param params182[] = {
 	{ 90, 2, 4, 0, 0, 0, 0, 21, 108 },
 };
 
-static const Member members183[] = {
+static const Member members185[] = {
 	{ 0x0000000, 4, 0 },
 };
 
-static const Block blocks184[] = {
-	{ "volume", 32, params178, 16, 0, 16, 2, 0, 0, nullptr },
-	{ "performance", 512, params179, 416, 0, 16, 2, 0, 0, nullptr },
-	{ "patch", 512, params180, 228, 0, 16, 2, 0, 0, nullptr },
-	{ "partial", 256, params181, 108, 0, 16, 2, 0, 0, nullptr },
-	{ "sample", 96, params182, 30, 0, 16, 2, 0, 0, nullptr },
+static const Block blocks186[] = {
+	{ "volume", 32, params180, 16, 0, 16, 2, 0, 0, nullptr },
+	{ "performance", 512, params181, 416, 0, 16, 2, 0, 0, nullptr },
+	{ "patch", 512, params182, 228, 0, 16, 2, 0, 0, nullptr },
+	{ "partial", 256, params183, 108, 0, 16, 2, 0, 0, nullptr },
+	{ "sample", 96, params184, 30, 0, 16, 2, 0, 0, nullptr },
 };
 
-static const Run runs185[] = {
+static const Run runs187[] = {
 	{ "volume", "Volume", 0, 0x0000000, 0x0000000, 1, members19, 1 },
-	{ "performance", "Performance", 0, 0x0004000, 0x0000200, 64, members169, 1 },
-	{ "patch", "Patch", 0, 0x0010000, 0x0000200, 128, members106, 1 },
-	{ "partial", "Partial", 0, 0x0020000, 0x0000100, 256, members170, 1 },
-	{ "sample", "Sample", 0, 0x0030000, 0x0000060, 512, members183, 1 },
+	{ "performance", "Performance", 0, 0x0004000, 0x0000200, 64, members171, 1 },
+	{ "patch", "Patch", 0, 0x0010000, 0x0000200, 128, members108, 1 },
+	{ "partial", "Partial", 0, 0x0020000, 0x0000100, 256, members172, 1 },
+	{ "sample", "Sample", 0, 0x0030000, 0x0000060, 512, members185, 1 },
 };
 
-static const Param params186[] = {
+static const Param params188[] = {
 	{ 0, 2, 4, SIGNED, 0, 0, 0, -12, 12 },
 	{ 2, 2, 4, SIGNED, 0, 0, 0, -12, 12 },
 	{ 4, 2, 4, SIGNED, 0, 0, 0, -12, 12 },
@@ -9730,7 +9794,7 @@ static const Param params186[] = {
 	{ 212, 4, 4, LOW_FIRST | FIELD, 15, 1, 0, 0, 1 },
 };
 
-static const Param params187[] = {
+static const Param params189[] = {
 	{ 0, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 2, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 4, 2, 4, 0, 0, 0, 0, 32, 127 },
@@ -9970,7 +10034,7 @@ static const Param params187[] = {
 	{ 506, 2, 4, 0, 0, 0, 0, 0, 1 },
 };
 
-static const Param params188[] = {
+static const Param params190[] = {
 	{ 0, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 2, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 4, 2, 4, 0, 0, 0, 0, 32, 127 },
@@ -10088,7 +10152,7 @@ static const Param params188[] = {
 	{ 254, 2, 4, 0, 0, 0, 0, 0, 1 },
 };
 
-static const Param params189[] = {
+static const Param params191[] = {
 	{ 0, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 2, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 4, 2, 4, 0, 0, 0, 0, 32, 127 },
@@ -10119,11 +10183,11 @@ static const Param params189[] = {
 	{ 90, 2, 4, 0, 0, 0, 0, 21, 108 },
 };
 
-static const Param params190[] = {
+static const Param params192[] = {
 	{ 0, 4, 4, RECEIVE_ONLY, 0, 0, 0, 8192, 8192 },
 };
 
-static const Param params191[] = {
+static const Param params193[] = {
 	{ 0, 8, 4, LOW_FIRST, 0, 0, 8, 0, 4294967295 },
 	{ 8, 8, 4, LOW_FIRST, 0, 0, 8, 0, 4294967295 },
 	{ 16, 8, 4, LOW_FIRST, 0, 0, 8, 0, 4294967295 },
@@ -10174,45 +10238,45 @@ static const Param params191[] = {
 	{ 250, 2, 4, 0, 0, 0, 0, 21, 108 },
 };
 
-static const Member members192[] = {
+static const Member members194[] = {
 	{ 0x0000000, 5, 0 },
 };
 
-static const Member members193[] = {
+static const Member members195[] = {
 	{ 0x0000000, 6, 0 },
 };
 
-static const Member members194[] = {
+static const Member members196[] = {
 	{ 0x0000000, 7, 0 },
 };
 
-static const Block blocks195[] = {
-	{ "volume", 32, params178, 16, 0, 16, 2, 0, 0, nullptr },
-	{ "performance", 512, params179, 416, 0, 16, 2, 0, 0, nullptr },
-	{ "ext-performance", 256, params186, 192, 0, 0, 0, 0, 0, nullptr },
-	{ "patch", 512, params187, 237, 0, 16, 2, 0, 0, nullptr },
-	{ "partial", 256, params188, 115, 0, 16, 2, 0, 0, nullptr },
-	{ "sample", 96, params189, 28, 0, 16, 2, 0, 0, nullptr },
-	{ "sample-load", 4, params190, 1, 0, 0, 0, 0, 0, nullptr },
-	{ "ext-partial", 256, params191, 48, 0, 0, 0, 0, 0, nullptr },
+static const Block blocks197[] = {
+	{ "volume", 32, params180, 16, 0, 16, 2, 0, 0, nullptr },
+	{ "performance", 512, params181, 416, 0, 16, 2, 0, 0, nullptr },
+	{ "ext-performance", 256, params188, 192, 0, 0, 0, 0, 0, nullptr },
+	{ "patch", 512, params189, 237, 0, 16, 2, 0, 0, nullptr },
+	{ "partial", 256, params190, 115, 0, 16, 2, 0, 0, nullptr },
+	{ "sample", 96, params191, 28, 0, 16, 2, 0, 0, nullptr },
+	{ "sample-load", 4, params192, 1, 0, 0, 0, 0, 0, nullptr },
+	{ "ext-partial", 256, params193, 48, 0, 0, 0, 0, 0, nullptr },
 };
 
-static const Run runs196[] = {
+static const Run runs198[] = {
 	{ "volume", "Volume", 0, 0x0000000, 0x0000000, 1, members19, 1 },
-	{ "performance", "Performance", 0, 0x0004000, 0x0000200, 64, members169, 1 },
-	{ "ext-performance", "Extended Performance", 0, 0x000c000, 0x0000100, 64, members106, 1 },
-	{ "patch", "Patch", 0, 0x0010000, 0x0000200, 128, members170, 1 },
-	{ "partial", "Partial", 0, 0x0020000, 0x0000100, 256, members183, 1 },
-	{ "sample", "Sample", 0, 0x0030000, 0x0000060, 512, members192, 1 },
-	{ "sample-load", "Request for Sample Load", 0, 0x0200000, 0x0000000, 1, members193, 1 },
-	{ "ext-partial", "Extended Partial", 0, 0x0208000, 0x0000100, 256, members194, 1 },
+	{ "performance", "Performance", 0, 0x0004000, 0x0000200, 64, members171, 1 },
+	{ "ext-performance", "Extended Performance", 0, 0x000c000, 0x0000100, 64, members108, 1 },
+	{ "patch", "Patch", 0, 0x0010000, 0x0000200, 128, members172, 1 },
+	{ "partial", "Partial", 0, 0x0020000, 0x0000100, 256, members185, 1 },
+	{ "sample", "Sample", 0, 0x0030000, 0x0000060, 512, members194, 1 },
+	{ "sample-load", "Request for Sample Load", 0, 0x0200000, 0x0000000, 1, members195, 1 },
+	{ "ext-partial", "Extended Partial", 0, 0x0208000, 0x0000100, 256, members196, 1 },
 };
 
-static const Param params197[] = {
+static const Param params199[] = {
 	{ 0, 1, 7, RECEIVE_ONLY, 0, 0, 0, 0, 127 },
 };
 
-static const Param params198[] = {
+static const Param params200[] = {
 	{ 0, 4, 4, 0, 0, 0, 0, 24, 2024 },
 	{ 4, 1, 6, 0, 0, 0, 0, 40, 88 },
 	{ 5, 1, 7, 0, 0, 0, 0, 0, 127 },
@@ -10222,7 +10286,7 @@ static const Param params198[] = {
 	{ 9, 1, 7, 0, 0, 0, 0, 0, 97 },
 };
 
-static const Param params199[] = {
+static const Param params201[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 127 },
@@ -10281,7 +10345,7 @@ static const Param params199[] = {
 	{ 58, 1, 1, 0, 0, 0, 0, 0, 1 },
 };
 
-static const Param params200[] = {
+static const Param params202[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 0, 90 },
 	{ 1, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 0, 127 },
@@ -10333,7 +10397,7 @@ static const Param params200[] = {
 	{ 141, 4, 4, 0, 0, 0, 0, 12768, 52768 },
 };
 
-static const Param params201[] = {
+static const Param params203[] = {
 	{ 0, 1, 4, 0, 0, 0, 0, 0, 3 },
 	{ 1, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 2, 1, 1, 0, 0, 0, 0, 0, 1 },
@@ -10352,7 +10416,7 @@ static const Param params201[] = {
 	{ 48, 4, 4, 0, 0, 0, 0, 12768, 52768 },
 };
 
-static const Param params202[] = {
+static const Param params204[] = {
 	{ 0, 1, 4, 0, 0, 0, 0, 0, 5 },
 	{ 1, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 2, 1, 1, 0, 0, 0, 0, 0, 1 },
@@ -10378,7 +10442,7 @@ static const Param params202[] = {
 	{ 79, 4, 4, 0, 0, 0, 0, 12768, 52768 },
 };
 
-static const Param params203[] = {
+static const Param params205[] = {
 	{ 0, 1, 4, 0, 0, 0, 0, 0, 15 },
 	{ 1, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 3, 1, 1, 0, 0, 0, 0, 0, 1 },
@@ -10443,7 +10507,7 @@ static const Param params203[] = {
 	{ 63, 1, 2, 0, 0, 0, 0, 0, 3 },
 };
 
-static const Param params204[] = {
+static const Param params206[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 127 },
@@ -10531,12 +10595,12 @@ static const Param params204[] = {
 	{ 85, 1, 7, 0, 0, 0, 0, 1, 127 },
 };
 
-static const Member members205[] = {
+static const Member members207[] = {
 	{ 0x0000000, 1, 0 },
 	{ 0x0000100, 2, 1 },
 };
 
-static const Member members206[] = {
+static const Member members208[] = {
 	{ 0x0000000, 3, 0 },
 	{ 0x0000100, 5, 1 },
 	{ 0x0000200, 6, 2 },
@@ -10609,7 +10673,7 @@ static const Member members206[] = {
 	{ 0x0002f80, 7, 69 },
 };
 
-static const Member members207[] = {
+static const Member members209[] = {
 	{ 0x0000000, 9, 0 },
 	{ 0x0000100, 11, 1 },
 	{ 0x0000200, 12, 2 },
@@ -10621,7 +10685,7 @@ static const Member members207[] = {
 	{ 0x0001300, 14, 8 },
 };
 
-static const Member members208[] = {
+static const Member members210[] = {
 	{ 0x0000000, 15, 0 },
 	{ 0x0000100, 17, 1 },
 	{ 0x0000200, 18, 2 },
@@ -10716,102 +10780,102 @@ static const Member members208[] = {
 	{ 0x0005f00, 19, 91 },
 };
 
-static const Block blocks209[] = {
-	{ "sd-setup", 1, params197, 1, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-system-common", 14, params198, 7, 0, 0, 0, 0, 0, nullptr },
+static const Block blocks211[] = {
+	{ "sd-setup", 1, params199, 1, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-system-common", 14, params200, 7, 0, 0, 0, 0, 0, nullptr },
 	{ "sd-system-eq", 17, params2, 17, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-multitimbre-common", 59, params199, 56, 0, 12, 1, 0, 0, nullptr },
-	{ "sd-multitimbre-common-mfx", 145, params200, 49, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-multitimbre-common-chorus", 52, params201, 16, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-multitimbre-common-reverb", 83, params202, 23, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-multitimbre-common", 59, params201, 56, 0, 12, 1, 0, 0, nullptr },
+	{ "sd-multitimbre-common-mfx", 145, params202, 49, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-multitimbre-common-chorus", 52, params203, 16, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-multitimbre-common-reverb", 83, params204, 23, 0, 0, 0, 0, 0, nullptr },
 	{ "sd-multitimbre-midi", 12, params8, 12, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-multitimbre-part", 64, params203, 62, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-patch-common", 86, params204, 85, 0, 12, 1, 0, 0, nullptr },
-	{ "sd-patch-common-mfx", 145, params200, 49, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-patch-common-chorus", 52, params201, 16, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-patch-common-reverb", 83, params202, 23, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-multitimbre-part", 64, params205, 62, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-patch-common", 86, params206, 85, 0, 12, 1, 0, 0, nullptr },
+	{ "sd-patch-common-mfx", 145, params202, 49, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-patch-common-chorus", 52, params203, 16, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-patch-common-reverb", 83, params204, 23, 0, 0, 0, 0, 0, nullptr },
 	{ "sd-patch-tmt-tone-mix-table", 41, params13, 41, 0, 0, 0, 0, 0, nullptr },
 	{ "sd-patch-tone", 137, params14, 125, 0, 0, 0, 0, 0, nullptr },
 	{ "sd-rhythm-common", 18, params16, 17, 0, 12, 1, 0, 0, nullptr },
-	{ "sd-rhythm-common-mfx", 145, params200, 49, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-rhythm-common-chorus", 52, params201, 16, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-rhythm-common-reverb", 83, params202, 23, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-rhythm-common-mfx", 145, params202, 49, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-rhythm-common-chorus", 52, params203, 16, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-rhythm-common-reverb", 83, params204, 23, 0, 0, 0, 0, 0, nullptr },
 	{ "sd-rhythm-tone", 193, params17, 157, 0, 12, 1, 0, 0, nullptr },
 };
 
-static const Run runs210[] = {
+static const Run runs212[] = {
 	{ "sd-setup", "Setup", 0, 0x0000000, 0x0000000, 1, members19, 1 },
-	{ "sd-system", "System", 0, 0x0200000, 0x0000000, 1, members205, 2 },
-	{ "sd-multitimbre", "Temporary Multitimbre", 0, 0x2000000, 0x0000000, 1, members206, 70 },
-	{ "sd-patch", "Temporary Patch", 0, 0x2200000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 0, 0x2240000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 1, 0x2280000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 1, 0x22c0000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 2, 0x2300000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 2, 0x2340000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 3, 0x2380000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 3, 0x23c0000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 4, 0x2400000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 4, 0x2440000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 5, 0x2480000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 5, 0x24c0000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 6, 0x2500000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 6, 0x2540000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 7, 0x2580000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 7, 0x25c0000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 8, 0x2600000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 8, 0x2640000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 9, 0x2680000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 9, 0x26c0000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 10, 0x2700000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 10, 0x2740000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 11, 0x2780000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 11, 0x27c0000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 12, 0x2800000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 12, 0x2840000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 13, 0x2880000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 13, 0x28c0000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 14, 0x2900000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 14, 0x2940000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 15, 0x2980000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 15, 0x29c0000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 16, 0x2a00000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 16, 0x2a40000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 17, 0x2a80000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 17, 0x2ac0000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 18, 0x2b00000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 18, 0x2b40000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 19, 0x2b80000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 19, 0x2bc0000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 20, 0x2c00000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 20, 0x2c40000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 21, 0x2c80000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 21, 0x2cc0000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 22, 0x2d00000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 22, 0x2d40000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 23, 0x2d80000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 23, 0x2dc0000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 24, 0x2e00000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 24, 0x2e40000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 25, 0x2e80000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 25, 0x2ec0000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 26, 0x2f00000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 26, 0x2f40000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 27, 0x2f80000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 27, 0x2fc0000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 28, 0x3000000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 28, 0x3040000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 29, 0x3080000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 29, 0x30c0000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 30, 0x3100000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 30, 0x3140000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "Temporary Patch", 31, 0x3180000, 0x0000000, 1, members207, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 31, 0x31c0000, 0x0000000, 1, members208, 92 },
-	{ "sd-patch", "User Patch", 0, 0x6000000, 0x0004000, 128, members207, 9 },
-	{ "sd-rhythm", "User Rhythm", 0, 0x8000000, 0x0040000, 16, members208, 92 },
+	{ "sd-system", "System", 0, 0x0200000, 0x0000000, 1, members207, 2 },
+	{ "sd-multitimbre", "Temporary Multitimbre", 0, 0x2000000, 0x0000000, 1, members208, 70 },
+	{ "sd-patch", "Temporary Patch", 0, 0x2200000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 0, 0x2240000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 1, 0x2280000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 1, 0x22c0000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 2, 0x2300000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 2, 0x2340000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 3, 0x2380000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 3, 0x23c0000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 4, 0x2400000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 4, 0x2440000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 5, 0x2480000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 5, 0x24c0000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 6, 0x2500000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 6, 0x2540000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 7, 0x2580000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 7, 0x25c0000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 8, 0x2600000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 8, 0x2640000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 9, 0x2680000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 9, 0x26c0000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 10, 0x2700000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 10, 0x2740000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 11, 0x2780000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 11, 0x27c0000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 12, 0x2800000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 12, 0x2840000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 13, 0x2880000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 13, 0x28c0000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 14, 0x2900000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 14, 0x2940000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 15, 0x2980000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 15, 0x29c0000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 16, 0x2a00000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 16, 0x2a40000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 17, 0x2a80000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 17, 0x2ac0000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 18, 0x2b00000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 18, 0x2b40000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 19, 0x2b80000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 19, 0x2bc0000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 20, 0x2c00000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 20, 0x2c40000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 21, 0x2c80000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 21, 0x2cc0000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 22, 0x2d00000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 22, 0x2d40000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 23, 0x2d80000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 23, 0x2dc0000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 24, 0x2e00000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 24, 0x2e40000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 25, 0x2e80000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 25, 0x2ec0000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 26, 0x2f00000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 26, 0x2f40000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 27, 0x2f80000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 27, 0x2fc0000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 28, 0x3000000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 28, 0x3040000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 29, 0x3080000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 29, 0x30c0000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 30, 0x3100000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 30, 0x3140000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "Temporary Patch", 31, 0x3180000, 0x0000000, 1, members209, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 31, 0x31c0000, 0x0000000, 1, members210, 92 },
+	{ "sd-patch", "User Patch", 0, 0x6000000, 0x0004000, 128, members209, 9 },
+	{ "sd-rhythm", "User Rhythm", 0, 0x8000000, 0x0040000, 16, members210, 92 },
 };
 
-static const Param params211[] = {
+static const Param params213[] = {
 	{ 0, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 1, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 2, 1, 5, 0, 0, 0, 0, 0, 30 },
@@ -10823,18 +10887,18 @@ static const Param params211[] = {
 	{ 8, 1, 5, 0, 0, 0, 0, 0, 30 },
 };
 
-static const Param params212[] = {
+static const Param params214[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 2, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 3, 1, 1, 0, 0, 0, 0, 0, 1 },
 };
 
-static const Param params213[] = {
+static const Param params215[] = {
 	{ 0, 1, 5, 0, 0, 0, 0, 0, 18 },
 };
 
-static const Param params214[] = {
+static const Param params216[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 2, 1, 1, 0, 0, 0, 0, 0, 1 },
@@ -10850,7 +10914,7 @@ static const Param params214[] = {
 	{ 67, 1, 1, 0, 0, 0, 0, 0, 1 },
 };
 
-static const Param params215[] = {
+static const Param params217[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 1, 1, 4, RECEIVE_ONLY, 0, 0, 0, 0, 15 },
 	{ 17, 4, 4, 0, 0, 0, 0, 12768, 52768 },
@@ -10887,7 +10951,7 @@ static const Param params215[] = {
 	{ 141, 4, 4, 0, 0, 0, 0, 12768, 52768 },
 };
 
-static const Param params216[] = {
+static const Param params218[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 0, 90 },
 	{ 1, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 0, 127 },
@@ -10938,7 +11002,7 @@ static const Param params216[] = {
 	{ 141, 4, 4, 0, 0, 0, 0, 12768, 52768 },
 };
 
-static const Param params217[] = {
+static const Param params219[] = {
 	{ 0, 1, 4, 0, 0, 0, 0, 0, 3 },
 	{ 1, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 3, 1, 2, 0, 0, 0, 0, 0, 2 },
@@ -10956,7 +11020,7 @@ static const Param params217[] = {
 	{ 48, 4, 4, 0, 0, 0, 0, 12768, 52768 },
 };
 
-static const Param params218[] = {
+static const Param params220[] = {
 	{ 0, 1, 4, 0, 0, 0, 0, 0, 5 },
 	{ 1, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 3, 4, 4, 0, 0, 0, 0, 12768, 52768 },
@@ -10981,7 +11045,7 @@ static const Param params218[] = {
 	{ 79, 4, 4, 0, 0, 0, 0, 12768, 52768 },
 };
 
-static const Param params219[] = {
+static const Param params221[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 16, 112 },
 	{ 2, 1, 7, 0, 0, 0, 0, 14, 114 },
@@ -11109,7 +11173,7 @@ static const Param params219[] = {
 	{ 136, 1, 7, 0, 0, 0, 0, 1, 127 },
 };
 
-static const Param params220[] = {
+static const Param params222[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 127 },
@@ -11269,14 +11333,14 @@ static const Param params220[] = {
 	{ 192, 1, 7, 0, 0, 0, 0, 0, 127 },
 };
 
-static const Member members221[] = {
+static const Member members223[] = {
 	{ 0x0040000, 3, 0 },
 	{ 0x0040800, 4, 1 },
 	{ 0x0040880, 5, 2 },
 	{ 0x0041000, 6, 3 },
 };
 
-static const Member members222[] = {
+static const Member members224[] = {
 	{ 0x0000000, 7, 0 },
 	{ 0x0000100, 9, 1 },
 	{ 0x0000200, 10, 2 },
@@ -11349,7 +11413,7 @@ static const Member members222[] = {
 	{ 0x0002f80, 11, 69 },
 };
 
-static const Member members223[] = {
+static const Member members225[] = {
 	{ 0x0000000, 13, 0 },
 	{ 0x0000100, 15, 1 },
 	{ 0x0000200, 16, 2 },
@@ -11361,7 +11425,7 @@ static const Member members223[] = {
 	{ 0x0001300, 18, 8 },
 };
 
-static const Member members224[] = {
+static const Member members226[] = {
 	{ 0x0000000, 19, 0 },
 	{ 0x0000100, 21, 1 },
 	{ 0x0000200, 22, 2 },
@@ -11456,105 +11520,105 @@ static const Member members224[] = {
 	{ 0x0005f00, 23, 91 },
 };
 
-static const Block blocks225[] = {
-	{ "sd-setup", 1, params197, 1, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-system-common", 10, params198, 7, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-system-eq", 9, params211, 9, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-audio-common", 4, params212, 4, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-audio-common-mixer-preset-mode", 1, params213, 1, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-audio-common-mixer-free-edit-mode", 68, params214, 13, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-audio-common-afx-parameter", 145, params215, 34, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-multitimbre-common", 59, params199, 56, 0, 12, 1, 0, 0, nullptr },
-	{ "sd-multitimbre-common-mfx", 145, params216, 48, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-multitimbre-common-chorus", 52, params217, 15, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-multitimbre-common-reverb", 83, params218, 22, 0, 0, 0, 0, 0, nullptr },
+static const Block blocks227[] = {
+	{ "sd-setup", 1, params199, 1, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-system-common", 10, params200, 7, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-system-eq", 9, params213, 9, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-audio-common", 4, params214, 4, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-audio-common-mixer-preset-mode", 1, params215, 1, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-audio-common-mixer-free-edit-mode", 68, params216, 13, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-audio-common-afx-parameter", 145, params217, 34, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-multitimbre-common", 59, params201, 56, 0, 12, 1, 0, 0, nullptr },
+	{ "sd-multitimbre-common-mfx", 145, params218, 48, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-multitimbre-common-chorus", 52, params219, 15, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-multitimbre-common-reverb", 83, params220, 22, 0, 0, 0, 0, 0, nullptr },
 	{ "sd-multitimbre-midi", 12, params8, 12, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-multitimbre-part", 64, params203, 62, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-patch-common", 86, params204, 85, 0, 12, 1, 0, 0, nullptr },
-	{ "sd-patch-common-mfx", 145, params216, 48, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-patch-common-chorus", 52, params217, 15, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-patch-common-reverb", 83, params218, 22, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-multitimbre-part", 64, params205, 62, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-patch-common", 86, params206, 85, 0, 12, 1, 0, 0, nullptr },
+	{ "sd-patch-common-mfx", 145, params218, 48, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-patch-common-chorus", 52, params219, 15, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-patch-common-reverb", 83, params220, 22, 0, 0, 0, 0, 0, nullptr },
 	{ "sd-patch-tmt-tone-mix-table", 41, params13, 41, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-patch-tone", 137, params219, 125, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-patch-tone", 137, params221, 125, 0, 0, 0, 0, 0, nullptr },
 	{ "sd-rhythm-common", 18, params16, 17, 0, 12, 1, 0, 0, nullptr },
-	{ "sd-rhythm-common-mfx", 145, params216, 48, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-rhythm-common-chorus", 52, params217, 15, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-rhythm-common-reverb", 83, params218, 22, 0, 0, 0, 0, 0, nullptr },
-	{ "sd-rhythm-tone", 193, params220, 157, 0, 12, 1, 0, 0, nullptr },
+	{ "sd-rhythm-common-mfx", 145, params218, 48, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-rhythm-common-chorus", 52, params219, 15, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-rhythm-common-reverb", 83, params220, 22, 0, 0, 0, 0, 0, nullptr },
+	{ "sd-rhythm-tone", 193, params222, 157, 0, 12, 1, 0, 0, nullptr },
 };
 
-static const Run runs226[] = {
+static const Run runs228[] = {
 	{ "sd-setup", "Setup", 0, 0x0000000, 0x0000000, 1, members19, 1 },
-	{ "sd-system", "System", 0, 0x0200000, 0x0000000, 1, members205, 2 },
-	{ "sd-audio", "Audio", 0, 0x0400000, 0x0000000, 1, members221, 4 },
-	{ "sd-multitimbre", "Temporary Multitimbre", 0, 0x2000000, 0x0000000, 1, members222, 70 },
-	{ "sd-patch", "Temporary Patch", 0, 0x2200000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 0, 0x2240000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 1, 0x2280000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 1, 0x22c0000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 2, 0x2300000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 2, 0x2340000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 3, 0x2380000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 3, 0x23c0000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 4, 0x2400000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 4, 0x2440000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 5, 0x2480000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 5, 0x24c0000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 6, 0x2500000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 6, 0x2540000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 7, 0x2580000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 7, 0x25c0000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 8, 0x2600000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 8, 0x2640000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 9, 0x2680000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 9, 0x26c0000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 10, 0x2700000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 10, 0x2740000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 11, 0x2780000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 11, 0x27c0000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 12, 0x2800000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 12, 0x2840000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 13, 0x2880000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 13, 0x28c0000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 14, 0x2900000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 14, 0x2940000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 15, 0x2980000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 15, 0x29c0000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 16, 0x2a00000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 16, 0x2a40000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 17, 0x2a80000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 17, 0x2ac0000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 18, 0x2b00000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 18, 0x2b40000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 19, 0x2b80000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 19, 0x2bc0000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 20, 0x2c00000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 20, 0x2c40000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 21, 0x2c80000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 21, 0x2cc0000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 22, 0x2d00000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 22, 0x2d40000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 23, 0x2d80000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 23, 0x2dc0000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 24, 0x2e00000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 24, 0x2e40000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 25, 0x2e80000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 25, 0x2ec0000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 26, 0x2f00000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 26, 0x2f40000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 27, 0x2f80000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 27, 0x2fc0000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 28, 0x3000000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 28, 0x3040000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 29, 0x3080000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 29, 0x30c0000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 30, 0x3100000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 30, 0x3140000, 0x0000000, 1, members224, 92 },
-	{ "sd-patch", "Temporary Patch", 31, 0x3180000, 0x0000000, 1, members223, 9 },
-	{ "sd-rhythm", "Temporary Rhythm", 31, 0x31c0000, 0x0000000, 1, members224, 92 },
+	{ "sd-system", "System", 0, 0x0200000, 0x0000000, 1, members207, 2 },
+	{ "sd-audio", "Audio", 0, 0x0400000, 0x0000000, 1, members223, 4 },
+	{ "sd-multitimbre", "Temporary Multitimbre", 0, 0x2000000, 0x0000000, 1, members224, 70 },
+	{ "sd-patch", "Temporary Patch", 0, 0x2200000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 0, 0x2240000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 1, 0x2280000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 1, 0x22c0000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 2, 0x2300000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 2, 0x2340000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 3, 0x2380000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 3, 0x23c0000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 4, 0x2400000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 4, 0x2440000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 5, 0x2480000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 5, 0x24c0000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 6, 0x2500000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 6, 0x2540000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 7, 0x2580000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 7, 0x25c0000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 8, 0x2600000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 8, 0x2640000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 9, 0x2680000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 9, 0x26c0000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 10, 0x2700000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 10, 0x2740000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 11, 0x2780000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 11, 0x27c0000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 12, 0x2800000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 12, 0x2840000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 13, 0x2880000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 13, 0x28c0000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 14, 0x2900000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 14, 0x2940000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 15, 0x2980000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 15, 0x29c0000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 16, 0x2a00000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 16, 0x2a40000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 17, 0x2a80000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 17, 0x2ac0000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 18, 0x2b00000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 18, 0x2b40000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 19, 0x2b80000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 19, 0x2bc0000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 20, 0x2c00000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 20, 0x2c40000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 21, 0x2c80000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 21, 0x2cc0000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 22, 0x2d00000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 22, 0x2d40000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 23, 0x2d80000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 23, 0x2dc0000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 24, 0x2e00000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 24, 0x2e40000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 25, 0x2e80000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 25, 0x2ec0000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 26, 0x2f00000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 26, 0x2f40000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 27, 0x2f80000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 27, 0x2fc0000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 28, 0x3000000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 28, 0x3040000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 29, 0x3080000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 29, 0x30c0000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 30, 0x3100000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 30, 0x3140000, 0x0000000, 1, members226, 92 },
+	{ "sd-patch", "Temporary Patch", 31, 0x3180000, 0x0000000, 1, members225, 9 },
+	{ "sd-rhythm", "Temporary Rhythm", 31, 0x31c0000, 0x0000000, 1, members226, 92 },
 };
 
-static const Param params227[] = {
+static const Param params229[] = {
 	{ 0, 2, 4, SIGNED, 0, 0, 0, -12, 12 },
 	{ 2, 2, 4, SIGNED, 0, 0, 0, -12, 12 },
 	{ 4, 2, 4, SIGNED, 0, 0, 0, -12, 12 },
@@ -11685,7 +11749,7 @@ static const Param params227[] = {
 	{ 196, 4, 4, LOW_FIRST | FIELD, 15, 1, 0, 0, 1 },
 };
 
-static const Param params228[] = {
+static const Param params230[] = {
 	{ 0, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 2, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 4, 2, 4, 0, 0, 0, 0, 32, 127 },
@@ -11924,7 +11988,7 @@ static const Param params228[] = {
 	{ 504, 2, 4, SIGNED, 0, 0, 0, -63, 63 },
 };
 
-static const Param params229[] = {
+static const Param params231[] = {
 	{ 0, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 2, 2, 4, 0, 0, 0, 0, 32, 127 },
 	{ 4, 2, 4, 0, 0, 0, 0, 32, 127 },
@@ -12038,27 +12102,27 @@ static const Param params229[] = {
 	{ 246, 2, 4, SIGNED, 0, 0, 0, -63, 63 },
 };
 
-static const Block blocks230[] = {
-	{ "volume", 32, params178, 16, 0, 16, 2, 0, 0, nullptr },
-	{ "performance", 512, params179, 416, 0, 16, 2, 0, 0, nullptr },
-	{ "ext-performance", 256, params227, 128, 0, 0, 0, 0, 0, nullptr },
-	{ "patch", 512, params228, 236, 0, 16, 2, 0, 0, nullptr },
-	{ "partial", 256, params229, 111, 0, 16, 2, 0, 0, nullptr },
-	{ "sample", 96, params189, 28, 0, 16, 2, 0, 0, nullptr },
-	{ "sample-load", 4, params190, 1, 0, 0, 0, 0, 0, nullptr },
+static const Block blocks232[] = {
+	{ "volume", 32, params180, 16, 0, 16, 2, 0, 0, nullptr },
+	{ "performance", 512, params181, 416, 0, 16, 2, 0, 0, nullptr },
+	{ "ext-performance", 256, params229, 128, 0, 0, 0, 0, 0, nullptr },
+	{ "patch", 512, params230, 236, 0, 16, 2, 0, 0, nullptr },
+	{ "partial", 256, params231, 111, 0, 16, 2, 0, 0, nullptr },
+	{ "sample", 96, params191, 28, 0, 16, 2, 0, 0, nullptr },
+	{ "sample-load", 4, params192, 1, 0, 0, 0, 0, 0, nullptr },
 };
 
-static const Run runs231[] = {
+static const Run runs233[] = {
 	{ "volume", "Volume", 0, 0x0000000, 0x0000000, 1, members19, 1 },
-	{ "performance", "Performance", 0, 0x0004000, 0x0000200, 64, members169, 1 },
-	{ "ext-performance", "Extended Performance", 0, 0x000c000, 0x0000100, 64, members106, 1 },
-	{ "patch", "Patch", 0, 0x0010000, 0x0000200, 128, members170, 1 },
-	{ "partial", "Partial", 0, 0x0020000, 0x0000100, 256, members183, 1 },
-	{ "sample", "Sample", 0, 0x0030000, 0x0000060, 512, members192, 1 },
-	{ "sample-load", "Request for Sample Load", 0, 0x0200000, 0x0000000, 1, members193, 1 },
+	{ "performance", "Performance", 0, 0x0004000, 0x0000200, 64, members171, 1 },
+	{ "ext-performance", "Extended Performance", 0, 0x000c000, 0x0000100, 64, members108, 1 },
+	{ "patch", "Patch", 0, 0x0010000, 0x0000200, 128, members172, 1 },
+	{ "partial", "Partial", 0, 0x0020000, 0x0000100, 256, members185, 1 },
+	{ "sample", "Sample", 0, 0x0030000, 0x0000060, 512, members194, 1 },
+	{ "sample-load", "Request for Sample Load", 0, 0x0200000, 0x0000000, 1, members195, 1 },
 };
 
-static const Param params232[] = {
+static const Param params234[] = {
 	{ 0, 4, 4, 0, 0, 0, 0, 4274, 4526 },
 	{ 4, 1, 6, 0, 0, 0, 0, 0, 60 },
 	{ 5, 1, 1, 0, 0, 0, 0, 0, 1 },
@@ -12070,7 +12134,7 @@ static const Param params232[] = {
 	{ 33, 2, 7, 0, 0, 0, 0, 0, 128 },
 };
 
-static const Param params233[] = {
+static const Param params235[] = {
 	{ 0, 1, 6, 0, 0, 0, 0, 0, 40 },
 	{ 1, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 0, 127 },
@@ -12183,7 +12247,7 @@ static const Param params233[] = {
 	{ 119, 1, 7, 0, 0, 0, 0, 32, 126 },
 };
 
-static const Param params234[] = {
+static const Param params236[] = {
 	{ 0, 2, 7, 0, 0, 0, 0, 0, 127 },
 	{ 3, 1, 4, 0, 0, 0, 0, 0, 15 },
 	{ 4, 1, 7, 0, 0, 0, 0, 0, 127 },
@@ -12280,7 +12344,7 @@ static const Param params234[] = {
 	{ 109, 1, 7, 0, 0, 0, 0, 32, 126 },
 };
 
-static const Param params235[] = {
+static const Param params237[] = {
 	{ 0, 1, 5, 0, 0, 0, 0, 0, 18 },
 	{ 1, 1, 3, 0, 0, 0, 0, 0, 7 },
 	{ 2, 1, 1, 0, 0, 0, 0, 0, 1 },
@@ -12336,7 +12400,7 @@ static const Param params235[] = {
 	{ 55, 1, 7, 0, 0, 0, 0, 32, 126 },
 };
 
-static const Param params236[] = {
+static const Param params238[] = {
 	{ 0, 4, 7, 0, 0, 0, 0, 200000, 2500000 },
 	{ 4, 1, 2, 0, 0, 0, 0, 0, 3 },
 	{ 5, 1, 5, 0, 0, 0, 0, 1, 16 },
@@ -12352,7 +12416,7 @@ static const Param params236[] = {
 	{ 25, 4, 4, 0, 0, 0, 0, 4274, 4526 },
 };
 
-static const Member members237[] = {
+static const Member members239[] = {
 	{ 0x0000000, 1, 0 },
 	{ 0x0200000, 2, 1 },
 	{ 0x0200800, 2, 2 },
@@ -12362,22 +12426,22 @@ static const Member members237[] = {
 	{ 0x0202800, 2, 6 },
 };
 
-static const Block blocks238[] = {
-	{ "varios-system-common", 35, params232, 9, 0, 0, 0, 0, 0, nullptr },
-	{ "varios-performance-common", 120, params233, 110, 104, 16, 1, 0, 0, nullptr },
-	{ "varios-performance-part", 110, params234, 94, 98, 12, 1, 0, 0, nullptr },
-	{ "varios-sample", 56, params235, 53, 44, 12, 1, 0, 0, nullptr },
-	{ "varios-wave", 29, params236, 13, 0, 0, 0, 0, 0, nullptr },
+static const Block blocks240[] = {
+	{ "varios-system-common", 35, params234, 9, 0, 0, 0, 0, 0, nullptr },
+	{ "varios-performance-common", 120, params235, 110, 104, 16, 1, 0, 0, nullptr },
+	{ "varios-performance-part", 110, params236, 94, 98, 12, 1, 0, 0, nullptr },
+	{ "varios-sample", 56, params237, 53, 44, 12, 1, 0, 0, nullptr },
+	{ "varios-wave", 29, params238, 13, 0, 0, 0, 0, 0, nullptr },
 };
 
-static const Run runs239[] = {
+static const Run runs241[] = {
 	{ "varios-system", "System", 0, 0x0000000, 0x0000000, 1, members19, 1 },
-	{ "varios-performance", "Performance", 0, 0x2000000, 0x0000000, 1, members237, 7 },
-	{ "varios-sample", "Sample", 0, 0x4000000, 0x0004000, 128, members170, 1 },
-	{ "varios-wave", "Wave", 0, 0x6000000, 0x0004000, 128, members183, 1 },
+	{ "varios-performance", "Performance", 0, 0x2000000, 0x0000000, 1, members239, 7 },
+	{ "varios-sample", "Sample", 0, 0x4000000, 0x0004000, 128, members172, 1 },
+	{ "varios-wave", "Wave", 0, 0x6000000, 0x0004000, 128, members185, 1 },
 };
 
-static const Param params240[] = {
+static const Param params242[] = {
 	{ 0, 1, 3, 0, 0, 0, 0, 0, 4 },
 	{ 1, 4, 4, 0, 0, 0, 0, 24, 2024 },
 	{ 5, 1, 6, 0, 0, 0, 0, 40, 88 },
@@ -12406,7 +12470,7 @@ static const Param params240[] = {
 	{ 29, 1, 1, 0, 0, 0, 0, 0, 1 },
 };
 
-static const Param params241[] = {
+static const Param params243[] = {
 	{ 0, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 1, 1, 7, 0, 0, 0, 0, 32, 127 },
 	{ 2, 1, 7, 0, 0, 0, 0, 32, 127 },
@@ -12462,7 +12526,7 @@ static const Param params241[] = {
 	{ 52, 1, 6, 0, 0, 0, 0, 0, 32 },
 };
 
-static const Param params242[] = {
+static const Param params244[] = {
 	{ 0, 1, 4, 0, 0, 0, 0, 0, 2 },
 	{ 1, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 2, 1, 2, 0, 0, 0, 0, 0, 3 },
@@ -12481,7 +12545,7 @@ static const Param params242[] = {
 	{ 48, 4, 4, 0, 0, 0, 0, 12768, 52768 },
 };
 
-static const Param params243[] = {
+static const Param params245[] = {
 	{ 0, 1, 4, 0, 0, 0, 0, 0, 4 },
 	{ 1, 1, 7, 0, 0, 0, 0, 0, 127 },
 	{ 2, 1, 2, 0, 0, 0, 0, 0, 3 },
@@ -12507,7 +12571,7 @@ static const Param params243[] = {
 	{ 79, 4, 4, 0, 0, 0, 0, 12768, 52768 },
 };
 
-static const Param params244[] = {
+static const Param params246[] = {
 	{ 0, 1, 4, 0, 0, 0, 0, 0, 15 },
 	{ 1, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 2, 1, 1, 0, 0, 0, 0, 0, 1 },
@@ -12542,7 +12606,7 @@ static const Param params244[] = {
 	{ 32, 1, 2, 0, 0, 0, 0, 0, 2 },
 };
 
-static const Member members245[] = {
+static const Member members247[] = {
 	{ 0x0000000, 0, 0 },
 	{ 0x0000800, 1, 1 },
 	{ 0x0000880, 1, 2 },
@@ -12562,7 +12626,7 @@ static const Member members245[] = {
 	{ 0x0000f80, 1, 16 },
 };
 
-static const Member members246[] = {
+static const Member members248[] = {
 	{ 0x0000000, 2, 0 },
 	{ 0x0000100, 3, 1 },
 	{ 0x0000200, 4, 2 },
@@ -12601,7 +12665,7 @@ static const Member members246[] = {
 	{ 0x0001780, 7, 35 },
 };
 
-static const Member members247[] = {
+static const Member members249[] = {
 	{ 0x0000000, 8, 0 },
 	{ 0x0000100, 9, 1 },
 	{ 0x0000200, 10, 2 },
@@ -12613,7 +12677,7 @@ static const Member members247[] = {
 	{ 0x0001300, 13, 8 },
 };
 
-static const Member members248[] = {
+static const Member members250[] = {
 	{ 0x0000000, 14, 0 },
 	{ 0x0000100, 15, 1 },
 	{ 0x0000200, 16, 2 },
@@ -12708,71 +12772,71 @@ static const Member members248[] = {
 	{ 0x0005f00, 18, 91 },
 };
 
-static const Block blocks249[] = {
-	{ "1-1-1", 30, params240, 26, 0, 0, 0, 0, 0, nullptr },
-	{ "1-1-2", 12, params130, 12, 0, 0, 0, 0, 0, nullptr },
-	{ "1-2-1", 53, params241, 53, 0, 12, 1, 44, 0, nullptr },
+static const Block blocks251[] = {
+	{ "1-1-1", 30, params242, 26, 0, 0, 0, 0, 0, nullptr },
+	{ "1-1-2", 12, params132, 12, 0, 0, 0, 0, 0, nullptr },
+	{ "1-2-1", 53, params243, 53, 0, 12, 1, 44, 0, nullptr },
 	{ "1-2-2", 145, params33, 49, 0, 0, 0, 78, 0, nullptr },
-	{ "1-2-3", 52, params242, 16, 0, 0, 0, 26, 0, nullptr },
-	{ "1-2-4", 83, params243, 23, 0, 0, 0, 42, 0, nullptr },
+	{ "1-2-3", 52, params244, 16, 0, 0, 0, 26, 0, nullptr },
+	{ "1-2-4", 83, params245, 23, 0, 0, 0, 42, 0, nullptr },
 	{ "1-2-5", 12, params8, 12, 0, 0, 0, 2, 0, nullptr },
-	{ "1-2-6", 33, params244, 32, 0, 0, 0, 22, 2, nullptr },
+	{ "1-2-6", 33, params246, 32, 0, 0, 0, 22, 2, nullptr },
 	{ "1-3-1-1", 79, params12, 78, 0, 12, 1, 56, 0, nullptr },
 	{ "1-3-1-2", 145, params33, 49, 0, 0, 0, 78, 0, nullptr },
-	{ "1-3-1-3", 52, params242, 16, 0, 0, 0, 26, 0, nullptr },
-	{ "1-3-1-4", 83, params243, 23, 0, 0, 0, 42, 0, nullptr },
+	{ "1-3-1-3", 52, params244, 16, 0, 0, 0, 26, 0, nullptr },
+	{ "1-3-1-4", 83, params245, 23, 0, 0, 0, 42, 0, nullptr },
 	{ "1-3-1-5", 41, params13, 41, 0, 0, 0, 32, 0, nullptr },
 	{ "1-3-1-6", 137, params14, 125, 0, 0, 0, 85, 0, nullptr },
 	{ "1-3-2-1", 18, params16, 17, 0, 12, 1, 14, 0, nullptr },
 	{ "1-3-2-2", 145, params33, 49, 0, 0, 0, 78, 0, nullptr },
-	{ "1-3-2-3", 52, params242, 16, 0, 0, 0, 26, 0, nullptr },
-	{ "1-3-2-4", 83, params243, 23, 0, 0, 0, 42, 0, nullptr },
+	{ "1-3-2-3", 52, params244, 16, 0, 0, 0, 26, 0, nullptr },
+	{ "1-3-2-4", 83, params245, 23, 0, 0, 0, 42, 0, nullptr },
 	{ "1-3-2-5", 193, params17, 157, 0, 12, 1, 121, 0, nullptr },
 };
 
-static const Run runs250[] = {
-	{ "1-1", "System", 0, 0x0000000, 0x0000000, 1, members245, 17 },
-	{ "1-2", "Temporary Performance", 0, 0x2000000, 0x0000000, 1, members246, 36 },
-	{ "1-3-1", "Temporary Patch", 0, 0x2200000, 0x0000000, 1, members247, 9 },
-	{ "1-3-2", "Temporary Rhythm", 0, 0x2240000, 0x0000000, 1, members248, 92 },
-	{ "1-3-1", "Temporary Patch", 1, 0x2280000, 0x0000000, 1, members247, 9 },
-	{ "1-3-2", "Temporary Rhythm", 1, 0x22c0000, 0x0000000, 1, members248, 92 },
-	{ "1-3-1", "Temporary Patch", 2, 0x2300000, 0x0000000, 1, members247, 9 },
-	{ "1-3-2", "Temporary Rhythm", 2, 0x2340000, 0x0000000, 1, members248, 92 },
-	{ "1-3-1", "Temporary Patch", 3, 0x2380000, 0x0000000, 1, members247, 9 },
-	{ "1-3-2", "Temporary Rhythm", 3, 0x23c0000, 0x0000000, 1, members248, 92 },
-	{ "1-3-1", "Temporary Patch", 4, 0x2400000, 0x0000000, 1, members247, 9 },
-	{ "1-3-2", "Temporary Rhythm", 4, 0x2440000, 0x0000000, 1, members248, 92 },
-	{ "1-3-1", "Temporary Patch", 5, 0x2480000, 0x0000000, 1, members247, 9 },
-	{ "1-3-2", "Temporary Rhythm", 5, 0x24c0000, 0x0000000, 1, members248, 92 },
-	{ "1-3-1", "Temporary Patch", 6, 0x2500000, 0x0000000, 1, members247, 9 },
-	{ "1-3-2", "Temporary Rhythm", 6, 0x2540000, 0x0000000, 1, members248, 92 },
-	{ "1-3-1", "Temporary Patch", 7, 0x2580000, 0x0000000, 1, members247, 9 },
-	{ "1-3-2", "Temporary Rhythm", 7, 0x25c0000, 0x0000000, 1, members248, 92 },
-	{ "1-3-1", "Temporary Patch", 8, 0x2600000, 0x0000000, 1, members247, 9 },
-	{ "1-3-2", "Temporary Rhythm", 8, 0x2640000, 0x0000000, 1, members248, 92 },
-	{ "1-3-1", "Temporary Patch", 9, 0x2680000, 0x0000000, 1, members247, 9 },
-	{ "1-3-2", "Temporary Rhythm", 9, 0x26c0000, 0x0000000, 1, members248, 92 },
-	{ "1-3-1", "Temporary Patch", 10, 0x2700000, 0x0000000, 1, members247, 9 },
-	{ "1-3-2", "Temporary Rhythm", 10, 0x2740000, 0x0000000, 1, members248, 92 },
-	{ "1-3-1", "Temporary Patch", 11, 0x2780000, 0x0000000, 1, members247, 9 },
-	{ "1-3-2", "Temporary Rhythm", 11, 0x27c0000, 0x0000000, 1, members248, 92 },
-	{ "1-3-1", "Temporary Patch", 12, 0x2800000, 0x0000000, 1, members247, 9 },
-	{ "1-3-2", "Temporary Rhythm", 12, 0x2840000, 0x0000000, 1, members248, 92 },
-	{ "1-3-1", "Temporary Patch", 13, 0x2880000, 0x0000000, 1, members247, 9 },
-	{ "1-3-2", "Temporary Rhythm", 13, 0x28c0000, 0x0000000, 1, members248, 92 },
-	{ "1-3-1", "Temporary Patch", 14, 0x2900000, 0x0000000, 1, members247, 9 },
-	{ "1-3-2", "Temporary Rhythm", 14, 0x2940000, 0x0000000, 1, members248, 92 },
-	{ "1-3-1", "Temporary Patch", 15, 0x2980000, 0x0000000, 1, members247, 9 },
-	{ "1-3-2", "Temporary Rhythm", 15, 0x29c0000, 0x0000000, 1, members248, 92 },
-	{ "1-3-1", "Temporary Patch", 16, 0x3e00000, 0x0000000, 1, members247, 9 },
-	{ "1-3-2", "Temporary Rhythm", 16, 0x3e40000, 0x0000000, 1, members248, 92 },
-	{ "1-2", "User Performance", 0, 0x4000000, 0x0004000, 64, members246, 36 },
-	{ "1-3-1", "User Patch", 0, 0x6000000, 0x0004000, 128, members247, 9 },
-	{ "1-3-2", "User Rhythm", 0, 0x8000000, 0x0040000, 4, members248, 92 },
+static const Run runs252[] = {
+	{ "1-1", "System", 0, 0x0000000, 0x0000000, 1, members247, 17 },
+	{ "1-2", "Temporary Performance", 0, 0x2000000, 0x0000000, 1, members248, 36 },
+	{ "1-3-1", "Temporary Patch", 0, 0x2200000, 0x0000000, 1, members249, 9 },
+	{ "1-3-2", "Temporary Rhythm", 0, 0x2240000, 0x0000000, 1, members250, 92 },
+	{ "1-3-1", "Temporary Patch", 1, 0x2280000, 0x0000000, 1, members249, 9 },
+	{ "1-3-2", "Temporary Rhythm", 1, 0x22c0000, 0x0000000, 1, members250, 92 },
+	{ "1-3-1", "Temporary Patch", 2, 0x2300000, 0x0000000, 1, members249, 9 },
+	{ "1-3-2", "Temporary Rhythm", 2, 0x2340000, 0x0000000, 1, members250, 92 },
+	{ "1-3-1", "Temporary Patch", 3, 0x2380000, 0x0000000, 1, members249, 9 },
+	{ "1-3-2", "Temporary Rhythm", 3, 0x23c0000, 0x0000000, 1, members250, 92 },
+	{ "1-3-1", "Temporary Patch", 4, 0x2400000, 0x0000000, 1, members249, 9 },
+	{ "1-3-2", "Temporary Rhythm", 4, 0x2440000, 0x0000000, 1, members250, 92 },
+	{ "1-3-1", "Temporary Patch", 5, 0x2480000, 0x0000000, 1, members249, 9 },
+	{ "1-3-2", "Temporary Rhythm", 5, 0x24c0000, 0x0000000, 1, members250, 92 },
+	{ "1-3-1", "Temporary Patch", 6, 0x2500000, 0x0000000, 1, members249, 9 },
+	{ "1-3-2", "Temporary Rhythm", 6, 0x2540000, 0x0000000, 1, members250, 92 },
+	{ "1-3-1", "Temporary Patch", 7, 0x2580000, 0x0000000, 1, members249, 9 },
+	{ "1-3-2", "Temporary Rhythm", 7, 0x25c0000, 0x0000000, 1, members250, 92 },
+	{ "1-3-1", "Temporary Patch", 8, 0x2600000, 0x0000000, 1, members249, 9 },
+	{ "1-3-2", "Temporary Rhythm", 8, 0x2640000, 0x0000000, 1, members250, 92 },
+	{ "1-3-1", "Temporary Patch", 9, 0x2680000, 0x0000000, 1, members249, 9 },
+	{ "1-3-2", "Temporary Rhythm", 9, 0x26c0000, 0x0000000, 1, members250, 92 },
+	{ "1-3-1", "Temporary Patch", 10, 0x2700000, 0x0000000, 1, members249, 9 },
+	{ "1-3-2", "Temporary Rhythm", 10, 0x2740000, 0x0000000, 1, members250, 92 },
+	{ "1-3-1", "Temporary Patch", 11, 0x2780000, 0x0000000, 1, members249, 9 },
+	{ "1-3-2", "Temporary Rhythm", 11, 0x27c0000, 0x0000000, 1, members250, 92 },
+	{ "1-3-1", "Temporary Patch", 12, 0x2800000, 0x0000000, 1, members249, 9 },
+	{ "1-3-2", "Temporary Rhythm", 12, 0x2840000, 0x0000000, 1, members250, 92 },
+	{ "1-3-1", "Temporary Patch", 13, 0x2880000, 0x0000000, 1, members249, 9 },
+	{ "1-3-2", "Temporary Rhythm", 13, 0x28c0000, 0x0000000, 1, members250, 92 },
+	{ "1-3-1", "Temporary Patch", 14, 0x2900000, 0x0000000, 1, members249, 9 },
+	{ "1-3-2", "Temporary Rhythm", 14, 0x2940000, 0x0000000, 1, members250, 92 },
+	{ "1-3-1", "Temporary Patch", 15, 0x2980000, 0x0000000, 1, members249, 9 },
+	{ "1-3-2", "Temporary Rhythm", 15, 0x29c0000, 0x0000000, 1, members250, 92 },
+	{ "1-3-1", "Temporary Patch", 16, 0x3e00000, 0x0000000, 1, members249, 9 },
+	{ "1-3-2", "Temporary Rhythm", 16, 0x3e40000, 0x0000000, 1, members250, 92 },
+	{ "1-2", "User Performance", 0, 0x4000000, 0x0004000, 64, members248, 36 },
+	{ "1-3-1", "User Patch", 0, 0x6000000, 0x0004000, 128, members249, 9 },
+	{ "1-3-2", "User Rhythm", 0, 0x8000000, 0x0040000, 4, members250, 92 },
 };
 
-static const Param params251[] = {
+static const Param params253[] = {
 	{ 0, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 1, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 2, 1, 5, 0, 0, 0, 0, 0, 30 },
@@ -12808,7 +12872,7 @@ static const Param params251[] = {
 	{ 32, 1, 5, 0, 0, 0, 0, 0, 30 },
 };
 
-static const Param params252[] = {
+static const Param params254[] = {
 	{ 0, 4, 4, 0, 0, 0, 0, 0, 4096 },
 	{ 4, 1, 1, 0, 0, 0, 0, 0, 1 },
 	{ 5, 1, 5, 0, 0, 0, 0, 0, 31 },
@@ -12820,7 +12884,7 @@ static const Param params252[] = {
 	{ 11, 1, 4, 0, 0, 0, 0, 0, 12 },
 };
 
-static const Member members253[] = {
+static const Member members255[] = {
 	{ 0x0000000, 0, 0 },
 	{ 0x0000100, 1, 1 },
 	{ 0x0000800, 2, 2 },
@@ -12857,7 +12921,7 @@ static const Member members253[] = {
 	{ 0x0001780, 2, 33 },
 };
 
-static const Member members254[] = {
+static const Member members256[] = {
 	{ 0x0000000, 3, 0 },
 	{ 0x0000100, 4, 1 },
 	{ 0x0000200, 5, 2 },
@@ -12912,7 +12976,7 @@ static const Member members254[] = {
 	{ 0x0001f80, 8, 51 },
 };
 
-static const Member members255[] = {
+static const Member members257[] = {
 	{ 0x0000000, 9, 0 },
 	{ 0x0000100, 10, 1 },
 	{ 0x0000200, 11, 2 },
@@ -13012,7 +13076,7 @@ static const Member members255[] = {
 	{ 0x00022e0, 15, 96 },
 };
 
-static const Member members256[] = {
+static const Member members258[] = {
 	{ 0x0000000, 16, 0 },
 	{ 0x0000100, 17, 1 },
 	{ 0x0000200, 18, 2 },
@@ -13107,125 +13171,125 @@ static const Member members256[] = {
 	{ 0x0005f00, 20, 91 },
 };
 
-static const Block blocks257[] = {
-	{ "1-1-1", 30, params240, 26, 0, 0, 0, 0, 0, nullptr },
-	{ "1-1-2", 33, params251, 33, 0, 0, 0, 0, 0, nullptr },
-	{ "1-1-3", 12, params130, 12, 0, 0, 0, 0, 0, nullptr },
-	{ "1-2-1", 53, params241, 53, 0, 12, 1, 44, 0, nullptr },
+static const Block blocks259[] = {
+	{ "1-1-1", 30, params242, 26, 0, 0, 0, 0, 0, nullptr },
+	{ "1-1-2", 33, params253, 33, 0, 0, 0, 0, 0, nullptr },
+	{ "1-1-3", 12, params132, 12, 0, 0, 0, 0, 0, nullptr },
+	{ "1-2-1", 53, params243, 53, 0, 12, 1, 44, 0, nullptr },
 	{ "1-2-2", 145, params33, 49, 0, 0, 0, 78, 0, nullptr },
-	{ "1-2-3", 52, params242, 16, 0, 0, 0, 26, 0, nullptr },
-	{ "1-2-4", 83, params243, 23, 0, 0, 0, 42, 0, nullptr },
+	{ "1-2-3", 52, params244, 16, 0, 0, 0, 26, 0, nullptr },
+	{ "1-2-4", 83, params245, 23, 0, 0, 0, 42, 0, nullptr },
 	{ "1-2-5", 12, params8, 12, 0, 0, 0, 2, 0, nullptr },
-	{ "1-2-6", 33, params244, 32, 0, 0, 0, 22, 2, nullptr },
+	{ "1-2-6", 33, params246, 32, 0, 0, 0, 22, 2, nullptr },
 	{ "1-3-1-1", 79, params12, 78, 0, 12, 1, 56, 0, nullptr },
 	{ "1-3-1-2", 145, params33, 49, 0, 0, 0, 78, 0, nullptr },
-	{ "1-3-1-3", 52, params242, 16, 0, 0, 0, 26, 0, nullptr },
-	{ "1-3-1-4", 83, params243, 23, 0, 0, 0, 42, 0, nullptr },
+	{ "1-3-1-3", 52, params244, 16, 0, 0, 0, 26, 0, nullptr },
+	{ "1-3-1-4", 83, params245, 23, 0, 0, 0, 42, 0, nullptr },
 	{ "1-3-1-5", 41, params13, 41, 0, 0, 0, 32, 0, nullptr },
 	{ "1-3-1-6", 137, params14, 125, 0, 0, 0, 85, 0, nullptr },
-	{ "1-3-1-7", 12, params252, 9, 0, 0, 0, 0, 0, nullptr },
+	{ "1-3-1-7", 12, params254, 9, 0, 0, 0, 0, 0, nullptr },
 	{ "1-3-2-1", 18, params16, 17, 0, 12, 1, 14, 0, nullptr },
 	{ "1-3-2-2", 145, params33, 49, 0, 0, 0, 78, 0, nullptr },
-	{ "1-3-2-3", 52, params242, 16, 0, 0, 0, 26, 0, nullptr },
-	{ "1-3-2-4", 83, params243, 23, 0, 0, 0, 42, 0, nullptr },
+	{ "1-3-2-3", 52, params244, 16, 0, 0, 0, 26, 0, nullptr },
+	{ "1-3-2-4", 83, params245, 23, 0, 0, 0, 42, 0, nullptr },
 	{ "1-3-2-5", 193, params17, 157, 0, 12, 1, 121, 0, nullptr },
 };
 
-static const Run runs258[] = {
-	{ "1-1", "System", 0, 0x0000000, 0x0000000, 1, members253, 34 },
-	{ "1-2", "Temporary Performance", 0, 0x2000000, 0x0000000, 1, members254, 52 },
-	{ "1-3-1", "Temporary Patch", 0, 0x2200000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 0, 0x2240000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 1, 0x2280000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 1, 0x22c0000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 2, 0x2300000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 2, 0x2340000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 3, 0x2380000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 3, 0x23c0000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 4, 0x2400000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 4, 0x2440000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 5, 0x2480000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 5, 0x24c0000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 6, 0x2500000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 6, 0x2540000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 7, 0x2580000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 7, 0x25c0000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 8, 0x2600000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 8, 0x2640000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 9, 0x2680000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 9, 0x26c0000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 10, 0x2700000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 10, 0x2740000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 11, 0x2780000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 11, 0x27c0000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 12, 0x2800000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 12, 0x2840000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 13, 0x2880000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 13, 0x28c0000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 14, 0x2900000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 14, 0x2940000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 15, 0x2980000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 15, 0x29c0000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 16, 0x2a00000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 16, 0x2a40000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 17, 0x2a80000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 17, 0x2ac0000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 18, 0x2b00000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 18, 0x2b40000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 19, 0x2b80000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 19, 0x2bc0000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 20, 0x2c00000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 20, 0x2c40000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 21, 0x2c80000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 21, 0x2cc0000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 22, 0x2d00000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 22, 0x2d40000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 23, 0x2d80000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 23, 0x2dc0000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 24, 0x2e00000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 24, 0x2e40000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 25, 0x2e80000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 25, 0x2ec0000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 26, 0x2f00000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 26, 0x2f40000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 27, 0x2f80000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 27, 0x2fc0000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 28, 0x3000000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 28, 0x3040000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 29, 0x3080000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 29, 0x30c0000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 30, 0x3100000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 30, 0x3140000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 31, 0x3180000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 31, 0x31c0000, 0x0000000, 1, members256, 92 },
-	{ "1-3-1", "Temporary Patch", 32, 0x3e00000, 0x0000000, 1, members255, 97 },
-	{ "1-3-2", "Temporary Rhythm", 32, 0x3e40000, 0x0000000, 1, members256, 92 },
-	{ "1-2", "User Performance", 0, 0x4000000, 0x0004000, 64, members254, 52 },
-	{ "1-3-1", "User Patch", 0, 0x6000000, 0x0004000, 128, members255, 97 },
-	{ "1-3-2", "User Rhythm", 0, 0x8000000, 0x0040000, 4, members256, 92 },
+static const Run runs260[] = {
+	{ "1-1", "System", 0, 0x0000000, 0x0000000, 1, members255, 34 },
+	{ "1-2", "Temporary Performance", 0, 0x2000000, 0x0000000, 1, members256, 52 },
+	{ "1-3-1", "Temporary Patch", 0, 0x2200000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 0, 0x2240000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 1, 0x2280000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 1, 0x22c0000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 2, 0x2300000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 2, 0x2340000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 3, 0x2380000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 3, 0x23c0000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 4, 0x2400000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 4, 0x2440000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 5, 0x2480000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 5, 0x24c0000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 6, 0x2500000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 6, 0x2540000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 7, 0x2580000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 7, 0x25c0000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 8, 0x2600000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 8, 0x2640000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 9, 0x2680000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 9, 0x26c0000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 10, 0x2700000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 10, 0x2740000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 11, 0x2780000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 11, 0x27c0000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 12, 0x2800000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 12, 0x2840000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 13, 0x2880000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 13, 0x28c0000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 14, 0x2900000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 14, 0x2940000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 15, 0x2980000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 15, 0x29c0000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 16, 0x2a00000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 16, 0x2a40000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 17, 0x2a80000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 17, 0x2ac0000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 18, 0x2b00000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 18, 0x2b40000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 19, 0x2b80000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 19, 0x2bc0000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 20, 0x2c00000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 20, 0x2c40000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 21, 0x2c80000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 21, 0x2cc0000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 22, 0x2d00000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 22, 0x2d40000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 23, 0x2d80000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 23, 0x2dc0000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 24, 0x2e00000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 24, 0x2e40000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 25, 0x2e80000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 25, 0x2ec0000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 26, 0x2f00000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 26, 0x2f40000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 27, 0x2f80000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 27, 0x2fc0000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 28, 0x3000000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 28, 0x3040000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 29, 0x3080000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 29, 0x30c0000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 30, 0x3100000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 30, 0x3140000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 31, 0x3180000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 31, 0x31c0000, 0x0000000, 1, members258, 92 },
+	{ "1-3-1", "Temporary Patch", 32, 0x3e00000, 0x0000000, 1, members257, 97 },
+	{ "1-3-2", "Temporary Rhythm", 32, 0x3e40000, 0x0000000, 1, members258, 92 },
+	{ "1-2", "User Performance", 0, 0x4000000, 0x0004000, 64, members256, 52 },
+	{ "1-3-1", "User Patch", 0, 0x6000000, 0x0004000, 128, members257, 97 },
+	{ "1-3-2", "User Rhythm", 0, 0x8000000, 0x0040000, 4, members258, 92 },
 };
 
 static const Source maps[] = {
 	{ "fantom", "Fantom", { 0x00, 0x10 }, 2, 4, true, blocks25, 31, runs26, 74 },
 	{ "fantoms", "Fantom-S/S88", { 0x00, 0x6b }, 2, 4, false, blocks54, 28, runs55, 45 },
-	{ "fantomx", "Fantom-X6/X7/X8", { 0x00, 0x6b }, 2, 4, false, blocks74, 39, runs75, 56 },
-	{ "fantomxr", "Fantom-XR", { 0x00, 0x6b }, 2, 4, false, blocks92, 37, runs93, 54 },
-	{ "jd800", "JD-800", { 0x3d }, 1, 3, false, blocks109, 9, runs110, 8 },
-	{ "jd990", "JD-990", { 0x57 }, 1, 4, false, blocks127, 7, runs128, 12 },
-	{ "jv1080", "JV-1080", { 0x6a }, 1, 4, false, blocks140, 8, runs141, 12 },
-	{ "jv2080", "JV-2080", { 0x6a }, 1, 4, false, blocks148, 8, runs141, 12 },
-	{ "jv880", "JV-880", { 0x46 }, 1, 4, false, blocks163, 6, runs164, 11 },
-	{ "s330", "S-330", { 0x1e }, 1, 4, false, blocks171, 4, runs172, 4 },
-	{ "s550", "S-550", { 0x1e }, 1, 4, false, blocks176, 4, runs177, 4 },
-	{ "s750", "S-750", { 0x34 }, 1, 4, false, blocks184, 5, runs185, 5 },
-	{ "s760", "S-760", { 0x34 }, 1, 4, false, blocks195, 8, runs196, 8 },
-	{ "s770", "S-770", { 0x34 }, 1, 4, false, blocks184, 5, runs185, 5 },
-	{ "sd80", "SD-80", { 0x00, 0x48 }, 2, 4, false, blocks209, 20, runs210, 69 },
-	{ "sd90", "SD-90", { 0x00, 0x48 }, 2, 4, false, blocks225, 24, runs226, 68 },
-	{ "sp700", "SP-700", { 0x34 }, 1, 4, false, blocks230, 7, runs231, 7 },
-	{ "varios", "VariOS", { 0x00, 0x1d }, 2, 4, false, blocks238, 5, runs239, 4 },
-	{ "xv3080", "XV-3080", { 0x00, 0x10 }, 2, 4, true, blocks249, 19, runs250, 39 },
-	{ "xv5080", "XV-5080", { 0x00, 0x10 }, 2, 4, true, blocks257, 21, runs258, 71 },
+	{ "fantomx", "Fantom-X6/X7/X8", { 0x00, 0x6b }, 2, 4, false, blocks76, 41, runs77, 58 },
+	{ "fantomxr", "Fantom-XR", { 0x00, 0x6b }, 2, 4, false, blocks94, 39, runs95, 56 },
+	{ "jd800", "JD-800", { 0x3d }, 1, 3, false, blocks111, 9, runs112, 8 },
+	{ "jd990", "JD-990", { 0x57 }, 1, 4, false, blocks129, 7, runs130, 12 },
+	{ "jv1080", "JV-1080", { 0x6a }, 1, 4, false, blocks142, 8, runs143, 12 },
+	{ "jv2080", "JV-2080", { 0x6a }, 1, 4, false, blocks150, 8, runs143, 12 },
+	{ "jv880", "JV-880", { 0x46 }, 1, 4, false, blocks165, 6, runs166, 11 },
+	{ "s330", "S-330", { 0x1e }, 1, 4, false, blocks173, 4, runs174, 4 },
+	{ "s550", "S-550", { 0x1e }, 1, 4, false, blocks178, 4, runs179, 4 },
+	{ "s750", "S-750", { 0x34 }, 1, 4, false, blocks186, 5, runs187, 5 },
+	{ "s760", "S-760", { 0x34 }, 1, 4, false, blocks197, 8, runs198, 8 },
+	{ "s770", "S-770", { 0x34 }, 1, 4, false, blocks186, 5, runs187, 5 },
+	{ "sd80", "SD-80", { 0x00, 0x48 }, 2, 4, false, blocks211, 20, runs212, 69 },
+	{ "sd90", "SD-90", { 0x00, 0x48 }, 2, 4, false, blocks227, 24, runs228, 68 },
+	{ "sp700", "SP-700", { 0x34 }, 1, 4, false, blocks232, 7, runs233, 7 },
+	{ "varios", "VariOS", { 0x00, 0x1d }, 2, 4, false, blocks240, 5, runs241, 4 },
+	{ "xv3080", "XV-3080", { 0x00, 0x10 }, 2, 4, true, blocks251, 19, runs252, 39 },
+	{ "xv5080", "XV-5080", { 0x00, 0x10 }, 2, 4, true, blocks259, 21, runs260, 71 },
 };
 
 const Source *sources(size_t &count)

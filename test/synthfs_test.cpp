@@ -3982,6 +3982,8 @@ static void test_syx_fantom()
 // 108 two rows of 128 apart, its arpeggios, chords and rhythm groups beside them; no zones, one patch-mode part, the
 // keyboards' places reserved; the information and sample blocks; the user memory and the multisample banks; a user
 // patch as Data Sets and back
+static bool sent_and_read(const syfs::map::Map &m, const syfs::map::Area &a);
+
 static void test_map_fantomxr()
 {
 	namespace map = syfs::map;
@@ -3991,12 +3993,12 @@ static void test_map_fantomxr()
 	if (!xr)
 		return;
 	CHECK(xr->areas_of("Temporary Patch") == 17 && xr->areas_of("Temporary Rhythm") == 17 && xr->areas_of("Temporary Performance") == 1
-		&& xr->areas_of("Temporary Arpeggio") == 2 && xr->areas_of("Temporary Chord") == 2 && xr->areas_of("Temporary Rhythm Group") == 2
+		&& xr->areas_of("Temporary Rhythm Pattern") == 1 && xr->areas_of("Temporary Arpeggio") == 2 && xr->areas_of("Temporary Chord") == 2 && xr->areas_of("Temporary Rhythm Group") == 2
 		&& xr->areas_of("Setup") == 1 && xr->areas_of("System") == 1 && xr->areas_of("System Information") == 1
 		&& xr->areas_of("Sample Edit") == 1 && xr->areas_of("Sample") == 1);
 	CHECK(xr->areas_of("User Performance") == 64 && xr->areas_of("User Patch") == 256 && xr->areas_of("User Rhythm") == 32
 		&& xr->areas_of("User Chord") == 64 && xr->areas_of("User Arpeggio") == 128 && xr->areas_of("User Rhythm Group") == 32
-		&& xr->areas_of("User Multisample") == 128 && xr->areas_of("Card Multisample") == 128 && !xr->areas_of("User Rhythm Pattern"));
+		&& xr->areas_of("User Multisample") == 128 && xr->areas_of("Card Multisample") == 128 && xr->areas_of("User Rhythm Pattern") == 256);
 	const map::Area *drums = xr->area("Temporary Rhythm", 15), *patch = xr->area("Temporary Patch", 16);
 	const map::Area *perf = xr->area("Temporary Performance", 0), *arp = xr->area("Temporary Arpeggio", 1);
 	CHECK(drums && drums->addr == (0x14u << 21 | 0x70 << 14) && drums->count == 4 + 88 && patch && patch->addr == 0x1Fu << 21
@@ -4011,6 +4013,21 @@ static void test_map_fantomxr()
 		&& ur->count == 4 + 88 && uc && uc->addr == (0x50u << 21 | 0x7E << 7) && uc->count == 1 && ua
 		&& ua->addr == (0x51u << 21 | 0x7F << 14) && ua->count == 17 && ug && ug->addr == (0x58u << 21 | 0x1F << 7) && ug->count == 1
 		&& cm && cm->addr == (0x69u << 21 | 0x7E << 14) && cm->count == 1 + 128);
+	// the rhythm patterns: the temporary one's common and sixteen rows, the 256 user ones in two banks of 128
+	const map::Area *tp = xr->area("Temporary Rhythm Pattern", 0), *p1 = xr->area("User Rhythm Pattern", 0);
+	const map::Area *p128 = xr->area("User Rhythm Pattern", 127), *p129 = xr->area("User Rhythm Pattern", 128);
+	const map::Area *p256 = xr->area("User Rhythm Pattern", 255);
+	CHECK(tp && tp->addr == 0x1Eu << 21 && tp->count == 17 && p1 && p1->addr == 0x59u << 21 && p1->count == 17 && p128
+		&& p128->addr == (0x59u << 21 | 0x7F << 14) && p129 && p129->addr == 0x5Au << 21 && p256
+		&& p256->addr == (0x5Au << 21 | 0x7F << 14) && p256->count == 17 && !xr->area("User Rhythm Pattern", 256));
+	if (p256 && tp) {
+		const map::Entry *head = &xr->entries[p256->first], *row = &xr->entries[p256->first + 16];
+		const map::Block *rows = &xr->blocks[row->block];
+		CHECK(head->addr == p256->addr && xr->blocks[head->block].size == 18 && xr->blocks[head->block].name_at == 2
+			&& xr->blocks[head->block].name_size == 16 && row->addr == (0x5Au << 21 | 0x7F << 14 | 0x1F << 7) && rows->size == 66
+			&& !xr->entry_of(row->addr + 66) && xr->entry_of(row->addr + 65) == row && !xr->entry_of(0x5Au << 21 | 0x7F << 14 | 0x20 << 7)
+			&& sent_and_read(*xr, *tp) && sent_and_read(*xr, *p256));
+	}
 	if (!drums || !patch || !perf || !ul || !cm)
 		return;
 	const map::Entry *key = &xr->entries[drums->first + drums->count - 1], *mfx3 = &xr->entries[perf->first + 5];
@@ -4019,7 +4036,7 @@ static void test_map_fantomxr()
 	// the system's external input, 86 units at 02 00 03 00; no block at the temporary rhythm pattern's 1E 00 00 00
 	const map::Entry *ext = xr->entry_of(0x02u << 21 | 3 << 7);
 	CHECK(ext && ext->addr == (0x02u << 21 | 3 << 7) && xr->blocks[ext->block].size == 86 && xr->entry_of(ext->addr + 85) == ext
-		&& !xr->entry_of(ext->addr + 86) && !xr->entry_of(0x1Eu << 21));
+		&& !xr->entry_of(ext->addr + 86) && xr->entry_of(0x1Eu << 21));
 	// the information block, PC mode at 7F 00; the sample edit's wave reader and the sample's parts; a multisample's
 	// name and its last key's wave
 	const map::Entry *info = xr->entry_of(0x0Fu << 21 | 0x7F << 7);
@@ -4035,7 +4052,7 @@ static void test_map_fantomxr()
 	const map::Block *arpeggio = xr->block("xr-arpeggio-common"), *setup = xr->block("xr-setup"), *chorus = xr->block("xr-patch-common-chorus");
 	const map::Block *sample = xr->block("xr-sample-common"), *information = xr->block("xr-system-information");
 	CHECK(common && common->size == 79 && common->name_size == 12 && !common->name_at && tone && tone->size == 154 && !tone->name_size
-		&& chord && chord->size == 144 && chord->name_at == 128 && chord->name_size == 12 && arpeggio && arpeggio->name_at == 2
+		&& chord && chord->size == 144 && chord->name_at == 128 && chord->name_size == 12 && arpeggio && arpeggio->name_at == 2 && arpeggio->name_size == 16
 		&& setup && setup->size == 52 && chorus && chorus->size == 84 && sample && sample->size == 36 && sample->name_size == 16
 		&& information && !information->name_size);
 	const map::Param *step = nullptr, *style = nullptr, *reserve = nullptr, *start = nullptr, *pc = nullptr;
@@ -4154,12 +4171,12 @@ static void test_map_fantomx()
 	if (!fx)
 		return;
 	CHECK(fx->areas_of("Temporary Patch") == 18 && fx->areas_of("Temporary Rhythm") == 18 && fx->areas_of("Temporary Performance") == 1
-		&& fx->areas_of("Temporary Arpeggio") == 2 && fx->areas_of("Temporary Chord") == 2 && fx->areas_of("Temporary Rhythm Group") == 2
+		&& fx->areas_of("Temporary Rhythm Pattern") == 1 && fx->areas_of("Temporary Arpeggio") == 2 && fx->areas_of("Temporary Chord") == 2 && fx->areas_of("Temporary Rhythm Group") == 2
 		&& fx->areas_of("Setup") == 1 && fx->areas_of("System") == 1 && fx->areas_of("System Information") == 1
 		&& fx->areas_of("Sample Edit") == 1 && fx->areas_of("Sample") == 1);
 	CHECK(fx->areas_of("User Performance") == 64 && fx->areas_of("User Patch") == 256 && fx->areas_of("User Rhythm") == 32
 		&& fx->areas_of("User Chord") == 64 && fx->areas_of("User Arpeggio") == 128 && fx->areas_of("User Rhythm Group") == 32
-		&& fx->areas_of("User Multisample") == 128 && fx->areas_of("Card Multisample") == 128 && !fx->areas_of("User Rhythm Pattern"));
+		&& fx->areas_of("User Multisample") == 128 && fx->areas_of("Card Multisample") == 128 && fx->areas_of("User Rhythm Pattern") == 256);
 	const map::Area *perf = fx->area("Temporary Performance", 0), *pad = fx->area("Temporary Patch", 17);
 	const map::Area *pad_rhythm = fx->area("Temporary Rhythm", 17), *sys = fx->area("System", 0);
 	const map::Area *up = fx->area("User Performance", 63), *ul = fx->area("User Patch", 255), *ur = fx->area("User Rhythm", 31);
@@ -4192,6 +4209,10 @@ static void test_map_fantomx()
 	CHECK(mode && mode->max == 5 && transpose && transpose->bits == 4 && transpose->min == 59 && transpose->max == 70 && beam
 		&& beam->max == 3 && range && range->max == 127 && pad_mode && pad_mode->max == 2 && zone_number && zone_number->max == 15
 		&& velocity && velocity->max == 127);
+	const map::Area *tp = fx->area("Temporary Rhythm Pattern", 0), *p256 = fx->area("User Rhythm Pattern", 255);
+	CHECK(tp && tp->addr == 0x1Eu << 21 && tp->count == 17 && p256 && p256->addr == (0x5Au << 21 | 0x7F << 14) && p256->count == 17
+		&& !fx->area("User Rhythm Pattern", 256) && fx->blocks[fx->entries[p256->first + 16].block].size == 66
+		&& sent_and_read(*fx, *tp) && sent_and_read(*fx, *p256));
 	CHECK(sent_and_read(*fx, *up) && sent_and_read(*fx, *pad_rhythm) && sent_and_read(*fx, *sys));
 }
 

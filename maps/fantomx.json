@@ -232,6 +232,16 @@
     {
      "addr": [
       30,
+      0,
+      0,
+      0
+     ],
+     "name": "Temporary Rhythm Pattern",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      30,
       1,
       0,
       0
@@ -6068,6 +6078,2566 @@
      ],
      "name": "User Rhythm Group (32)",
      "block": "fx-rhythm-group"
+    },
+    {
+     "addr": [
+      89,
+      0,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (001)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      1,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (002)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      2,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (003)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      3,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (004)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      4,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (005)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      5,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (006)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      6,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (007)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      7,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (008)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      8,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (009)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      9,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (010)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      10,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (011)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      11,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (012)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      12,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (013)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      13,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (014)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      14,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (015)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      15,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (016)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      16,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (017)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      17,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (018)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      18,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (019)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      19,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (020)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      20,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (021)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      21,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (022)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      22,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (023)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      23,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (024)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      24,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (025)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      25,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (026)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      26,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (027)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      27,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (028)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      28,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (029)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      29,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (030)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      30,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (031)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      31,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (032)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      32,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (033)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      33,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (034)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      34,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (035)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      35,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (036)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      36,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (037)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      37,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (038)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      38,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (039)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      39,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (040)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      40,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (041)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      41,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (042)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      42,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (043)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      43,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (044)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      44,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (045)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      45,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (046)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      46,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (047)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      47,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (048)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      48,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (049)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      49,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (050)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      50,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (051)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      51,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (052)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      52,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (053)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      53,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (054)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      54,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (055)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      55,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (056)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      56,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (057)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      57,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (058)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      58,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (059)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      59,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (060)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      60,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (061)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      61,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (062)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      62,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (063)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      63,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (064)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      64,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (065)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      65,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (066)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      66,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (067)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      67,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (068)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      68,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (069)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      69,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (070)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      70,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (071)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      71,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (072)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      72,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (073)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      73,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (074)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      74,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (075)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      75,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (076)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      76,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (077)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      77,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (078)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      78,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (079)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      79,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (080)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      80,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (081)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      81,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (082)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      82,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (083)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      83,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (084)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      84,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (085)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      85,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (086)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      86,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (087)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      87,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (088)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      88,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (089)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      89,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (090)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      90,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (091)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      91,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (092)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      92,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (093)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      93,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (094)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      94,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (095)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      95,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (096)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      96,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (097)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      97,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (098)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      98,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (099)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      99,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (100)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      100,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (101)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      101,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (102)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      102,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (103)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      103,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (104)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      104,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (105)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      105,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (106)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      106,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (107)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      107,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (108)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      108,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (109)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      109,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (110)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      110,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (111)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      111,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (112)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      112,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (113)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      113,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (114)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      114,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (115)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      115,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (116)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      116,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (117)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      117,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (118)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      118,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (119)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      119,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (120)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      120,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (121)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      121,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (122)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      122,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (123)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      123,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (124)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      124,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (125)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      125,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (126)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      126,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (127)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      89,
+      127,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (128)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      0,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (129)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      1,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (130)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      2,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (131)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      3,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (132)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      4,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (133)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      5,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (134)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      6,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (135)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      7,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (136)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      8,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (137)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      9,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (138)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      10,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (139)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      11,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (140)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      12,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (141)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      13,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (142)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      14,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (143)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      15,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (144)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      16,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (145)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      17,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (146)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      18,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (147)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      19,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (148)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      20,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (149)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      21,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (150)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      22,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (151)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      23,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (152)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      24,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (153)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      25,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (154)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      26,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (155)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      27,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (156)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      28,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (157)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      29,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (158)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      30,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (159)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      31,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (160)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      32,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (161)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      33,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (162)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      34,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (163)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      35,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (164)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      36,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (165)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      37,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (166)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      38,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (167)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      39,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (168)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      40,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (169)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      41,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (170)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      42,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (171)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      43,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (172)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      44,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (173)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      45,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (174)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      46,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (175)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      47,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (176)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      48,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (177)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      49,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (178)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      50,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (179)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      51,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (180)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      52,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (181)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      53,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (182)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      54,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (183)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      55,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (184)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      56,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (185)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      57,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (186)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      58,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (187)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      59,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (188)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      60,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (189)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      61,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (190)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      62,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (191)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      63,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (192)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      64,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (193)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      65,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (194)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      66,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (195)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      67,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (196)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      68,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (197)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      69,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (198)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      70,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (199)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      71,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (200)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      72,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (201)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      73,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (202)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      74,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (203)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      75,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (204)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      76,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (205)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      77,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (206)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      78,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (207)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      79,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (208)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      80,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (209)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      81,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (210)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      82,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (211)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      83,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (212)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      84,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (213)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      85,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (214)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      86,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (215)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      87,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (216)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      88,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (217)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      89,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (218)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      90,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (219)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      91,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (220)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      92,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (221)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      93,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (222)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      94,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (223)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      95,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (224)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      96,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (225)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      97,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (226)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      98,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (227)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      99,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (228)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      100,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (229)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      101,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (230)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      102,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (231)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      103,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (232)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      104,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (233)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      105,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (234)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      106,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (235)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      107,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (236)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      108,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (237)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      109,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (238)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      110,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (239)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      111,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (240)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      112,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (241)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      113,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (242)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      114,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (243)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      115,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (244)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      116,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (245)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      117,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (246)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      118,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (247)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      119,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (248)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      120,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (249)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      121,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (250)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      122,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (251)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      123,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (252)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      124,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (253)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      125,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (254)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      126,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (255)",
+     "block": "fx-rhythm-pattern"
+    },
+    {
+     "addr": [
+      90,
+      127,
+      0,
+      0
+     ],
+     "name": "User Rhythm Pattern (256)",
+     "block": "fx-rhythm-pattern"
     },
     {
      "addr": [
@@ -26021,6 +28591,609 @@
      "max": 16384
     }
    ]
+  },
+  "fx-rhythm-pattern": {
+   "name": "Rhythm Pattern",
+   "entries": [
+    {
+     "addr": [
+      0,
+      0,
+      0
+     ],
+     "name": "Rhythm Pattern Common",
+     "block": "fx-rhythm-pattern-common"
+    },
+    {
+     "addr": [
+      0,
+      16,
+      0
+     ],
+     "name": "Rhythm Pattern Row 1",
+     "block": "fx-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      17,
+      0
+     ],
+     "name": "Rhythm Pattern Row 2",
+     "block": "fx-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      18,
+      0
+     ],
+     "name": "Rhythm Pattern Row 3",
+     "block": "fx-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      19,
+      0
+     ],
+     "name": "Rhythm Pattern Row 4",
+     "block": "fx-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      20,
+      0
+     ],
+     "name": "Rhythm Pattern Row 5",
+     "block": "fx-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      21,
+      0
+     ],
+     "name": "Rhythm Pattern Row 6",
+     "block": "fx-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      22,
+      0
+     ],
+     "name": "Rhythm Pattern Row 7",
+     "block": "fx-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      23,
+      0
+     ],
+     "name": "Rhythm Pattern Row 8",
+     "block": "fx-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      24,
+      0
+     ],
+     "name": "Rhythm Pattern Row 9",
+     "block": "fx-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      25,
+      0
+     ],
+     "name": "Rhythm Pattern Row 10",
+     "block": "fx-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      26,
+      0
+     ],
+     "name": "Rhythm Pattern Row 11",
+     "block": "fx-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      27,
+      0
+     ],
+     "name": "Rhythm Pattern Row 12",
+     "block": "fx-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      28,
+      0
+     ],
+     "name": "Rhythm Pattern Row 13",
+     "block": "fx-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      29,
+      0
+     ],
+     "name": "Rhythm Pattern Row 14",
+     "block": "fx-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      30,
+      0
+     ],
+     "name": "Rhythm Pattern Row 15",
+     "block": "fx-rhythm-pattern-row"
+    },
+    {
+     "addr": [
+      0,
+      31,
+      0
+     ],
+     "name": "Rhythm Pattern Row 16",
+     "block": "fx-rhythm-pattern-row"
+    }
+   ]
+  },
+  "fx-rhythm-pattern-common": {
+   "name": "Rhythm Pattern Common",
+   "params": [
+    {
+     "offset": 0,
+     "size": 2,
+     "bits": 4,
+     "name": "End Step",
+     "min": 1,
+     "max": 32
+    },
+    {
+     "offset": 2,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 1",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 3,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 2",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 4,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 3",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 5,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 4",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 6,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 5",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 7,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 6",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 8,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 7",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 9,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 8",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 10,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 9",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 11,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 10",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 12,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 11",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 13,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 12",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 14,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 13",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 15,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 14",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 16,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 15",
+     "min": 32,
+     "max": 127
+    },
+    {
+     "offset": 17,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Pattern Name 16",
+     "min": 32,
+     "max": 127
+    }
+   ],
+   "size": 18
+  },
+  "fx-rhythm-pattern-row": {
+   "name": "Rhythm Pattern Row",
+   "params": [
+    {
+     "offset": 0,
+     "size": 2,
+     "bits": 4,
+     "name": "Note",
+     "min": 0,
+     "max": 128,
+     "display": "0 - 127, 128 = unused"
+    },
+    {
+     "offset": 2,
+     "size": 2,
+     "bits": 4,
+     "name": "Step1 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 4,
+     "size": 2,
+     "bits": 4,
+     "name": "Step2 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 6,
+     "size": 2,
+     "bits": 4,
+     "name": "Step3 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 8,
+     "size": 2,
+     "bits": 4,
+     "name": "Step4 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 10,
+     "size": 2,
+     "bits": 4,
+     "name": "Step5 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 12,
+     "size": 2,
+     "bits": 4,
+     "name": "Step6 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 14,
+     "size": 2,
+     "bits": 4,
+     "name": "Step7 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 16,
+     "size": 2,
+     "bits": 4,
+     "name": "Step8 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 18,
+     "size": 2,
+     "bits": 4,
+     "name": "Step9 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 20,
+     "size": 2,
+     "bits": 4,
+     "name": "Step10 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 22,
+     "size": 2,
+     "bits": 4,
+     "name": "Step11 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 24,
+     "size": 2,
+     "bits": 4,
+     "name": "Step12 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 26,
+     "size": 2,
+     "bits": 4,
+     "name": "Step13 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 28,
+     "size": 2,
+     "bits": 4,
+     "name": "Step14 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 30,
+     "size": 2,
+     "bits": 4,
+     "name": "Step15 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 32,
+     "size": 2,
+     "bits": 4,
+     "name": "Step16 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 34,
+     "size": 2,
+     "bits": 4,
+     "name": "Step17 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 36,
+     "size": 2,
+     "bits": 4,
+     "name": "Step18 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 38,
+     "size": 2,
+     "bits": 4,
+     "name": "Step19 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 40,
+     "size": 2,
+     "bits": 4,
+     "name": "Step20 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 42,
+     "size": 2,
+     "bits": 4,
+     "name": "Step21 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 44,
+     "size": 2,
+     "bits": 4,
+     "name": "Step22 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 46,
+     "size": 2,
+     "bits": 4,
+     "name": "Step23 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 48,
+     "size": 2,
+     "bits": 4,
+     "name": "Step24 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 50,
+     "size": 2,
+     "bits": 4,
+     "name": "Step25 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 52,
+     "size": 2,
+     "bits": 4,
+     "name": "Step26 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 54,
+     "size": 2,
+     "bits": 4,
+     "name": "Step27 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 56,
+     "size": 2,
+     "bits": 4,
+     "name": "Step28 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 58,
+     "size": 2,
+     "bits": 4,
+     "name": "Step29 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 60,
+     "size": 2,
+     "bits": 4,
+     "name": "Step30 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 62,
+     "size": 2,
+     "bits": 4,
+     "name": "Step31 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    },
+    {
+     "offset": 64,
+     "size": 2,
+     "bits": 4,
+     "name": "Step32 Velocity",
+     "min": 0,
+     "max": 127,
+     "display": "OFF, 1 - 127"
+    }
+   ],
+   "size": 66
   }
  }
 }
