@@ -296,17 +296,7 @@
       0,
       0
      ],
-     "name": "Temporary Patch/Rhythm (Patch Mode Part 1)",
-     "block": "xr-temporary-patch-rhythm"
-    },
-    {
-     "addr": [
-      31,
-      32,
-      0,
-      0
-     ],
-     "name": "Temporary Patch/Rhythm (Patch Mode Part 2)",
+     "name": "Temporary Patch/Rhythm (Patch Mode)",
      "block": "xr-temporary-patch-rhythm"
     },
     {
@@ -9034,150 +9024,6 @@
     {
      "addr": [
       0,
-      80,
-      0
-     ],
-     "name": "Performance Zone (Channel 1)",
-     "block": "xr-performance-zone"
-    },
-    {
-     "addr": [
-      0,
-      81,
-      0
-     ],
-     "name": "Performance Zone (Channel 2)",
-     "block": "xr-performance-zone"
-    },
-    {
-     "addr": [
-      0,
-      82,
-      0
-     ],
-     "name": "Performance Zone (Channel 3)",
-     "block": "xr-performance-zone"
-    },
-    {
-     "addr": [
-      0,
-      83,
-      0
-     ],
-     "name": "Performance Zone (Channel 4)",
-     "block": "xr-performance-zone"
-    },
-    {
-     "addr": [
-      0,
-      84,
-      0
-     ],
-     "name": "Performance Zone (Channel 5)",
-     "block": "xr-performance-zone"
-    },
-    {
-     "addr": [
-      0,
-      85,
-      0
-     ],
-     "name": "Performance Zone (Channel 6)",
-     "block": "xr-performance-zone"
-    },
-    {
-     "addr": [
-      0,
-      86,
-      0
-     ],
-     "name": "Performance Zone (Channel 7)",
-     "block": "xr-performance-zone"
-    },
-    {
-     "addr": [
-      0,
-      87,
-      0
-     ],
-     "name": "Performance Zone (Channel 8)",
-     "block": "xr-performance-zone"
-    },
-    {
-     "addr": [
-      0,
-      88,
-      0
-     ],
-     "name": "Performance Zone (Channel 9)",
-     "block": "xr-performance-zone"
-    },
-    {
-     "addr": [
-      0,
-      89,
-      0
-     ],
-     "name": "Performance Zone (Channel 10)",
-     "block": "xr-performance-zone"
-    },
-    {
-     "addr": [
-      0,
-      90,
-      0
-     ],
-     "name": "Performance Zone (Channel 11)",
-     "block": "xr-performance-zone"
-    },
-    {
-     "addr": [
-      0,
-      91,
-      0
-     ],
-     "name": "Performance Zone (Channel 12)",
-     "block": "xr-performance-zone"
-    },
-    {
-     "addr": [
-      0,
-      92,
-      0
-     ],
-     "name": "Performance Zone (Channel 13)",
-     "block": "xr-performance-zone"
-    },
-    {
-     "addr": [
-      0,
-      93,
-      0
-     ],
-     "name": "Performance Zone (Channel 14)",
-     "block": "xr-performance-zone"
-    },
-    {
-     "addr": [
-      0,
-      94,
-      0
-     ],
-     "name": "Performance Zone (Channel 15)",
-     "block": "xr-performance-zone"
-    },
-    {
-     "addr": [
-      0,
-      95,
-      0
-     ],
-     "name": "Performance Zone (Channel 16)",
-     "block": "xr-performance-zone"
-    },
-    {
-     "addr": [
-      0,
       96,
       0
      ],
@@ -11603,25 +11449,22 @@
      "offset": 7,
      "size": 1,
      "bits": 7,
-     "name": "Pad Patch Bank Select MSB (CC# 0)",
-     "min": 0,
-     "max": 127
+     "name": "(reserved 0x07)",
+     "ignored": true
     },
     {
      "offset": 8,
      "size": 1,
      "bits": 7,
-     "name": "Pad Patch Bank Select LSB (CC# 32)",
-     "min": 0,
-     "max": 127
+     "name": "(reserved 0x08)",
+     "ignored": true
     },
     {
      "offset": 9,
      "size": 1,
      "bits": 7,
-     "name": "Pad Patch Program Number (PC)",
-     "min": 0,
-     "max": 127
+     "name": "(reserved 0x09)",
+     "ignored": true
     },
     {
      "offset": 10,
@@ -11681,37 +11524,29 @@
      "offset": 16,
      "size": 1,
      "bits": 1,
-     "name": "Patch Mode Chorus Source",
-     "min": 0,
-     "max": 1,
-     "display": "KBD, PAD"
+     "name": "(reserved 0x10)",
+     "ignored": true
     },
     {
      "offset": 17,
      "size": 1,
      "bits": 1,
-     "name": "Patch Mode Reverb Source",
-     "min": 0,
-     "max": 1,
-     "display": "KBD, PAD"
+     "name": "(reserved 0x11)",
+     "ignored": true
     },
     {
      "offset": 18,
      "size": 1,
      "bits": 4,
-     "name": "Transpose Value",
-     "min": 59,
-     "max": 70,
-     "display": "-5 - +6"
+     "name": "(reserved 0x12)",
+     "ignored": true
     },
     {
      "offset": 19,
      "size": 1,
      "bits": 3,
-     "name": "Octave Shift",
-     "min": 61,
-     "max": 67,
-     "display": "-3 - +3"
+     "name": "(reserved 0x13)",
+     "ignored": true
     },
     {
      "offset": 20,
@@ -12054,10 +11889,8 @@
      "offset": 11,
      "size": 1,
      "bits": 4,
-     "name": "Pad Patch Rx/Tx Channel",
-     "min": 0,
-     "max": 15,
-     "display": "1 - 16"
+     "name": "(reserved 0x0b)",
+     "ignored": true
     },
     {
      "offset": 12,
@@ -14508,208 +14341,6 @@
     }
    ],
    "size": 49
-  },
-  "xr-performance-zone": {
-   "name": "Performance Zone",
-   "size": 27,
-   "params": [
-    {
-     "offset": 0,
-     "size": 1,
-     "bits": 5,
-     "name": "(reserved 0x00)",
-     "ignored": true
-    },
-    {
-     "offset": 1,
-     "size": 1,
-     "bits": 1,
-     "name": "Zone Switch",
-     "min": 0,
-     "max": 1,
-     "display": "OFF, ON"
-    },
-    {
-     "offset": 2,
-     "size": 1,
-     "bits": 1,
-     "name": "(reserved 0x02)",
-     "ignored": true
-    },
-    {
-     "offset": 3,
-     "size": 2,
-     "bits": 4,
-     "name": "External Bank Select MSB (CC# 0)",
-     "min": 0,
-     "max": 128,
-     "display": "0 - 127, NO-SEND"
-    },
-    {
-     "offset": 5,
-     "size": 1,
-     "bits": 7,
-     "name": "External Bank Select LSB (CC# 32)",
-     "min": 0,
-     "max": 127
-    },
-    {
-     "offset": 6,
-     "size": 2,
-     "bits": 4,
-     "name": "External Program Number (PC)",
-     "min": 0,
-     "max": 128,
-     "display": "0 - 127, NO-SEND"
-    },
-    {
-     "offset": 8,
-     "size": 2,
-     "bits": 4,
-     "name": "External Level (CC# 7)",
-     "min": 0,
-     "max": 128,
-     "display": "0 - 127, NO-SEND"
-    },
-    {
-     "offset": 10,
-     "size": 2,
-     "bits": 4,
-     "name": "External Pan (CC# 10)",
-     "min": 0,
-     "max": 128,
-     "display": "L64 - 63R, NO-SEND"
-    },
-    {
-     "offset": 12,
-     "size": 1,
-     "bits": 7,
-     "name": "Keyboard Range Lower",
-     "min": 0,
-     "max": 127,
-     "display": "C-1 - UPPER"
-    },
-    {
-     "offset": 13,
-     "size": 1,
-     "bits": 7,
-     "name": "Keyboard Range Upper",
-     "min": 0,
-     "max": 127,
-     "display": "LOWER - G9"
-    },
-    {
-     "offset": 14,
-     "size": 1,
-     "bits": 1,
-     "name": "Control Bender",
-     "min": 0,
-     "max": 1,
-     "display": "OFF, ON"
-    },
-    {
-     "offset": 15,
-     "size": 1,
-     "bits": 1,
-     "name": "Control Aftertouch",
-     "min": 0,
-     "max": 1,
-     "display": "OFF, ON"
-    },
-    {
-     "offset": 16,
-     "size": 1,
-     "bits": 1,
-     "name": "Control Modulation",
-     "min": 0,
-     "max": 1,
-     "display": "OFF, ON"
-    },
-    {
-     "offset": 17,
-     "size": 1,
-     "bits": 1,
-     "name": "Control Hold Pedal",
-     "min": 0,
-     "max": 1,
-     "display": "OFF, ON"
-    },
-    {
-     "offset": 18,
-     "size": 1,
-     "bits": 1,
-     "name": "Control Pedal",
-     "min": 0,
-     "max": 1,
-     "display": "OFF, ON"
-    },
-    {
-     "offset": 19,
-     "size": 1,
-     "bits": 1,
-     "name": "(reserved 0x13)",
-     "ignored": true
-    },
-    {
-     "offset": 20,
-     "size": 1,
-     "bits": 1,
-     "name": "Control D Beam",
-     "min": 0,
-     "max": 1,
-     "display": "OFF, ON"
-    },
-    {
-     "offset": 21,
-     "size": 1,
-     "bits": 1,
-     "name": "Control Knob 1",
-     "min": 0,
-     "max": 1,
-     "display": "OFF, ON"
-    },
-    {
-     "offset": 22,
-     "size": 1,
-     "bits": 1,
-     "name": "Control Knob 2",
-     "min": 0,
-     "max": 1,
-     "display": "OFF, ON"
-    },
-    {
-     "offset": 23,
-     "size": 1,
-     "bits": 1,
-     "name": "Control Knob 3",
-     "min": 0,
-     "max": 1,
-     "display": "OFF, ON"
-    },
-    {
-     "offset": 24,
-     "size": 1,
-     "bits": 1,
-     "name": "Control Knob 4",
-     "min": 0,
-     "max": 1,
-     "display": "OFF, ON"
-    },
-    {
-     "offset": 25,
-     "size": 1,
-     "bits": 1,
-     "name": "(reserved 0x19)",
-     "ignored": true
-    },
-    {
-     "offset": 26,
-     "size": 1,
-     "bits": 1,
-     "name": "(reserved 0x1a)",
-     "ignored": true
-    }
-   ]
   },
   "xr-performance-controller": {
    "name": "Performance Controller",
