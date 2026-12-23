@@ -31,6 +31,36 @@
     },
     {
      "addr": [
+      15,
+      0,
+      0,
+      0
+     ],
+     "name": "System Information",
+     "block": "xr-system-information"
+    },
+    {
+     "addr": [
+      15,
+      1,
+      0,
+      0
+     ],
+     "name": "Sample Edit",
+     "block": "xr-sample-edit"
+    },
+    {
+     "addr": [
+      15,
+      2,
+      0,
+      0
+     ],
+     "name": "Sample",
+     "block": "xr-sample"
+    },
+    {
+     "addr": [
       16,
       0,
       0,
@@ -266,8 +296,8338 @@
       0,
       0
      ],
-     "name": "Temporary Patch/Rhythm (Patch Mode)",
+     "name": "Temporary Patch/Rhythm (Patch Mode Part 1)",
      "block": "xr-temporary-patch-rhythm"
+    },
+    {
+     "addr": [
+      31,
+      32,
+      0,
+      0
+     ],
+     "name": "Temporary Patch/Rhythm (Patch Mode Part 2)",
+     "block": "xr-temporary-patch-rhythm"
+    },
+    {
+     "addr": [
+      32,
+      0,
+      0,
+      0
+     ],
+     "name": "User Performance (01)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      1,
+      0,
+      0
+     ],
+     "name": "User Performance (02)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      2,
+      0,
+      0
+     ],
+     "name": "User Performance (03)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      3,
+      0,
+      0
+     ],
+     "name": "User Performance (04)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      4,
+      0,
+      0
+     ],
+     "name": "User Performance (05)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      5,
+      0,
+      0
+     ],
+     "name": "User Performance (06)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      6,
+      0,
+      0
+     ],
+     "name": "User Performance (07)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      7,
+      0,
+      0
+     ],
+     "name": "User Performance (08)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      8,
+      0,
+      0
+     ],
+     "name": "User Performance (09)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      9,
+      0,
+      0
+     ],
+     "name": "User Performance (10)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      10,
+      0,
+      0
+     ],
+     "name": "User Performance (11)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      11,
+      0,
+      0
+     ],
+     "name": "User Performance (12)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      12,
+      0,
+      0
+     ],
+     "name": "User Performance (13)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      13,
+      0,
+      0
+     ],
+     "name": "User Performance (14)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      14,
+      0,
+      0
+     ],
+     "name": "User Performance (15)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      15,
+      0,
+      0
+     ],
+     "name": "User Performance (16)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      16,
+      0,
+      0
+     ],
+     "name": "User Performance (17)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      17,
+      0,
+      0
+     ],
+     "name": "User Performance (18)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      18,
+      0,
+      0
+     ],
+     "name": "User Performance (19)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      19,
+      0,
+      0
+     ],
+     "name": "User Performance (20)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      20,
+      0,
+      0
+     ],
+     "name": "User Performance (21)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      21,
+      0,
+      0
+     ],
+     "name": "User Performance (22)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      22,
+      0,
+      0
+     ],
+     "name": "User Performance (23)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      23,
+      0,
+      0
+     ],
+     "name": "User Performance (24)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      24,
+      0,
+      0
+     ],
+     "name": "User Performance (25)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      25,
+      0,
+      0
+     ],
+     "name": "User Performance (26)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      26,
+      0,
+      0
+     ],
+     "name": "User Performance (27)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      27,
+      0,
+      0
+     ],
+     "name": "User Performance (28)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      28,
+      0,
+      0
+     ],
+     "name": "User Performance (29)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      29,
+      0,
+      0
+     ],
+     "name": "User Performance (30)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      30,
+      0,
+      0
+     ],
+     "name": "User Performance (31)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      31,
+      0,
+      0
+     ],
+     "name": "User Performance (32)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      32,
+      0,
+      0
+     ],
+     "name": "User Performance (33)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      33,
+      0,
+      0
+     ],
+     "name": "User Performance (34)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      34,
+      0,
+      0
+     ],
+     "name": "User Performance (35)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      35,
+      0,
+      0
+     ],
+     "name": "User Performance (36)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      36,
+      0,
+      0
+     ],
+     "name": "User Performance (37)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      37,
+      0,
+      0
+     ],
+     "name": "User Performance (38)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      38,
+      0,
+      0
+     ],
+     "name": "User Performance (39)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      39,
+      0,
+      0
+     ],
+     "name": "User Performance (40)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      40,
+      0,
+      0
+     ],
+     "name": "User Performance (41)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      41,
+      0,
+      0
+     ],
+     "name": "User Performance (42)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      42,
+      0,
+      0
+     ],
+     "name": "User Performance (43)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      43,
+      0,
+      0
+     ],
+     "name": "User Performance (44)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      44,
+      0,
+      0
+     ],
+     "name": "User Performance (45)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      45,
+      0,
+      0
+     ],
+     "name": "User Performance (46)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      46,
+      0,
+      0
+     ],
+     "name": "User Performance (47)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      47,
+      0,
+      0
+     ],
+     "name": "User Performance (48)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      48,
+      0,
+      0
+     ],
+     "name": "User Performance (49)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      49,
+      0,
+      0
+     ],
+     "name": "User Performance (50)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      50,
+      0,
+      0
+     ],
+     "name": "User Performance (51)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      51,
+      0,
+      0
+     ],
+     "name": "User Performance (52)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      52,
+      0,
+      0
+     ],
+     "name": "User Performance (53)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      53,
+      0,
+      0
+     ],
+     "name": "User Performance (54)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      54,
+      0,
+      0
+     ],
+     "name": "User Performance (55)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      55,
+      0,
+      0
+     ],
+     "name": "User Performance (56)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      56,
+      0,
+      0
+     ],
+     "name": "User Performance (57)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      57,
+      0,
+      0
+     ],
+     "name": "User Performance (58)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      58,
+      0,
+      0
+     ],
+     "name": "User Performance (59)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      59,
+      0,
+      0
+     ],
+     "name": "User Performance (60)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      60,
+      0,
+      0
+     ],
+     "name": "User Performance (61)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      61,
+      0,
+      0
+     ],
+     "name": "User Performance (62)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      62,
+      0,
+      0
+     ],
+     "name": "User Performance (63)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      32,
+      63,
+      0,
+      0
+     ],
+     "name": "User Performance (64)",
+     "block": "xr-performance"
+    },
+    {
+     "addr": [
+      48,
+      0,
+      0,
+      0
+     ],
+     "name": "User Patch (001)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      1,
+      0,
+      0
+     ],
+     "name": "User Patch (002)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      2,
+      0,
+      0
+     ],
+     "name": "User Patch (003)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      3,
+      0,
+      0
+     ],
+     "name": "User Patch (004)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      4,
+      0,
+      0
+     ],
+     "name": "User Patch (005)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      5,
+      0,
+      0
+     ],
+     "name": "User Patch (006)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      6,
+      0,
+      0
+     ],
+     "name": "User Patch (007)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      7,
+      0,
+      0
+     ],
+     "name": "User Patch (008)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      8,
+      0,
+      0
+     ],
+     "name": "User Patch (009)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      9,
+      0,
+      0
+     ],
+     "name": "User Patch (010)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      10,
+      0,
+      0
+     ],
+     "name": "User Patch (011)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      11,
+      0,
+      0
+     ],
+     "name": "User Patch (012)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      12,
+      0,
+      0
+     ],
+     "name": "User Patch (013)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      13,
+      0,
+      0
+     ],
+     "name": "User Patch (014)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      14,
+      0,
+      0
+     ],
+     "name": "User Patch (015)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      15,
+      0,
+      0
+     ],
+     "name": "User Patch (016)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      16,
+      0,
+      0
+     ],
+     "name": "User Patch (017)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      17,
+      0,
+      0
+     ],
+     "name": "User Patch (018)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      18,
+      0,
+      0
+     ],
+     "name": "User Patch (019)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      19,
+      0,
+      0
+     ],
+     "name": "User Patch (020)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      20,
+      0,
+      0
+     ],
+     "name": "User Patch (021)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      21,
+      0,
+      0
+     ],
+     "name": "User Patch (022)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      22,
+      0,
+      0
+     ],
+     "name": "User Patch (023)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      23,
+      0,
+      0
+     ],
+     "name": "User Patch (024)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      24,
+      0,
+      0
+     ],
+     "name": "User Patch (025)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      25,
+      0,
+      0
+     ],
+     "name": "User Patch (026)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      26,
+      0,
+      0
+     ],
+     "name": "User Patch (027)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      27,
+      0,
+      0
+     ],
+     "name": "User Patch (028)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      28,
+      0,
+      0
+     ],
+     "name": "User Patch (029)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      29,
+      0,
+      0
+     ],
+     "name": "User Patch (030)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      30,
+      0,
+      0
+     ],
+     "name": "User Patch (031)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      31,
+      0,
+      0
+     ],
+     "name": "User Patch (032)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      32,
+      0,
+      0
+     ],
+     "name": "User Patch (033)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      33,
+      0,
+      0
+     ],
+     "name": "User Patch (034)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      34,
+      0,
+      0
+     ],
+     "name": "User Patch (035)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      35,
+      0,
+      0
+     ],
+     "name": "User Patch (036)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      36,
+      0,
+      0
+     ],
+     "name": "User Patch (037)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      37,
+      0,
+      0
+     ],
+     "name": "User Patch (038)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      38,
+      0,
+      0
+     ],
+     "name": "User Patch (039)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      39,
+      0,
+      0
+     ],
+     "name": "User Patch (040)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      40,
+      0,
+      0
+     ],
+     "name": "User Patch (041)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      41,
+      0,
+      0
+     ],
+     "name": "User Patch (042)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      42,
+      0,
+      0
+     ],
+     "name": "User Patch (043)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      43,
+      0,
+      0
+     ],
+     "name": "User Patch (044)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      44,
+      0,
+      0
+     ],
+     "name": "User Patch (045)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      45,
+      0,
+      0
+     ],
+     "name": "User Patch (046)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      46,
+      0,
+      0
+     ],
+     "name": "User Patch (047)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      47,
+      0,
+      0
+     ],
+     "name": "User Patch (048)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      48,
+      0,
+      0
+     ],
+     "name": "User Patch (049)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      49,
+      0,
+      0
+     ],
+     "name": "User Patch (050)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      50,
+      0,
+      0
+     ],
+     "name": "User Patch (051)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      51,
+      0,
+      0
+     ],
+     "name": "User Patch (052)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      52,
+      0,
+      0
+     ],
+     "name": "User Patch (053)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      53,
+      0,
+      0
+     ],
+     "name": "User Patch (054)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      54,
+      0,
+      0
+     ],
+     "name": "User Patch (055)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      55,
+      0,
+      0
+     ],
+     "name": "User Patch (056)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      56,
+      0,
+      0
+     ],
+     "name": "User Patch (057)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      57,
+      0,
+      0
+     ],
+     "name": "User Patch (058)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      58,
+      0,
+      0
+     ],
+     "name": "User Patch (059)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      59,
+      0,
+      0
+     ],
+     "name": "User Patch (060)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      60,
+      0,
+      0
+     ],
+     "name": "User Patch (061)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      61,
+      0,
+      0
+     ],
+     "name": "User Patch (062)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      62,
+      0,
+      0
+     ],
+     "name": "User Patch (063)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      63,
+      0,
+      0
+     ],
+     "name": "User Patch (064)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      64,
+      0,
+      0
+     ],
+     "name": "User Patch (065)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      65,
+      0,
+      0
+     ],
+     "name": "User Patch (066)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      66,
+      0,
+      0
+     ],
+     "name": "User Patch (067)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      67,
+      0,
+      0
+     ],
+     "name": "User Patch (068)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      68,
+      0,
+      0
+     ],
+     "name": "User Patch (069)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      69,
+      0,
+      0
+     ],
+     "name": "User Patch (070)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      70,
+      0,
+      0
+     ],
+     "name": "User Patch (071)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      71,
+      0,
+      0
+     ],
+     "name": "User Patch (072)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      72,
+      0,
+      0
+     ],
+     "name": "User Patch (073)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      73,
+      0,
+      0
+     ],
+     "name": "User Patch (074)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      74,
+      0,
+      0
+     ],
+     "name": "User Patch (075)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      75,
+      0,
+      0
+     ],
+     "name": "User Patch (076)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      76,
+      0,
+      0
+     ],
+     "name": "User Patch (077)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      77,
+      0,
+      0
+     ],
+     "name": "User Patch (078)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      78,
+      0,
+      0
+     ],
+     "name": "User Patch (079)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      79,
+      0,
+      0
+     ],
+     "name": "User Patch (080)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      80,
+      0,
+      0
+     ],
+     "name": "User Patch (081)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      81,
+      0,
+      0
+     ],
+     "name": "User Patch (082)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      82,
+      0,
+      0
+     ],
+     "name": "User Patch (083)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      83,
+      0,
+      0
+     ],
+     "name": "User Patch (084)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      84,
+      0,
+      0
+     ],
+     "name": "User Patch (085)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      85,
+      0,
+      0
+     ],
+     "name": "User Patch (086)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      86,
+      0,
+      0
+     ],
+     "name": "User Patch (087)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      87,
+      0,
+      0
+     ],
+     "name": "User Patch (088)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      88,
+      0,
+      0
+     ],
+     "name": "User Patch (089)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      89,
+      0,
+      0
+     ],
+     "name": "User Patch (090)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      90,
+      0,
+      0
+     ],
+     "name": "User Patch (091)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      91,
+      0,
+      0
+     ],
+     "name": "User Patch (092)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      92,
+      0,
+      0
+     ],
+     "name": "User Patch (093)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      93,
+      0,
+      0
+     ],
+     "name": "User Patch (094)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      94,
+      0,
+      0
+     ],
+     "name": "User Patch (095)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      95,
+      0,
+      0
+     ],
+     "name": "User Patch (096)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      96,
+      0,
+      0
+     ],
+     "name": "User Patch (097)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      97,
+      0,
+      0
+     ],
+     "name": "User Patch (098)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      98,
+      0,
+      0
+     ],
+     "name": "User Patch (099)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      99,
+      0,
+      0
+     ],
+     "name": "User Patch (100)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      100,
+      0,
+      0
+     ],
+     "name": "User Patch (101)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      101,
+      0,
+      0
+     ],
+     "name": "User Patch (102)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      102,
+      0,
+      0
+     ],
+     "name": "User Patch (103)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      103,
+      0,
+      0
+     ],
+     "name": "User Patch (104)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      104,
+      0,
+      0
+     ],
+     "name": "User Patch (105)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      105,
+      0,
+      0
+     ],
+     "name": "User Patch (106)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      106,
+      0,
+      0
+     ],
+     "name": "User Patch (107)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      107,
+      0,
+      0
+     ],
+     "name": "User Patch (108)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      108,
+      0,
+      0
+     ],
+     "name": "User Patch (109)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      109,
+      0,
+      0
+     ],
+     "name": "User Patch (110)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      110,
+      0,
+      0
+     ],
+     "name": "User Patch (111)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      111,
+      0,
+      0
+     ],
+     "name": "User Patch (112)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      112,
+      0,
+      0
+     ],
+     "name": "User Patch (113)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      113,
+      0,
+      0
+     ],
+     "name": "User Patch (114)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      114,
+      0,
+      0
+     ],
+     "name": "User Patch (115)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      115,
+      0,
+      0
+     ],
+     "name": "User Patch (116)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      116,
+      0,
+      0
+     ],
+     "name": "User Patch (117)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      117,
+      0,
+      0
+     ],
+     "name": "User Patch (118)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      118,
+      0,
+      0
+     ],
+     "name": "User Patch (119)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      119,
+      0,
+      0
+     ],
+     "name": "User Patch (120)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      120,
+      0,
+      0
+     ],
+     "name": "User Patch (121)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      121,
+      0,
+      0
+     ],
+     "name": "User Patch (122)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      122,
+      0,
+      0
+     ],
+     "name": "User Patch (123)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      123,
+      0,
+      0
+     ],
+     "name": "User Patch (124)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      124,
+      0,
+      0
+     ],
+     "name": "User Patch (125)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      125,
+      0,
+      0
+     ],
+     "name": "User Patch (126)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      126,
+      0,
+      0
+     ],
+     "name": "User Patch (127)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      48,
+      127,
+      0,
+      0
+     ],
+     "name": "User Patch (128)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      0,
+      0,
+      0
+     ],
+     "name": "User Patch (129)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      1,
+      0,
+      0
+     ],
+     "name": "User Patch (130)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      2,
+      0,
+      0
+     ],
+     "name": "User Patch (131)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      3,
+      0,
+      0
+     ],
+     "name": "User Patch (132)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      4,
+      0,
+      0
+     ],
+     "name": "User Patch (133)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      5,
+      0,
+      0
+     ],
+     "name": "User Patch (134)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      6,
+      0,
+      0
+     ],
+     "name": "User Patch (135)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      7,
+      0,
+      0
+     ],
+     "name": "User Patch (136)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      8,
+      0,
+      0
+     ],
+     "name": "User Patch (137)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      9,
+      0,
+      0
+     ],
+     "name": "User Patch (138)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      10,
+      0,
+      0
+     ],
+     "name": "User Patch (139)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      11,
+      0,
+      0
+     ],
+     "name": "User Patch (140)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      12,
+      0,
+      0
+     ],
+     "name": "User Patch (141)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      13,
+      0,
+      0
+     ],
+     "name": "User Patch (142)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      14,
+      0,
+      0
+     ],
+     "name": "User Patch (143)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      15,
+      0,
+      0
+     ],
+     "name": "User Patch (144)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      16,
+      0,
+      0
+     ],
+     "name": "User Patch (145)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      17,
+      0,
+      0
+     ],
+     "name": "User Patch (146)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      18,
+      0,
+      0
+     ],
+     "name": "User Patch (147)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      19,
+      0,
+      0
+     ],
+     "name": "User Patch (148)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      20,
+      0,
+      0
+     ],
+     "name": "User Patch (149)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      21,
+      0,
+      0
+     ],
+     "name": "User Patch (150)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      22,
+      0,
+      0
+     ],
+     "name": "User Patch (151)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      23,
+      0,
+      0
+     ],
+     "name": "User Patch (152)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      24,
+      0,
+      0
+     ],
+     "name": "User Patch (153)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      25,
+      0,
+      0
+     ],
+     "name": "User Patch (154)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      26,
+      0,
+      0
+     ],
+     "name": "User Patch (155)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      27,
+      0,
+      0
+     ],
+     "name": "User Patch (156)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      28,
+      0,
+      0
+     ],
+     "name": "User Patch (157)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      29,
+      0,
+      0
+     ],
+     "name": "User Patch (158)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      30,
+      0,
+      0
+     ],
+     "name": "User Patch (159)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      31,
+      0,
+      0
+     ],
+     "name": "User Patch (160)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      32,
+      0,
+      0
+     ],
+     "name": "User Patch (161)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      33,
+      0,
+      0
+     ],
+     "name": "User Patch (162)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      34,
+      0,
+      0
+     ],
+     "name": "User Patch (163)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      35,
+      0,
+      0
+     ],
+     "name": "User Patch (164)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      36,
+      0,
+      0
+     ],
+     "name": "User Patch (165)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      37,
+      0,
+      0
+     ],
+     "name": "User Patch (166)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      38,
+      0,
+      0
+     ],
+     "name": "User Patch (167)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      39,
+      0,
+      0
+     ],
+     "name": "User Patch (168)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      40,
+      0,
+      0
+     ],
+     "name": "User Patch (169)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      41,
+      0,
+      0
+     ],
+     "name": "User Patch (170)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      42,
+      0,
+      0
+     ],
+     "name": "User Patch (171)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      43,
+      0,
+      0
+     ],
+     "name": "User Patch (172)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      44,
+      0,
+      0
+     ],
+     "name": "User Patch (173)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      45,
+      0,
+      0
+     ],
+     "name": "User Patch (174)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      46,
+      0,
+      0
+     ],
+     "name": "User Patch (175)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      47,
+      0,
+      0
+     ],
+     "name": "User Patch (176)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      48,
+      0,
+      0
+     ],
+     "name": "User Patch (177)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      49,
+      0,
+      0
+     ],
+     "name": "User Patch (178)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      50,
+      0,
+      0
+     ],
+     "name": "User Patch (179)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      51,
+      0,
+      0
+     ],
+     "name": "User Patch (180)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      52,
+      0,
+      0
+     ],
+     "name": "User Patch (181)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      53,
+      0,
+      0
+     ],
+     "name": "User Patch (182)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      54,
+      0,
+      0
+     ],
+     "name": "User Patch (183)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      55,
+      0,
+      0
+     ],
+     "name": "User Patch (184)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      56,
+      0,
+      0
+     ],
+     "name": "User Patch (185)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      57,
+      0,
+      0
+     ],
+     "name": "User Patch (186)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      58,
+      0,
+      0
+     ],
+     "name": "User Patch (187)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      59,
+      0,
+      0
+     ],
+     "name": "User Patch (188)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      60,
+      0,
+      0
+     ],
+     "name": "User Patch (189)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      61,
+      0,
+      0
+     ],
+     "name": "User Patch (190)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      62,
+      0,
+      0
+     ],
+     "name": "User Patch (191)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      63,
+      0,
+      0
+     ],
+     "name": "User Patch (192)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      64,
+      0,
+      0
+     ],
+     "name": "User Patch (193)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      65,
+      0,
+      0
+     ],
+     "name": "User Patch (194)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      66,
+      0,
+      0
+     ],
+     "name": "User Patch (195)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      67,
+      0,
+      0
+     ],
+     "name": "User Patch (196)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      68,
+      0,
+      0
+     ],
+     "name": "User Patch (197)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      69,
+      0,
+      0
+     ],
+     "name": "User Patch (198)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      70,
+      0,
+      0
+     ],
+     "name": "User Patch (199)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      71,
+      0,
+      0
+     ],
+     "name": "User Patch (200)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      72,
+      0,
+      0
+     ],
+     "name": "User Patch (201)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      73,
+      0,
+      0
+     ],
+     "name": "User Patch (202)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      74,
+      0,
+      0
+     ],
+     "name": "User Patch (203)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      75,
+      0,
+      0
+     ],
+     "name": "User Patch (204)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      76,
+      0,
+      0
+     ],
+     "name": "User Patch (205)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      77,
+      0,
+      0
+     ],
+     "name": "User Patch (206)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      78,
+      0,
+      0
+     ],
+     "name": "User Patch (207)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      79,
+      0,
+      0
+     ],
+     "name": "User Patch (208)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      80,
+      0,
+      0
+     ],
+     "name": "User Patch (209)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      81,
+      0,
+      0
+     ],
+     "name": "User Patch (210)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      82,
+      0,
+      0
+     ],
+     "name": "User Patch (211)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      83,
+      0,
+      0
+     ],
+     "name": "User Patch (212)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      84,
+      0,
+      0
+     ],
+     "name": "User Patch (213)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      85,
+      0,
+      0
+     ],
+     "name": "User Patch (214)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      86,
+      0,
+      0
+     ],
+     "name": "User Patch (215)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      87,
+      0,
+      0
+     ],
+     "name": "User Patch (216)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      88,
+      0,
+      0
+     ],
+     "name": "User Patch (217)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      89,
+      0,
+      0
+     ],
+     "name": "User Patch (218)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      90,
+      0,
+      0
+     ],
+     "name": "User Patch (219)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      91,
+      0,
+      0
+     ],
+     "name": "User Patch (220)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      92,
+      0,
+      0
+     ],
+     "name": "User Patch (221)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      93,
+      0,
+      0
+     ],
+     "name": "User Patch (222)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      94,
+      0,
+      0
+     ],
+     "name": "User Patch (223)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      95,
+      0,
+      0
+     ],
+     "name": "User Patch (224)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      96,
+      0,
+      0
+     ],
+     "name": "User Patch (225)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      97,
+      0,
+      0
+     ],
+     "name": "User Patch (226)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      98,
+      0,
+      0
+     ],
+     "name": "User Patch (227)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      99,
+      0,
+      0
+     ],
+     "name": "User Patch (228)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      100,
+      0,
+      0
+     ],
+     "name": "User Patch (229)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      101,
+      0,
+      0
+     ],
+     "name": "User Patch (230)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      102,
+      0,
+      0
+     ],
+     "name": "User Patch (231)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      103,
+      0,
+      0
+     ],
+     "name": "User Patch (232)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      104,
+      0,
+      0
+     ],
+     "name": "User Patch (233)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      105,
+      0,
+      0
+     ],
+     "name": "User Patch (234)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      106,
+      0,
+      0
+     ],
+     "name": "User Patch (235)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      107,
+      0,
+      0
+     ],
+     "name": "User Patch (236)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      108,
+      0,
+      0
+     ],
+     "name": "User Patch (237)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      109,
+      0,
+      0
+     ],
+     "name": "User Patch (238)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      110,
+      0,
+      0
+     ],
+     "name": "User Patch (239)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      111,
+      0,
+      0
+     ],
+     "name": "User Patch (240)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      112,
+      0,
+      0
+     ],
+     "name": "User Patch (241)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      113,
+      0,
+      0
+     ],
+     "name": "User Patch (242)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      114,
+      0,
+      0
+     ],
+     "name": "User Patch (243)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      115,
+      0,
+      0
+     ],
+     "name": "User Patch (244)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      116,
+      0,
+      0
+     ],
+     "name": "User Patch (245)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      117,
+      0,
+      0
+     ],
+     "name": "User Patch (246)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      118,
+      0,
+      0
+     ],
+     "name": "User Patch (247)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      119,
+      0,
+      0
+     ],
+     "name": "User Patch (248)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      120,
+      0,
+      0
+     ],
+     "name": "User Patch (249)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      121,
+      0,
+      0
+     ],
+     "name": "User Patch (250)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      122,
+      0,
+      0
+     ],
+     "name": "User Patch (251)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      123,
+      0,
+      0
+     ],
+     "name": "User Patch (252)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      124,
+      0,
+      0
+     ],
+     "name": "User Patch (253)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      125,
+      0,
+      0
+     ],
+     "name": "User Patch (254)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      126,
+      0,
+      0
+     ],
+     "name": "User Patch (255)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      49,
+      127,
+      0,
+      0
+     ],
+     "name": "User Patch (256)",
+     "block": "xr-patch"
+    },
+    {
+     "addr": [
+      64,
+      0,
+      0,
+      0
+     ],
+     "name": "User Rhythm (01)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      64,
+      16,
+      0,
+      0
+     ],
+     "name": "User Rhythm (02)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      64,
+      32,
+      0,
+      0
+     ],
+     "name": "User Rhythm (03)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      64,
+      48,
+      0,
+      0
+     ],
+     "name": "User Rhythm (04)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      64,
+      64,
+      0,
+      0
+     ],
+     "name": "User Rhythm (05)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      64,
+      80,
+      0,
+      0
+     ],
+     "name": "User Rhythm (06)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      64,
+      96,
+      0,
+      0
+     ],
+     "name": "User Rhythm (07)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      64,
+      112,
+      0,
+      0
+     ],
+     "name": "User Rhythm (08)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      65,
+      0,
+      0,
+      0
+     ],
+     "name": "User Rhythm (09)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      65,
+      16,
+      0,
+      0
+     ],
+     "name": "User Rhythm (10)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      65,
+      32,
+      0,
+      0
+     ],
+     "name": "User Rhythm (11)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      65,
+      48,
+      0,
+      0
+     ],
+     "name": "User Rhythm (12)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      65,
+      64,
+      0,
+      0
+     ],
+     "name": "User Rhythm (13)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      65,
+      80,
+      0,
+      0
+     ],
+     "name": "User Rhythm (14)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      65,
+      96,
+      0,
+      0
+     ],
+     "name": "User Rhythm (15)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      65,
+      112,
+      0,
+      0
+     ],
+     "name": "User Rhythm (16)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      66,
+      0,
+      0,
+      0
+     ],
+     "name": "User Rhythm (17)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      66,
+      16,
+      0,
+      0
+     ],
+     "name": "User Rhythm (18)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      66,
+      32,
+      0,
+      0
+     ],
+     "name": "User Rhythm (19)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      66,
+      48,
+      0,
+      0
+     ],
+     "name": "User Rhythm (20)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      66,
+      64,
+      0,
+      0
+     ],
+     "name": "User Rhythm (21)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      66,
+      80,
+      0,
+      0
+     ],
+     "name": "User Rhythm (22)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      66,
+      96,
+      0,
+      0
+     ],
+     "name": "User Rhythm (23)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      66,
+      112,
+      0,
+      0
+     ],
+     "name": "User Rhythm (24)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      67,
+      0,
+      0,
+      0
+     ],
+     "name": "User Rhythm (25)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      67,
+      16,
+      0,
+      0
+     ],
+     "name": "User Rhythm (26)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      67,
+      32,
+      0,
+      0
+     ],
+     "name": "User Rhythm (27)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      67,
+      48,
+      0,
+      0
+     ],
+     "name": "User Rhythm (28)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      67,
+      64,
+      0,
+      0
+     ],
+     "name": "User Rhythm (29)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      67,
+      80,
+      0,
+      0
+     ],
+     "name": "User Rhythm (30)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      67,
+      96,
+      0,
+      0
+     ],
+     "name": "User Rhythm (31)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      67,
+      112,
+      0,
+      0
+     ],
+     "name": "User Rhythm (32)",
+     "block": "xr-rhythm"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      0,
+      0
+     ],
+     "name": "User Chord (01)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      2,
+      0
+     ],
+     "name": "User Chord (02)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      4,
+      0
+     ],
+     "name": "User Chord (03)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      6,
+      0
+     ],
+     "name": "User Chord (04)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      8,
+      0
+     ],
+     "name": "User Chord (05)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      10,
+      0
+     ],
+     "name": "User Chord (06)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      12,
+      0
+     ],
+     "name": "User Chord (07)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      14,
+      0
+     ],
+     "name": "User Chord (08)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      16,
+      0
+     ],
+     "name": "User Chord (09)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      18,
+      0
+     ],
+     "name": "User Chord (10)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      20,
+      0
+     ],
+     "name": "User Chord (11)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      22,
+      0
+     ],
+     "name": "User Chord (12)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      24,
+      0
+     ],
+     "name": "User Chord (13)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      26,
+      0
+     ],
+     "name": "User Chord (14)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      28,
+      0
+     ],
+     "name": "User Chord (15)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      30,
+      0
+     ],
+     "name": "User Chord (16)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      32,
+      0
+     ],
+     "name": "User Chord (17)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      34,
+      0
+     ],
+     "name": "User Chord (18)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      36,
+      0
+     ],
+     "name": "User Chord (19)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      38,
+      0
+     ],
+     "name": "User Chord (20)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      40,
+      0
+     ],
+     "name": "User Chord (21)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      42,
+      0
+     ],
+     "name": "User Chord (22)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      44,
+      0
+     ],
+     "name": "User Chord (23)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      46,
+      0
+     ],
+     "name": "User Chord (24)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      48,
+      0
+     ],
+     "name": "User Chord (25)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      50,
+      0
+     ],
+     "name": "User Chord (26)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      52,
+      0
+     ],
+     "name": "User Chord (27)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      54,
+      0
+     ],
+     "name": "User Chord (28)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      56,
+      0
+     ],
+     "name": "User Chord (29)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      58,
+      0
+     ],
+     "name": "User Chord (30)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      60,
+      0
+     ],
+     "name": "User Chord (31)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      62,
+      0
+     ],
+     "name": "User Chord (32)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      64,
+      0
+     ],
+     "name": "User Chord (33)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      66,
+      0
+     ],
+     "name": "User Chord (34)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      68,
+      0
+     ],
+     "name": "User Chord (35)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      70,
+      0
+     ],
+     "name": "User Chord (36)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      72,
+      0
+     ],
+     "name": "User Chord (37)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      74,
+      0
+     ],
+     "name": "User Chord (38)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      76,
+      0
+     ],
+     "name": "User Chord (39)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      78,
+      0
+     ],
+     "name": "User Chord (40)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      80,
+      0
+     ],
+     "name": "User Chord (41)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      82,
+      0
+     ],
+     "name": "User Chord (42)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      84,
+      0
+     ],
+     "name": "User Chord (43)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      86,
+      0
+     ],
+     "name": "User Chord (44)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      88,
+      0
+     ],
+     "name": "User Chord (45)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      90,
+      0
+     ],
+     "name": "User Chord (46)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      92,
+      0
+     ],
+     "name": "User Chord (47)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      94,
+      0
+     ],
+     "name": "User Chord (48)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      96,
+      0
+     ],
+     "name": "User Chord (49)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      98,
+      0
+     ],
+     "name": "User Chord (50)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      100,
+      0
+     ],
+     "name": "User Chord (51)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      102,
+      0
+     ],
+     "name": "User Chord (52)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      104,
+      0
+     ],
+     "name": "User Chord (53)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      106,
+      0
+     ],
+     "name": "User Chord (54)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      108,
+      0
+     ],
+     "name": "User Chord (55)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      110,
+      0
+     ],
+     "name": "User Chord (56)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      112,
+      0
+     ],
+     "name": "User Chord (57)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      114,
+      0
+     ],
+     "name": "User Chord (58)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      116,
+      0
+     ],
+     "name": "User Chord (59)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      118,
+      0
+     ],
+     "name": "User Chord (60)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      120,
+      0
+     ],
+     "name": "User Chord (61)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      122,
+      0
+     ],
+     "name": "User Chord (62)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      124,
+      0
+     ],
+     "name": "User Chord (63)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      80,
+      0,
+      126,
+      0
+     ],
+     "name": "User Chord (64)",
+     "block": "xr-chord"
+    },
+    {
+     "addr": [
+      81,
+      0,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (001)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      1,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (002)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      2,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (003)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      3,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (004)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      4,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (005)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      5,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (006)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      6,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (007)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      7,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (008)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      8,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (009)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      9,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (010)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      10,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (011)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      11,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (012)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      12,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (013)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      13,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (014)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      14,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (015)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      15,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (016)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      16,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (017)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      17,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (018)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      18,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (019)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      19,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (020)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      20,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (021)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      21,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (022)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      22,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (023)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      23,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (024)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      24,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (025)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      25,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (026)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      26,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (027)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      27,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (028)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      28,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (029)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      29,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (030)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      30,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (031)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      31,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (032)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      32,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (033)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      33,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (034)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      34,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (035)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      35,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (036)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      36,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (037)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      37,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (038)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      38,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (039)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      39,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (040)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      40,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (041)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      41,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (042)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      42,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (043)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      43,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (044)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      44,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (045)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      45,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (046)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      46,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (047)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      47,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (048)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      48,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (049)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      49,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (050)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      50,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (051)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      51,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (052)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      52,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (053)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      53,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (054)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      54,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (055)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      55,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (056)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      56,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (057)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      57,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (058)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      58,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (059)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      59,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (060)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      60,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (061)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      61,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (062)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      62,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (063)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      63,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (064)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      64,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (065)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      65,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (066)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      66,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (067)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      67,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (068)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      68,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (069)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      69,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (070)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      70,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (071)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      71,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (072)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      72,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (073)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      73,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (074)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      74,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (075)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      75,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (076)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      76,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (077)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      77,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (078)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      78,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (079)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      79,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (080)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      80,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (081)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      81,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (082)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      82,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (083)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      83,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (084)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      84,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (085)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      85,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (086)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      86,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (087)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      87,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (088)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      88,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (089)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      89,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (090)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      90,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (091)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      91,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (092)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      92,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (093)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      93,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (094)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      94,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (095)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      95,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (096)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      96,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (097)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      97,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (098)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      98,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (099)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      99,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (100)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      100,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (101)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      101,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (102)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      102,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (103)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      103,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (104)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      104,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (105)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      105,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (106)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      106,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (107)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      107,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (108)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      108,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (109)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      109,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (110)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      110,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (111)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      111,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (112)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      112,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (113)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      113,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (114)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      114,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (115)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      115,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (116)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      116,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (117)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      117,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (118)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      118,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (119)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      119,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (120)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      120,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (121)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      121,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (122)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      122,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (123)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      123,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (124)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      124,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (125)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      125,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (126)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      126,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (127)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      81,
+      127,
+      0,
+      0
+     ],
+     "name": "User Arpeggio (128)",
+     "block": "xr-arpeggio"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      0,
+      0
+     ],
+     "name": "User Rhythm Group (01)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      1,
+      0
+     ],
+     "name": "User Rhythm Group (02)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      2,
+      0
+     ],
+     "name": "User Rhythm Group (03)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      3,
+      0
+     ],
+     "name": "User Rhythm Group (04)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      4,
+      0
+     ],
+     "name": "User Rhythm Group (05)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      5,
+      0
+     ],
+     "name": "User Rhythm Group (06)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      6,
+      0
+     ],
+     "name": "User Rhythm Group (07)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      7,
+      0
+     ],
+     "name": "User Rhythm Group (08)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      8,
+      0
+     ],
+     "name": "User Rhythm Group (09)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      9,
+      0
+     ],
+     "name": "User Rhythm Group (10)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      10,
+      0
+     ],
+     "name": "User Rhythm Group (11)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      11,
+      0
+     ],
+     "name": "User Rhythm Group (12)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      12,
+      0
+     ],
+     "name": "User Rhythm Group (13)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      13,
+      0
+     ],
+     "name": "User Rhythm Group (14)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      14,
+      0
+     ],
+     "name": "User Rhythm Group (15)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      15,
+      0
+     ],
+     "name": "User Rhythm Group (16)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      16,
+      0
+     ],
+     "name": "User Rhythm Group (17)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      17,
+      0
+     ],
+     "name": "User Rhythm Group (18)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      18,
+      0
+     ],
+     "name": "User Rhythm Group (19)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      19,
+      0
+     ],
+     "name": "User Rhythm Group (20)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      20,
+      0
+     ],
+     "name": "User Rhythm Group (21)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      21,
+      0
+     ],
+     "name": "User Rhythm Group (22)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      22,
+      0
+     ],
+     "name": "User Rhythm Group (23)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      23,
+      0
+     ],
+     "name": "User Rhythm Group (24)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      24,
+      0
+     ],
+     "name": "User Rhythm Group (25)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      25,
+      0
+     ],
+     "name": "User Rhythm Group (26)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      26,
+      0
+     ],
+     "name": "User Rhythm Group (27)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      27,
+      0
+     ],
+     "name": "User Rhythm Group (28)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      28,
+      0
+     ],
+     "name": "User Rhythm Group (29)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      29,
+      0
+     ],
+     "name": "User Rhythm Group (30)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      30,
+      0
+     ],
+     "name": "User Rhythm Group (31)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      88,
+      0,
+      31,
+      0
+     ],
+     "name": "User Rhythm Group (32)",
+     "block": "xr-rhythm-group"
+    },
+    {
+     "addr": [
+      96,
+      0,
+      0,
+      0
+     ],
+     "name": "User Multisample (001)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      2,
+      0,
+      0
+     ],
+     "name": "User Multisample (002)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      4,
+      0,
+      0
+     ],
+     "name": "User Multisample (003)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      6,
+      0,
+      0
+     ],
+     "name": "User Multisample (004)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      8,
+      0,
+      0
+     ],
+     "name": "User Multisample (005)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      10,
+      0,
+      0
+     ],
+     "name": "User Multisample (006)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      12,
+      0,
+      0
+     ],
+     "name": "User Multisample (007)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      14,
+      0,
+      0
+     ],
+     "name": "User Multisample (008)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      16,
+      0,
+      0
+     ],
+     "name": "User Multisample (009)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      18,
+      0,
+      0
+     ],
+     "name": "User Multisample (010)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      20,
+      0,
+      0
+     ],
+     "name": "User Multisample (011)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      22,
+      0,
+      0
+     ],
+     "name": "User Multisample (012)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      24,
+      0,
+      0
+     ],
+     "name": "User Multisample (013)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      26,
+      0,
+      0
+     ],
+     "name": "User Multisample (014)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      28,
+      0,
+      0
+     ],
+     "name": "User Multisample (015)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      30,
+      0,
+      0
+     ],
+     "name": "User Multisample (016)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      32,
+      0,
+      0
+     ],
+     "name": "User Multisample (017)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      34,
+      0,
+      0
+     ],
+     "name": "User Multisample (018)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      36,
+      0,
+      0
+     ],
+     "name": "User Multisample (019)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      38,
+      0,
+      0
+     ],
+     "name": "User Multisample (020)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      40,
+      0,
+      0
+     ],
+     "name": "User Multisample (021)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      42,
+      0,
+      0
+     ],
+     "name": "User Multisample (022)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      44,
+      0,
+      0
+     ],
+     "name": "User Multisample (023)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      46,
+      0,
+      0
+     ],
+     "name": "User Multisample (024)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      48,
+      0,
+      0
+     ],
+     "name": "User Multisample (025)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      50,
+      0,
+      0
+     ],
+     "name": "User Multisample (026)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      52,
+      0,
+      0
+     ],
+     "name": "User Multisample (027)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      54,
+      0,
+      0
+     ],
+     "name": "User Multisample (028)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      56,
+      0,
+      0
+     ],
+     "name": "User Multisample (029)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      58,
+      0,
+      0
+     ],
+     "name": "User Multisample (030)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      60,
+      0,
+      0
+     ],
+     "name": "User Multisample (031)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      62,
+      0,
+      0
+     ],
+     "name": "User Multisample (032)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      64,
+      0,
+      0
+     ],
+     "name": "User Multisample (033)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      66,
+      0,
+      0
+     ],
+     "name": "User Multisample (034)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      68,
+      0,
+      0
+     ],
+     "name": "User Multisample (035)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      70,
+      0,
+      0
+     ],
+     "name": "User Multisample (036)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      72,
+      0,
+      0
+     ],
+     "name": "User Multisample (037)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      74,
+      0,
+      0
+     ],
+     "name": "User Multisample (038)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      76,
+      0,
+      0
+     ],
+     "name": "User Multisample (039)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      78,
+      0,
+      0
+     ],
+     "name": "User Multisample (040)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      80,
+      0,
+      0
+     ],
+     "name": "User Multisample (041)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      82,
+      0,
+      0
+     ],
+     "name": "User Multisample (042)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      84,
+      0,
+      0
+     ],
+     "name": "User Multisample (043)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      86,
+      0,
+      0
+     ],
+     "name": "User Multisample (044)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      88,
+      0,
+      0
+     ],
+     "name": "User Multisample (045)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      90,
+      0,
+      0
+     ],
+     "name": "User Multisample (046)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      92,
+      0,
+      0
+     ],
+     "name": "User Multisample (047)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      94,
+      0,
+      0
+     ],
+     "name": "User Multisample (048)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      96,
+      0,
+      0
+     ],
+     "name": "User Multisample (049)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      98,
+      0,
+      0
+     ],
+     "name": "User Multisample (050)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      100,
+      0,
+      0
+     ],
+     "name": "User Multisample (051)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      102,
+      0,
+      0
+     ],
+     "name": "User Multisample (052)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      104,
+      0,
+      0
+     ],
+     "name": "User Multisample (053)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      106,
+      0,
+      0
+     ],
+     "name": "User Multisample (054)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      108,
+      0,
+      0
+     ],
+     "name": "User Multisample (055)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      110,
+      0,
+      0
+     ],
+     "name": "User Multisample (056)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      112,
+      0,
+      0
+     ],
+     "name": "User Multisample (057)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      114,
+      0,
+      0
+     ],
+     "name": "User Multisample (058)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      116,
+      0,
+      0
+     ],
+     "name": "User Multisample (059)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      118,
+      0,
+      0
+     ],
+     "name": "User Multisample (060)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      120,
+      0,
+      0
+     ],
+     "name": "User Multisample (061)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      122,
+      0,
+      0
+     ],
+     "name": "User Multisample (062)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      124,
+      0,
+      0
+     ],
+     "name": "User Multisample (063)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      96,
+      126,
+      0,
+      0
+     ],
+     "name": "User Multisample (064)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      0,
+      0,
+      0
+     ],
+     "name": "User Multisample (065)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      2,
+      0,
+      0
+     ],
+     "name": "User Multisample (066)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      4,
+      0,
+      0
+     ],
+     "name": "User Multisample (067)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      6,
+      0,
+      0
+     ],
+     "name": "User Multisample (068)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      8,
+      0,
+      0
+     ],
+     "name": "User Multisample (069)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      10,
+      0,
+      0
+     ],
+     "name": "User Multisample (070)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      12,
+      0,
+      0
+     ],
+     "name": "User Multisample (071)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      14,
+      0,
+      0
+     ],
+     "name": "User Multisample (072)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      16,
+      0,
+      0
+     ],
+     "name": "User Multisample (073)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      18,
+      0,
+      0
+     ],
+     "name": "User Multisample (074)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      20,
+      0,
+      0
+     ],
+     "name": "User Multisample (075)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      22,
+      0,
+      0
+     ],
+     "name": "User Multisample (076)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      24,
+      0,
+      0
+     ],
+     "name": "User Multisample (077)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      26,
+      0,
+      0
+     ],
+     "name": "User Multisample (078)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      28,
+      0,
+      0
+     ],
+     "name": "User Multisample (079)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      30,
+      0,
+      0
+     ],
+     "name": "User Multisample (080)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      32,
+      0,
+      0
+     ],
+     "name": "User Multisample (081)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      34,
+      0,
+      0
+     ],
+     "name": "User Multisample (082)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      36,
+      0,
+      0
+     ],
+     "name": "User Multisample (083)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      38,
+      0,
+      0
+     ],
+     "name": "User Multisample (084)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      40,
+      0,
+      0
+     ],
+     "name": "User Multisample (085)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      42,
+      0,
+      0
+     ],
+     "name": "User Multisample (086)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      44,
+      0,
+      0
+     ],
+     "name": "User Multisample (087)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      46,
+      0,
+      0
+     ],
+     "name": "User Multisample (088)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      48,
+      0,
+      0
+     ],
+     "name": "User Multisample (089)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      50,
+      0,
+      0
+     ],
+     "name": "User Multisample (090)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      52,
+      0,
+      0
+     ],
+     "name": "User Multisample (091)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      54,
+      0,
+      0
+     ],
+     "name": "User Multisample (092)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      56,
+      0,
+      0
+     ],
+     "name": "User Multisample (093)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      58,
+      0,
+      0
+     ],
+     "name": "User Multisample (094)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      60,
+      0,
+      0
+     ],
+     "name": "User Multisample (095)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      62,
+      0,
+      0
+     ],
+     "name": "User Multisample (096)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      64,
+      0,
+      0
+     ],
+     "name": "User Multisample (097)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      66,
+      0,
+      0
+     ],
+     "name": "User Multisample (098)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      68,
+      0,
+      0
+     ],
+     "name": "User Multisample (099)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      70,
+      0,
+      0
+     ],
+     "name": "User Multisample (100)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      72,
+      0,
+      0
+     ],
+     "name": "User Multisample (101)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      74,
+      0,
+      0
+     ],
+     "name": "User Multisample (102)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      76,
+      0,
+      0
+     ],
+     "name": "User Multisample (103)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      78,
+      0,
+      0
+     ],
+     "name": "User Multisample (104)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      80,
+      0,
+      0
+     ],
+     "name": "User Multisample (105)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      82,
+      0,
+      0
+     ],
+     "name": "User Multisample (106)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      84,
+      0,
+      0
+     ],
+     "name": "User Multisample (107)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      86,
+      0,
+      0
+     ],
+     "name": "User Multisample (108)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      88,
+      0,
+      0
+     ],
+     "name": "User Multisample (109)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      90,
+      0,
+      0
+     ],
+     "name": "User Multisample (110)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      92,
+      0,
+      0
+     ],
+     "name": "User Multisample (111)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      94,
+      0,
+      0
+     ],
+     "name": "User Multisample (112)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      96,
+      0,
+      0
+     ],
+     "name": "User Multisample (113)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      98,
+      0,
+      0
+     ],
+     "name": "User Multisample (114)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      100,
+      0,
+      0
+     ],
+     "name": "User Multisample (115)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      102,
+      0,
+      0
+     ],
+     "name": "User Multisample (116)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      104,
+      0,
+      0
+     ],
+     "name": "User Multisample (117)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      106,
+      0,
+      0
+     ],
+     "name": "User Multisample (118)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      108,
+      0,
+      0
+     ],
+     "name": "User Multisample (119)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      110,
+      0,
+      0
+     ],
+     "name": "User Multisample (120)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      112,
+      0,
+      0
+     ],
+     "name": "User Multisample (121)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      114,
+      0,
+      0
+     ],
+     "name": "User Multisample (122)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      116,
+      0,
+      0
+     ],
+     "name": "User Multisample (123)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      118,
+      0,
+      0
+     ],
+     "name": "User Multisample (124)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      120,
+      0,
+      0
+     ],
+     "name": "User Multisample (125)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      122,
+      0,
+      0
+     ],
+     "name": "User Multisample (126)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      124,
+      0,
+      0
+     ],
+     "name": "User Multisample (127)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      97,
+      126,
+      0,
+      0
+     ],
+     "name": "User Multisample (128)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      0,
+      0,
+      0
+     ],
+     "name": "Card Multisample (001)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      2,
+      0,
+      0
+     ],
+     "name": "Card Multisample (002)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      4,
+      0,
+      0
+     ],
+     "name": "Card Multisample (003)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      6,
+      0,
+      0
+     ],
+     "name": "Card Multisample (004)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      8,
+      0,
+      0
+     ],
+     "name": "Card Multisample (005)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      10,
+      0,
+      0
+     ],
+     "name": "Card Multisample (006)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      12,
+      0,
+      0
+     ],
+     "name": "Card Multisample (007)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      14,
+      0,
+      0
+     ],
+     "name": "Card Multisample (008)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      16,
+      0,
+      0
+     ],
+     "name": "Card Multisample (009)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      18,
+      0,
+      0
+     ],
+     "name": "Card Multisample (010)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      20,
+      0,
+      0
+     ],
+     "name": "Card Multisample (011)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      22,
+      0,
+      0
+     ],
+     "name": "Card Multisample (012)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      24,
+      0,
+      0
+     ],
+     "name": "Card Multisample (013)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      26,
+      0,
+      0
+     ],
+     "name": "Card Multisample (014)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      28,
+      0,
+      0
+     ],
+     "name": "Card Multisample (015)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      30,
+      0,
+      0
+     ],
+     "name": "Card Multisample (016)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      32,
+      0,
+      0
+     ],
+     "name": "Card Multisample (017)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      34,
+      0,
+      0
+     ],
+     "name": "Card Multisample (018)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      36,
+      0,
+      0
+     ],
+     "name": "Card Multisample (019)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      38,
+      0,
+      0
+     ],
+     "name": "Card Multisample (020)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      40,
+      0,
+      0
+     ],
+     "name": "Card Multisample (021)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      42,
+      0,
+      0
+     ],
+     "name": "Card Multisample (022)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      44,
+      0,
+      0
+     ],
+     "name": "Card Multisample (023)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      46,
+      0,
+      0
+     ],
+     "name": "Card Multisample (024)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      48,
+      0,
+      0
+     ],
+     "name": "Card Multisample (025)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      50,
+      0,
+      0
+     ],
+     "name": "Card Multisample (026)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      52,
+      0,
+      0
+     ],
+     "name": "Card Multisample (027)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      54,
+      0,
+      0
+     ],
+     "name": "Card Multisample (028)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      56,
+      0,
+      0
+     ],
+     "name": "Card Multisample (029)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      58,
+      0,
+      0
+     ],
+     "name": "Card Multisample (030)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      60,
+      0,
+      0
+     ],
+     "name": "Card Multisample (031)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      62,
+      0,
+      0
+     ],
+     "name": "Card Multisample (032)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      64,
+      0,
+      0
+     ],
+     "name": "Card Multisample (033)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      66,
+      0,
+      0
+     ],
+     "name": "Card Multisample (034)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      68,
+      0,
+      0
+     ],
+     "name": "Card Multisample (035)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      70,
+      0,
+      0
+     ],
+     "name": "Card Multisample (036)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      72,
+      0,
+      0
+     ],
+     "name": "Card Multisample (037)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      74,
+      0,
+      0
+     ],
+     "name": "Card Multisample (038)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      76,
+      0,
+      0
+     ],
+     "name": "Card Multisample (039)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      78,
+      0,
+      0
+     ],
+     "name": "Card Multisample (040)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      80,
+      0,
+      0
+     ],
+     "name": "Card Multisample (041)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      82,
+      0,
+      0
+     ],
+     "name": "Card Multisample (042)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      84,
+      0,
+      0
+     ],
+     "name": "Card Multisample (043)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      86,
+      0,
+      0
+     ],
+     "name": "Card Multisample (044)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      88,
+      0,
+      0
+     ],
+     "name": "Card Multisample (045)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      90,
+      0,
+      0
+     ],
+     "name": "Card Multisample (046)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      92,
+      0,
+      0
+     ],
+     "name": "Card Multisample (047)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      94,
+      0,
+      0
+     ],
+     "name": "Card Multisample (048)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      96,
+      0,
+      0
+     ],
+     "name": "Card Multisample (049)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      98,
+      0,
+      0
+     ],
+     "name": "Card Multisample (050)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      100,
+      0,
+      0
+     ],
+     "name": "Card Multisample (051)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      102,
+      0,
+      0
+     ],
+     "name": "Card Multisample (052)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      104,
+      0,
+      0
+     ],
+     "name": "Card Multisample (053)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      106,
+      0,
+      0
+     ],
+     "name": "Card Multisample (054)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      108,
+      0,
+      0
+     ],
+     "name": "Card Multisample (055)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      110,
+      0,
+      0
+     ],
+     "name": "Card Multisample (056)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      112,
+      0,
+      0
+     ],
+     "name": "Card Multisample (057)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      114,
+      0,
+      0
+     ],
+     "name": "Card Multisample (058)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      116,
+      0,
+      0
+     ],
+     "name": "Card Multisample (059)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      118,
+      0,
+      0
+     ],
+     "name": "Card Multisample (060)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      120,
+      0,
+      0
+     ],
+     "name": "Card Multisample (061)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      122,
+      0,
+      0
+     ],
+     "name": "Card Multisample (062)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      124,
+      0,
+      0
+     ],
+     "name": "Card Multisample (063)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      104,
+      126,
+      0,
+      0
+     ],
+     "name": "Card Multisample (064)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      0,
+      0,
+      0
+     ],
+     "name": "Card Multisample (065)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      2,
+      0,
+      0
+     ],
+     "name": "Card Multisample (066)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      4,
+      0,
+      0
+     ],
+     "name": "Card Multisample (067)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      6,
+      0,
+      0
+     ],
+     "name": "Card Multisample (068)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      8,
+      0,
+      0
+     ],
+     "name": "Card Multisample (069)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      10,
+      0,
+      0
+     ],
+     "name": "Card Multisample (070)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      12,
+      0,
+      0
+     ],
+     "name": "Card Multisample (071)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      14,
+      0,
+      0
+     ],
+     "name": "Card Multisample (072)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      16,
+      0,
+      0
+     ],
+     "name": "Card Multisample (073)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      18,
+      0,
+      0
+     ],
+     "name": "Card Multisample (074)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      20,
+      0,
+      0
+     ],
+     "name": "Card Multisample (075)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      22,
+      0,
+      0
+     ],
+     "name": "Card Multisample (076)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      24,
+      0,
+      0
+     ],
+     "name": "Card Multisample (077)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      26,
+      0,
+      0
+     ],
+     "name": "Card Multisample (078)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      28,
+      0,
+      0
+     ],
+     "name": "Card Multisample (079)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      30,
+      0,
+      0
+     ],
+     "name": "Card Multisample (080)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      32,
+      0,
+      0
+     ],
+     "name": "Card Multisample (081)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      34,
+      0,
+      0
+     ],
+     "name": "Card Multisample (082)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      36,
+      0,
+      0
+     ],
+     "name": "Card Multisample (083)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      38,
+      0,
+      0
+     ],
+     "name": "Card Multisample (084)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      40,
+      0,
+      0
+     ],
+     "name": "Card Multisample (085)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      42,
+      0,
+      0
+     ],
+     "name": "Card Multisample (086)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      44,
+      0,
+      0
+     ],
+     "name": "Card Multisample (087)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      46,
+      0,
+      0
+     ],
+     "name": "Card Multisample (088)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      48,
+      0,
+      0
+     ],
+     "name": "Card Multisample (089)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      50,
+      0,
+      0
+     ],
+     "name": "Card Multisample (090)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      52,
+      0,
+      0
+     ],
+     "name": "Card Multisample (091)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      54,
+      0,
+      0
+     ],
+     "name": "Card Multisample (092)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      56,
+      0,
+      0
+     ],
+     "name": "Card Multisample (093)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      58,
+      0,
+      0
+     ],
+     "name": "Card Multisample (094)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      60,
+      0,
+      0
+     ],
+     "name": "Card Multisample (095)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      62,
+      0,
+      0
+     ],
+     "name": "Card Multisample (096)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      64,
+      0,
+      0
+     ],
+     "name": "Card Multisample (097)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      66,
+      0,
+      0
+     ],
+     "name": "Card Multisample (098)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      68,
+      0,
+      0
+     ],
+     "name": "Card Multisample (099)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      70,
+      0,
+      0
+     ],
+     "name": "Card Multisample (100)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      72,
+      0,
+      0
+     ],
+     "name": "Card Multisample (101)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      74,
+      0,
+      0
+     ],
+     "name": "Card Multisample (102)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      76,
+      0,
+      0
+     ],
+     "name": "Card Multisample (103)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      78,
+      0,
+      0
+     ],
+     "name": "Card Multisample (104)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      80,
+      0,
+      0
+     ],
+     "name": "Card Multisample (105)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      82,
+      0,
+      0
+     ],
+     "name": "Card Multisample (106)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      84,
+      0,
+      0
+     ],
+     "name": "Card Multisample (107)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      86,
+      0,
+      0
+     ],
+     "name": "Card Multisample (108)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      88,
+      0,
+      0
+     ],
+     "name": "Card Multisample (109)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      90,
+      0,
+      0
+     ],
+     "name": "Card Multisample (110)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      92,
+      0,
+      0
+     ],
+     "name": "Card Multisample (111)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      94,
+      0,
+      0
+     ],
+     "name": "Card Multisample (112)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      96,
+      0,
+      0
+     ],
+     "name": "Card Multisample (113)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      98,
+      0,
+      0
+     ],
+     "name": "Card Multisample (114)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      100,
+      0,
+      0
+     ],
+     "name": "Card Multisample (115)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      102,
+      0,
+      0
+     ],
+     "name": "Card Multisample (116)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      104,
+      0,
+      0
+     ],
+     "name": "Card Multisample (117)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      106,
+      0,
+      0
+     ],
+     "name": "Card Multisample (118)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      108,
+      0,
+      0
+     ],
+     "name": "Card Multisample (119)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      110,
+      0,
+      0
+     ],
+     "name": "Card Multisample (120)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      112,
+      0,
+      0
+     ],
+     "name": "Card Multisample (121)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      114,
+      0,
+      0
+     ],
+     "name": "Card Multisample (122)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      116,
+      0,
+      0
+     ],
+     "name": "Card Multisample (123)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      118,
+      0,
+      0
+     ],
+     "name": "Card Multisample (124)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      120,
+      0,
+      0
+     ],
+     "name": "Card Multisample (125)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      122,
+      0,
+      0
+     ],
+     "name": "Card Multisample (126)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      124,
+      0,
+      0
+     ],
+     "name": "Card Multisample (127)",
+     "block": "xr-multisample"
+    },
+    {
+     "addr": [
+      105,
+      126,
+      0,
+      0
+     ],
+     "name": "Card Multisample (128)",
+     "block": "xr-multisample"
     }
    ]
   },
@@ -670,6 +9030,150 @@
      ],
      "name": "Performance Part (Part 16)",
      "block": "xr-performance-part"
+    },
+    {
+     "addr": [
+      0,
+      80,
+      0
+     ],
+     "name": "Performance Zone (Channel 1)",
+     "block": "xr-performance-zone"
+    },
+    {
+     "addr": [
+      0,
+      81,
+      0
+     ],
+     "name": "Performance Zone (Channel 2)",
+     "block": "xr-performance-zone"
+    },
+    {
+     "addr": [
+      0,
+      82,
+      0
+     ],
+     "name": "Performance Zone (Channel 3)",
+     "block": "xr-performance-zone"
+    },
+    {
+     "addr": [
+      0,
+      83,
+      0
+     ],
+     "name": "Performance Zone (Channel 4)",
+     "block": "xr-performance-zone"
+    },
+    {
+     "addr": [
+      0,
+      84,
+      0
+     ],
+     "name": "Performance Zone (Channel 5)",
+     "block": "xr-performance-zone"
+    },
+    {
+     "addr": [
+      0,
+      85,
+      0
+     ],
+     "name": "Performance Zone (Channel 6)",
+     "block": "xr-performance-zone"
+    },
+    {
+     "addr": [
+      0,
+      86,
+      0
+     ],
+     "name": "Performance Zone (Channel 7)",
+     "block": "xr-performance-zone"
+    },
+    {
+     "addr": [
+      0,
+      87,
+      0
+     ],
+     "name": "Performance Zone (Channel 8)",
+     "block": "xr-performance-zone"
+    },
+    {
+     "addr": [
+      0,
+      88,
+      0
+     ],
+     "name": "Performance Zone (Channel 9)",
+     "block": "xr-performance-zone"
+    },
+    {
+     "addr": [
+      0,
+      89,
+      0
+     ],
+     "name": "Performance Zone (Channel 10)",
+     "block": "xr-performance-zone"
+    },
+    {
+     "addr": [
+      0,
+      90,
+      0
+     ],
+     "name": "Performance Zone (Channel 11)",
+     "block": "xr-performance-zone"
+    },
+    {
+     "addr": [
+      0,
+      91,
+      0
+     ],
+     "name": "Performance Zone (Channel 12)",
+     "block": "xr-performance-zone"
+    },
+    {
+     "addr": [
+      0,
+      92,
+      0
+     ],
+     "name": "Performance Zone (Channel 13)",
+     "block": "xr-performance-zone"
+    },
+    {
+     "addr": [
+      0,
+      93,
+      0
+     ],
+     "name": "Performance Zone (Channel 14)",
+     "block": "xr-performance-zone"
+    },
+    {
+     "addr": [
+      0,
+      94,
+      0
+     ],
+     "name": "Performance Zone (Channel 15)",
+     "block": "xr-performance-zone"
+    },
+    {
+     "addr": [
+      0,
+      95,
+      0
+     ],
+     "name": "Performance Zone (Channel 16)",
+     "block": "xr-performance-zone"
     },
     {
      "addr": [
@@ -1787,6 +10291,1254 @@
     }
    ]
   },
+  "xr-sample-edit": {
+   "name": "Sample Edit",
+   "entries": [
+    {
+     "addr": [
+      0,
+      0,
+      0
+     ],
+     "name": "Sample Select",
+     "block": "xr-sample-select"
+    },
+    {
+     "addr": [
+      0,
+      16,
+      0
+     ],
+     "name": "Sample Modify",
+     "block": "xr-sample-modify"
+    },
+    {
+     "addr": [
+      0,
+      32,
+      0
+     ],
+     "name": "Sample Preview",
+     "block": "xr-sample-preview"
+    },
+    {
+     "addr": [
+      0,
+      48,
+      0
+     ],
+     "name": "Sample Wave",
+     "block": "xr-sample-wave"
+    },
+    {
+     "addr": [
+      0,
+      64,
+      0
+     ],
+     "name": "Sample Utility",
+     "block": "xr-sample-utility"
+    }
+   ]
+  },
+  "xr-sample": {
+   "name": "Sample",
+   "entries": [
+    {
+     "addr": [
+      0,
+      0,
+      0
+     ],
+     "name": "Sample Common",
+     "block": "xr-sample-common"
+    },
+    {
+     "addr": [
+      0,
+      0,
+      36
+     ],
+     "name": "Sample Beat Point",
+     "block": "xr-sample-beat-point"
+    },
+    {
+     "addr": [
+      0,
+      4,
+      28
+     ],
+     "name": "Sample Misc",
+     "block": "xr-sample-misc"
+    }
+   ]
+  },
+  "xr-multisample": {
+   "name": "Multisample",
+   "entries": [
+    {
+     "addr": [
+      0,
+      0,
+      0
+     ],
+     "name": "Multisample Common",
+     "block": "xr-multisample-common"
+    },
+    {
+     "addr": [
+      0,
+      16,
+      0
+     ],
+     "name": "Multisample Wave (Key # 0)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      17,
+      0
+     ],
+     "name": "Multisample Wave (Key # 1)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      18,
+      0
+     ],
+     "name": "Multisample Wave (Key # 2)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      19,
+      0
+     ],
+     "name": "Multisample Wave (Key # 3)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      20,
+      0
+     ],
+     "name": "Multisample Wave (Key # 4)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      21,
+      0
+     ],
+     "name": "Multisample Wave (Key # 5)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      22,
+      0
+     ],
+     "name": "Multisample Wave (Key # 6)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      23,
+      0
+     ],
+     "name": "Multisample Wave (Key # 7)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      24,
+      0
+     ],
+     "name": "Multisample Wave (Key # 8)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      25,
+      0
+     ],
+     "name": "Multisample Wave (Key # 9)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      26,
+      0
+     ],
+     "name": "Multisample Wave (Key # 10)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      27,
+      0
+     ],
+     "name": "Multisample Wave (Key # 11)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      28,
+      0
+     ],
+     "name": "Multisample Wave (Key # 12)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      29,
+      0
+     ],
+     "name": "Multisample Wave (Key # 13)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      30,
+      0
+     ],
+     "name": "Multisample Wave (Key # 14)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      31,
+      0
+     ],
+     "name": "Multisample Wave (Key # 15)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      32,
+      0
+     ],
+     "name": "Multisample Wave (Key # 16)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      33,
+      0
+     ],
+     "name": "Multisample Wave (Key # 17)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      34,
+      0
+     ],
+     "name": "Multisample Wave (Key # 18)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      35,
+      0
+     ],
+     "name": "Multisample Wave (Key # 19)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      36,
+      0
+     ],
+     "name": "Multisample Wave (Key # 20)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      37,
+      0
+     ],
+     "name": "Multisample Wave (Key # 21)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      38,
+      0
+     ],
+     "name": "Multisample Wave (Key # 22)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      39,
+      0
+     ],
+     "name": "Multisample Wave (Key # 23)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      40,
+      0
+     ],
+     "name": "Multisample Wave (Key # 24)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      41,
+      0
+     ],
+     "name": "Multisample Wave (Key # 25)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      42,
+      0
+     ],
+     "name": "Multisample Wave (Key # 26)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      43,
+      0
+     ],
+     "name": "Multisample Wave (Key # 27)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      44,
+      0
+     ],
+     "name": "Multisample Wave (Key # 28)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      45,
+      0
+     ],
+     "name": "Multisample Wave (Key # 29)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      46,
+      0
+     ],
+     "name": "Multisample Wave (Key # 30)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      47,
+      0
+     ],
+     "name": "Multisample Wave (Key # 31)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      48,
+      0
+     ],
+     "name": "Multisample Wave (Key # 32)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      49,
+      0
+     ],
+     "name": "Multisample Wave (Key # 33)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      50,
+      0
+     ],
+     "name": "Multisample Wave (Key # 34)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      51,
+      0
+     ],
+     "name": "Multisample Wave (Key # 35)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      52,
+      0
+     ],
+     "name": "Multisample Wave (Key # 36)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      53,
+      0
+     ],
+     "name": "Multisample Wave (Key # 37)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      54,
+      0
+     ],
+     "name": "Multisample Wave (Key # 38)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      55,
+      0
+     ],
+     "name": "Multisample Wave (Key # 39)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      56,
+      0
+     ],
+     "name": "Multisample Wave (Key # 40)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      57,
+      0
+     ],
+     "name": "Multisample Wave (Key # 41)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      58,
+      0
+     ],
+     "name": "Multisample Wave (Key # 42)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      59,
+      0
+     ],
+     "name": "Multisample Wave (Key # 43)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      60,
+      0
+     ],
+     "name": "Multisample Wave (Key # 44)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      61,
+      0
+     ],
+     "name": "Multisample Wave (Key # 45)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      62,
+      0
+     ],
+     "name": "Multisample Wave (Key # 46)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      63,
+      0
+     ],
+     "name": "Multisample Wave (Key # 47)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      64,
+      0
+     ],
+     "name": "Multisample Wave (Key # 48)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      65,
+      0
+     ],
+     "name": "Multisample Wave (Key # 49)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      66,
+      0
+     ],
+     "name": "Multisample Wave (Key # 50)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      67,
+      0
+     ],
+     "name": "Multisample Wave (Key # 51)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      68,
+      0
+     ],
+     "name": "Multisample Wave (Key # 52)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      69,
+      0
+     ],
+     "name": "Multisample Wave (Key # 53)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      70,
+      0
+     ],
+     "name": "Multisample Wave (Key # 54)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      71,
+      0
+     ],
+     "name": "Multisample Wave (Key # 55)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      72,
+      0
+     ],
+     "name": "Multisample Wave (Key # 56)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      73,
+      0
+     ],
+     "name": "Multisample Wave (Key # 57)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      74,
+      0
+     ],
+     "name": "Multisample Wave (Key # 58)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      75,
+      0
+     ],
+     "name": "Multisample Wave (Key # 59)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      76,
+      0
+     ],
+     "name": "Multisample Wave (Key # 60)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      77,
+      0
+     ],
+     "name": "Multisample Wave (Key # 61)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      78,
+      0
+     ],
+     "name": "Multisample Wave (Key # 62)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      79,
+      0
+     ],
+     "name": "Multisample Wave (Key # 63)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      80,
+      0
+     ],
+     "name": "Multisample Wave (Key # 64)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      81,
+      0
+     ],
+     "name": "Multisample Wave (Key # 65)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      82,
+      0
+     ],
+     "name": "Multisample Wave (Key # 66)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      83,
+      0
+     ],
+     "name": "Multisample Wave (Key # 67)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      84,
+      0
+     ],
+     "name": "Multisample Wave (Key # 68)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      85,
+      0
+     ],
+     "name": "Multisample Wave (Key # 69)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      86,
+      0
+     ],
+     "name": "Multisample Wave (Key # 70)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      87,
+      0
+     ],
+     "name": "Multisample Wave (Key # 71)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      88,
+      0
+     ],
+     "name": "Multisample Wave (Key # 72)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      89,
+      0
+     ],
+     "name": "Multisample Wave (Key # 73)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      90,
+      0
+     ],
+     "name": "Multisample Wave (Key # 74)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      91,
+      0
+     ],
+     "name": "Multisample Wave (Key # 75)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      92,
+      0
+     ],
+     "name": "Multisample Wave (Key # 76)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      93,
+      0
+     ],
+     "name": "Multisample Wave (Key # 77)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      94,
+      0
+     ],
+     "name": "Multisample Wave (Key # 78)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      95,
+      0
+     ],
+     "name": "Multisample Wave (Key # 79)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      96,
+      0
+     ],
+     "name": "Multisample Wave (Key # 80)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      97,
+      0
+     ],
+     "name": "Multisample Wave (Key # 81)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      98,
+      0
+     ],
+     "name": "Multisample Wave (Key # 82)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      99,
+      0
+     ],
+     "name": "Multisample Wave (Key # 83)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      100,
+      0
+     ],
+     "name": "Multisample Wave (Key # 84)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      101,
+      0
+     ],
+     "name": "Multisample Wave (Key # 85)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      102,
+      0
+     ],
+     "name": "Multisample Wave (Key # 86)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      103,
+      0
+     ],
+     "name": "Multisample Wave (Key # 87)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      104,
+      0
+     ],
+     "name": "Multisample Wave (Key # 88)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      105,
+      0
+     ],
+     "name": "Multisample Wave (Key # 89)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      106,
+      0
+     ],
+     "name": "Multisample Wave (Key # 90)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      107,
+      0
+     ],
+     "name": "Multisample Wave (Key # 91)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      108,
+      0
+     ],
+     "name": "Multisample Wave (Key # 92)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      109,
+      0
+     ],
+     "name": "Multisample Wave (Key # 93)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      110,
+      0
+     ],
+     "name": "Multisample Wave (Key # 94)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      111,
+      0
+     ],
+     "name": "Multisample Wave (Key # 95)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      112,
+      0
+     ],
+     "name": "Multisample Wave (Key # 96)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      113,
+      0
+     ],
+     "name": "Multisample Wave (Key # 97)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      114,
+      0
+     ],
+     "name": "Multisample Wave (Key # 98)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      115,
+      0
+     ],
+     "name": "Multisample Wave (Key # 99)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      116,
+      0
+     ],
+     "name": "Multisample Wave (Key # 100)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      117,
+      0
+     ],
+     "name": "Multisample Wave (Key # 101)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      118,
+      0
+     ],
+     "name": "Multisample Wave (Key # 102)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      119,
+      0
+     ],
+     "name": "Multisample Wave (Key # 103)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      120,
+      0
+     ],
+     "name": "Multisample Wave (Key # 104)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      121,
+      0
+     ],
+     "name": "Multisample Wave (Key # 105)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      122,
+      0
+     ],
+     "name": "Multisample Wave (Key # 106)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      123,
+      0
+     ],
+     "name": "Multisample Wave (Key # 107)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      124,
+      0
+     ],
+     "name": "Multisample Wave (Key # 108)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      125,
+      0
+     ],
+     "name": "Multisample Wave (Key # 109)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      126,
+      0
+     ],
+     "name": "Multisample Wave (Key # 110)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      0,
+      127,
+      0
+     ],
+     "name": "Multisample Wave (Key # 111)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      0,
+      0
+     ],
+     "name": "Multisample Wave (Key # 112)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      1,
+      0
+     ],
+     "name": "Multisample Wave (Key # 113)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      2,
+      0
+     ],
+     "name": "Multisample Wave (Key # 114)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      3,
+      0
+     ],
+     "name": "Multisample Wave (Key # 115)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      4,
+      0
+     ],
+     "name": "Multisample Wave (Key # 116)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      5,
+      0
+     ],
+     "name": "Multisample Wave (Key # 117)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      6,
+      0
+     ],
+     "name": "Multisample Wave (Key # 118)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      7,
+      0
+     ],
+     "name": "Multisample Wave (Key # 119)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      8,
+      0
+     ],
+     "name": "Multisample Wave (Key # 120)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      9,
+      0
+     ],
+     "name": "Multisample Wave (Key # 121)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      10,
+      0
+     ],
+     "name": "Multisample Wave (Key # 122)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      11,
+      0
+     ],
+     "name": "Multisample Wave (Key # 123)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      12,
+      0
+     ],
+     "name": "Multisample Wave (Key # 124)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      13,
+      0
+     ],
+     "name": "Multisample Wave (Key # 125)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      14,
+      0
+     ],
+     "name": "Multisample Wave (Key # 126)",
+     "block": "xr-multisample-wave"
+    },
+    {
+     "addr": [
+      1,
+      15,
+      0
+     ],
+     "name": "Multisample Wave (Key # 127)",
+     "block": "xr-multisample-wave"
+    }
+   ]
+  },
   "xr-setup": {
    "name": "Setup",
    "params": [
@@ -1851,22 +11603,25 @@
      "offset": 7,
      "size": 1,
      "bits": 7,
-     "name": "(reserved 0x07)",
-     "ignored": true
+     "name": "Pad Patch Bank Select MSB (CC# 0)",
+     "min": 0,
+     "max": 127
     },
     {
      "offset": 8,
      "size": 1,
      "bits": 7,
-     "name": "(reserved 0x08)",
-     "ignored": true
+     "name": "Pad Patch Bank Select LSB (CC# 32)",
+     "min": 0,
+     "max": 127
     },
     {
      "offset": 9,
      "size": 1,
      "bits": 7,
-     "name": "(reserved 0x09)",
-     "ignored": true
+     "name": "Pad Patch Program Number (PC)",
+     "min": 0,
+     "max": 127
     },
     {
      "offset": 10,
@@ -1926,29 +11681,37 @@
      "offset": 16,
      "size": 1,
      "bits": 1,
-     "name": "(reserved 0x10)",
-     "ignored": true
+     "name": "Patch Mode Chorus Source",
+     "min": 0,
+     "max": 1,
+     "display": "KBD, PAD"
     },
     {
      "offset": 17,
      "size": 1,
      "bits": 1,
-     "name": "(reserved 0x11)",
-     "ignored": true
+     "name": "Patch Mode Reverb Source",
+     "min": 0,
+     "max": 1,
+     "display": "KBD, PAD"
     },
     {
      "offset": 18,
      "size": 1,
      "bits": 4,
-     "name": "(reserved 0x12)",
-     "ignored": true
+     "name": "Transpose Value",
+     "min": 59,
+     "max": 70,
+     "display": "-5 - +6"
     },
     {
      "offset": 19,
      "size": 1,
      "bits": 3,
-     "name": "(reserved 0x13)",
-     "ignored": true
+     "name": "Octave Shift",
+     "min": 61,
+     "max": 67,
+     "display": "-3 - +3"
     },
     {
      "offset": 20,
@@ -2291,8 +12054,10 @@
      "offset": 11,
      "size": 1,
      "bits": 4,
-     "name": "(reserved 0x0b)",
-     "ignored": true
+     "name": "Pad Patch Rx/Tx Channel",
+     "min": 0,
+     "max": 15,
+     "display": "1 - 16"
     },
     {
      "offset": 12,
@@ -4743,6 +14508,208 @@
     }
    ],
    "size": 49
+  },
+  "xr-performance-zone": {
+   "name": "Performance Zone",
+   "size": 27,
+   "params": [
+    {
+     "offset": 0,
+     "size": 1,
+     "bits": 5,
+     "name": "(reserved 0x00)",
+     "ignored": true
+    },
+    {
+     "offset": 1,
+     "size": 1,
+     "bits": 1,
+     "name": "Zone Switch",
+     "min": 0,
+     "max": 1,
+     "display": "OFF, ON"
+    },
+    {
+     "offset": 2,
+     "size": 1,
+     "bits": 1,
+     "name": "(reserved 0x02)",
+     "ignored": true
+    },
+    {
+     "offset": 3,
+     "size": 2,
+     "bits": 4,
+     "name": "External Bank Select MSB (CC# 0)",
+     "min": 0,
+     "max": 128,
+     "display": "0 - 127, NO-SEND"
+    },
+    {
+     "offset": 5,
+     "size": 1,
+     "bits": 7,
+     "name": "External Bank Select LSB (CC# 32)",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 6,
+     "size": 2,
+     "bits": 4,
+     "name": "External Program Number (PC)",
+     "min": 0,
+     "max": 128,
+     "display": "0 - 127, NO-SEND"
+    },
+    {
+     "offset": 8,
+     "size": 2,
+     "bits": 4,
+     "name": "External Level (CC# 7)",
+     "min": 0,
+     "max": 128,
+     "display": "0 - 127, NO-SEND"
+    },
+    {
+     "offset": 10,
+     "size": 2,
+     "bits": 4,
+     "name": "External Pan (CC# 10)",
+     "min": 0,
+     "max": 128,
+     "display": "L64 - 63R, NO-SEND"
+    },
+    {
+     "offset": 12,
+     "size": 1,
+     "bits": 7,
+     "name": "Keyboard Range Lower",
+     "min": 0,
+     "max": 127,
+     "display": "C-1 - UPPER"
+    },
+    {
+     "offset": 13,
+     "size": 1,
+     "bits": 7,
+     "name": "Keyboard Range Upper",
+     "min": 0,
+     "max": 127,
+     "display": "LOWER - G9"
+    },
+    {
+     "offset": 14,
+     "size": 1,
+     "bits": 1,
+     "name": "Control Bender",
+     "min": 0,
+     "max": 1,
+     "display": "OFF, ON"
+    },
+    {
+     "offset": 15,
+     "size": 1,
+     "bits": 1,
+     "name": "Control Aftertouch",
+     "min": 0,
+     "max": 1,
+     "display": "OFF, ON"
+    },
+    {
+     "offset": 16,
+     "size": 1,
+     "bits": 1,
+     "name": "Control Modulation",
+     "min": 0,
+     "max": 1,
+     "display": "OFF, ON"
+    },
+    {
+     "offset": 17,
+     "size": 1,
+     "bits": 1,
+     "name": "Control Hold Pedal",
+     "min": 0,
+     "max": 1,
+     "display": "OFF, ON"
+    },
+    {
+     "offset": 18,
+     "size": 1,
+     "bits": 1,
+     "name": "Control Pedal",
+     "min": 0,
+     "max": 1,
+     "display": "OFF, ON"
+    },
+    {
+     "offset": 19,
+     "size": 1,
+     "bits": 1,
+     "name": "(reserved 0x13)",
+     "ignored": true
+    },
+    {
+     "offset": 20,
+     "size": 1,
+     "bits": 1,
+     "name": "Control D Beam",
+     "min": 0,
+     "max": 1,
+     "display": "OFF, ON"
+    },
+    {
+     "offset": 21,
+     "size": 1,
+     "bits": 1,
+     "name": "Control Knob 1",
+     "min": 0,
+     "max": 1,
+     "display": "OFF, ON"
+    },
+    {
+     "offset": 22,
+     "size": 1,
+     "bits": 1,
+     "name": "Control Knob 2",
+     "min": 0,
+     "max": 1,
+     "display": "OFF, ON"
+    },
+    {
+     "offset": 23,
+     "size": 1,
+     "bits": 1,
+     "name": "Control Knob 3",
+     "min": 0,
+     "max": 1,
+     "display": "OFF, ON"
+    },
+    {
+     "offset": 24,
+     "size": 1,
+     "bits": 1,
+     "name": "Control Knob 4",
+     "min": 0,
+     "max": 1,
+     "display": "OFF, ON"
+    },
+    {
+     "offset": 25,
+     "size": 1,
+     "bits": 1,
+     "name": "(reserved 0x19)",
+     "ignored": true
+    },
+    {
+     "offset": 26,
+     "size": 1,
+     "bits": 1,
+     "name": "(reserved 0x1a)",
+     "ignored": true
+    }
+   ]
   },
   "xr-performance-controller": {
    "name": "Performance Controller",
@@ -8031,7 +17998,137 @@
      "bits": 7,
      "name": "Patch Category",
      "min": 0,
-     "max": 127
+     "max": 127,
+     "labels": [
+      "--- (NO ASSIGN)",
+      "PNO (AC.PIANO)",
+      "EP (EL.PIANO)",
+      "KEY (KEYBOARDS)",
+      "BEL (BELL)",
+      "MLT (MALLET)",
+      "ORG (ORGAN)",
+      "ACD (ACCORDION)",
+      "HRM (HARMONICA)",
+      "AGT (AC.GUITAR)",
+      "EGT (EL.GUITAR)",
+      "DGT (DIST.GUITAR)",
+      "BS (BASS)",
+      "SBS (SYNTH BASS)",
+      "STR (STRINGS)",
+      "ORC (ORCHESTRA)",
+      "HIT (HIT&STAB)",
+      "WND (WIND)",
+      "FLT (FLUTE)",
+      "BRS (AC.BRASS)",
+      "SBR (SYNTH BRASS)",
+      "SAX (SAX)",
+      "HLD (HARD LEAD)",
+      "SLD (SOFT LEAD)",
+      "TEK (TECHNO SYNTH)",
+      "PLS (PULSATING)",
+      "FX (SYNTH FX)",
+      "SYN (OTHER SYNTH)",
+      "BPD (BRIGHT PAD)",
+      "SPD (SOFT PAD)",
+      "VOX (VOX)",
+      "PLK (PLUCKED)",
+      "ETH (ETHNIC)",
+      "FRT (FRETTED)",
+      "PRC (PERCUSSION)",
+      "SFX (SOUND FX)",
+      "BTS (BEAT&GROOVE)",
+      "DRM (DRUMS)",
+      "CMB (COMBINATION)",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49",
+      "50",
+      "51",
+      "52",
+      "53",
+      "54",
+      "55",
+      "56",
+      "57",
+      "58",
+      "59",
+      "60",
+      "61",
+      "62",
+      "63",
+      "64",
+      "65",
+      "66",
+      "67",
+      "68",
+      "69",
+      "70",
+      "71",
+      "72",
+      "73",
+      "74",
+      "75",
+      "76",
+      "77",
+      "78",
+      "79",
+      "80",
+      "81",
+      "82",
+      "83",
+      "84",
+      "85",
+      "86",
+      "87",
+      "88",
+      "89",
+      "90",
+      "91",
+      "92",
+      "93",
+      "94",
+      "95",
+      "96",
+      "97",
+      "98",
+      "99",
+      "100",
+      "101",
+      "102",
+      "103",
+      "104",
+      "105",
+      "106",
+      "107",
+      "108",
+      "109",
+      "110",
+      "111",
+      "112",
+      "113",
+      "114",
+      "115",
+      "116",
+      "117",
+      "118",
+      "119",
+      "120",
+      "121",
+      "122",
+      "123",
+      "124",
+      "125",
+      "126",
+      "127"
+     ]
     },
     {
      "offset": 13,
@@ -8279,7 +18376,8 @@
      "bits": 6,
      "name": "Pitch Bend Range Down",
      "min": 0,
-     "max": 48
+     "max": 48,
+     "display": "0 - -48"
     },
     {
      "offset": 43,
@@ -13504,6 +23602,1633 @@
     }
    ],
    "size": 195
+  },
+  "xr-system-information": {
+   "name": "System Information",
+   "size": 16384,
+   "params": [
+    {
+     "offset": 0,
+     "size": 1,
+     "bits": 7,
+     "name": "UEXP Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 1,
+     "size": 1,
+     "bits": 7,
+     "name": "Performance Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 2,
+     "size": 1,
+     "bits": 7,
+     "name": "Patch Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 3,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Set Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 128,
+     "size": 1,
+     "bits": 7,
+     "name": "Wave Number Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 129,
+     "size": 1,
+     "bits": 7,
+     "name": "Wave A Name Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 130,
+     "size": 1,
+     "bits": 7,
+     "name": "Wave A Name Information 2",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 131,
+     "size": 1,
+     "bits": 7,
+     "name": "Wave B Name Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 132,
+     "size": 1,
+     "bits": 7,
+     "name": "Wave B Name Information 2",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 256,
+     "size": 1,
+     "bits": 7,
+     "name": "Performance Number Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 257,
+     "size": 1,
+     "bits": 7,
+     "name": "Performance Name Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 258,
+     "size": 1,
+     "bits": 7,
+     "name": "Performance Name Information 2",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 384,
+     "size": 1,
+     "bits": 7,
+     "name": "Patch Number Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 385,
+     "size": 1,
+     "bits": 7,
+     "name": "Patch Name Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 386,
+     "size": 1,
+     "bits": 7,
+     "name": "Patch Name Information 2",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 512,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Set Number Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 513,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Set Name Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 514,
+     "size": 1,
+     "bits": 7,
+     "name": "Rhythm Set Name Information 2",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 768,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Number Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 769,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 770,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name Information 2",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 896,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Number Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 897,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name Information",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 898,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name Information 2",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 1920,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Memory Whole",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "offset": 1921,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Memory Remain",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "offset": 2048,
+     "size": 1,
+     "bits": 7,
+     "name": "Write Message",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "offset": 4096,
+     "size": 1,
+     "bits": 7,
+     "name": "Phrase Preview Switch",
+     "min": 0,
+     "max": 16
+    },
+    {
+     "offset": 16256,
+     "size": 1,
+     "bits": 7,
+     "name": "PC Mode Request",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "offset": 16257,
+     "size": 1,
+     "bits": 7,
+     "name": "PC Mode Result",
+     "min": 0,
+     "max": 1
+    }
+   ]
+  },
+  "xr-sample-select": {
+   "name": "Sample Select",
+   "size": 2048,
+   "params": [
+    {
+     "offset": 0,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Select"
+    }
+   ]
+  },
+  "xr-sample-modify": {
+   "name": "Sample Modify",
+   "size": 2048,
+   "params": [
+    {
+     "offset": 0,
+     "size": 1,
+     "bits": 7,
+     "name": "Progress"
+    },
+    {
+     "offset": 1,
+     "size": 1,
+     "bits": 7,
+     "name": "Error"
+    },
+    {
+     "offset": 128,
+     "size": 1,
+     "bits": 7,
+     "name": "Truncate"
+    },
+    {
+     "offset": 256,
+     "size": 1,
+     "bits": 7,
+     "name": "Emphasis"
+    },
+    {
+     "offset": 384,
+     "size": 1,
+     "bits": 7,
+     "name": "Normalize"
+    },
+    {
+     "offset": 512,
+     "size": 1,
+     "bits": 7,
+     "name": "Amp"
+    },
+    {
+     "offset": 640,
+     "size": 1,
+     "bits": 7,
+     "name": "Time Stretch"
+    },
+    {
+     "offset": 768,
+     "size": 1,
+     "bits": 7,
+     "name": "Chop"
+    },
+    {
+     "offset": 769,
+     "size": 1,
+     "bits": 7,
+     "name": "Auto Chop"
+    },
+    {
+     "offset": 770,
+     "size": 1,
+     "bits": 7,
+     "name": "Chop Point"
+    },
+    {
+     "offset": 771,
+     "size": 1,
+     "bits": 7,
+     "name": "Chop Point Clear"
+    },
+    {
+     "offset": 772,
+     "size": 1,
+     "bits": 7,
+     "name": "Chop Point Size"
+    },
+    {
+     "offset": 773,
+     "size": 1,
+     "bits": 7,
+     "name": "Chop Result"
+    },
+    {
+     "offset": 774,
+     "size": 1,
+     "bits": 7,
+     "name": "Auto Chop Result"
+    },
+    {
+     "offset": 896,
+     "size": 1,
+     "bits": 7,
+     "name": "Combine"
+    }
+   ]
+  },
+  "xr-sample-preview": {
+   "name": "Sample Preview",
+   "size": 2048,
+   "params": [
+    {
+     "offset": 0,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Preview"
+    },
+    {
+     "offset": 1,
+     "size": 1,
+     "bits": 7,
+     "name": "Chop Preview"
+    },
+    {
+     "offset": 16,
+     "size": 5,
+     "bits": 7,
+     "name": "Preview Frame"
+    }
+   ]
+  },
+  "xr-sample-wave": {
+   "name": "Sample Wave",
+   "size": 2048,
+   "params": [
+    {
+     "offset": 0,
+     "size": 1,
+     "bits": 7,
+     "name": "Request"
+    },
+    {
+     "offset": 1,
+     "size": 1,
+     "bits": 7,
+     "name": "Data"
+    }
+   ]
+  },
+  "xr-sample-utility": {
+   "name": "Sample Utility",
+   "size": 2048,
+   "params": [
+    {
+     "offset": 0,
+     "size": 1,
+     "bits": 7,
+     "name": "Unload"
+    },
+    {
+     "offset": 1,
+     "size": 1,
+     "bits": 7,
+     "name": "Unload Result"
+    }
+   ]
+  },
+  "xr-sample-common": {
+   "name": "Sample Common",
+   "size": 36,
+   "params": [
+    {
+     "offset": 0,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name 1",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 1,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name 2",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 2,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name 3",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 3,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name 4",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 4,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name 5",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 5,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name 6",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 6,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name 7",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 7,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name 8",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 8,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name 9",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 9,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name 10",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 10,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name 11",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 11,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name 12",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 12,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name 13",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 13,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name 14",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 14,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name 15",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 15,
+     "size": 1,
+     "bits": 7,
+     "name": "Sample Name 16",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 16,
+     "size": 5,
+     "bits": 7,
+     "name": "Start Index",
+     "min": 0,
+     "max": 536870911
+    },
+    {
+     "offset": 21,
+     "size": 5,
+     "bits": 7,
+     "name": "Loop Index",
+     "min": 0,
+     "max": 536870911
+    },
+    {
+     "offset": 26,
+     "size": 5,
+     "bits": 7,
+     "name": "End Index",
+     "min": 0,
+     "max": 536870911
+    },
+    {
+     "offset": 31,
+     "size": 5,
+     "bits": 7,
+     "name": "Absolute End Index",
+     "min": 0,
+     "max": 536870911
+    }
+   ]
+  },
+  "xr-sample-beat-point": {
+   "name": "Sample Beat Point",
+   "size": 504,
+   "params": [
+    {
+     "offset": 0,
+     "size": 1,
+     "bits": 7,
+     "name": "Beat Data Size",
+     "min": 0,
+     "max": 100
+    },
+    {
+     "offset": 1,
+     "size": 1,
+     "bits": 7,
+     "name": "Start Beat Point",
+     "min": 0,
+     "max": 99
+    },
+    {
+     "offset": 2,
+     "size": 1,
+     "bits": 7,
+     "name": "Loop Start Beat Point",
+     "min": 0,
+     "max": 99
+    },
+    {
+     "offset": 3,
+     "size": 1,
+     "bits": 7,
+     "name": "End Beat Point",
+     "min": 0,
+     "max": 99
+    },
+    {
+     "offset": 4,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 1"
+    },
+    {
+     "offset": 9,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 2"
+    },
+    {
+     "offset": 14,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 3"
+    },
+    {
+     "offset": 19,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 4"
+    },
+    {
+     "offset": 24,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 5"
+    },
+    {
+     "offset": 29,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 6"
+    },
+    {
+     "offset": 34,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 7"
+    },
+    {
+     "offset": 39,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 8"
+    },
+    {
+     "offset": 44,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 9"
+    },
+    {
+     "offset": 49,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 10"
+    },
+    {
+     "offset": 54,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 11"
+    },
+    {
+     "offset": 59,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 12"
+    },
+    {
+     "offset": 64,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 13"
+    },
+    {
+     "offset": 69,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 14"
+    },
+    {
+     "offset": 74,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 15"
+    },
+    {
+     "offset": 79,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 16"
+    },
+    {
+     "offset": 84,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 17"
+    },
+    {
+     "offset": 89,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 18"
+    },
+    {
+     "offset": 94,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 19"
+    },
+    {
+     "offset": 99,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 20"
+    },
+    {
+     "offset": 104,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 21"
+    },
+    {
+     "offset": 109,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 22"
+    },
+    {
+     "offset": 114,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 23"
+    },
+    {
+     "offset": 119,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 24"
+    },
+    {
+     "offset": 124,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 25"
+    },
+    {
+     "offset": 129,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 26"
+    },
+    {
+     "offset": 134,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 27"
+    },
+    {
+     "offset": 139,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 28"
+    },
+    {
+     "offset": 144,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 29"
+    },
+    {
+     "offset": 149,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 30"
+    },
+    {
+     "offset": 154,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 31"
+    },
+    {
+     "offset": 159,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 32"
+    },
+    {
+     "offset": 164,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 33"
+    },
+    {
+     "offset": 169,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 34"
+    },
+    {
+     "offset": 174,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 35"
+    },
+    {
+     "offset": 179,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 36"
+    },
+    {
+     "offset": 184,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 37"
+    },
+    {
+     "offset": 189,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 38"
+    },
+    {
+     "offset": 194,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 39"
+    },
+    {
+     "offset": 199,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 40"
+    },
+    {
+     "offset": 204,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 41"
+    },
+    {
+     "offset": 209,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 42"
+    },
+    {
+     "offset": 214,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 43"
+    },
+    {
+     "offset": 219,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 44"
+    },
+    {
+     "offset": 224,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 45"
+    },
+    {
+     "offset": 229,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 46"
+    },
+    {
+     "offset": 234,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 47"
+    },
+    {
+     "offset": 239,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 48"
+    },
+    {
+     "offset": 244,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 49"
+    },
+    {
+     "offset": 249,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 50"
+    },
+    {
+     "offset": 254,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 51"
+    },
+    {
+     "offset": 259,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 52"
+    },
+    {
+     "offset": 264,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 53"
+    },
+    {
+     "offset": 269,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 54"
+    },
+    {
+     "offset": 274,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 55"
+    },
+    {
+     "offset": 279,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 56"
+    },
+    {
+     "offset": 284,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 57"
+    },
+    {
+     "offset": 289,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 58"
+    },
+    {
+     "offset": 294,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 59"
+    },
+    {
+     "offset": 299,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 60"
+    },
+    {
+     "offset": 304,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 61"
+    },
+    {
+     "offset": 309,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 62"
+    },
+    {
+     "offset": 314,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 63"
+    },
+    {
+     "offset": 319,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 64"
+    },
+    {
+     "offset": 324,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 65"
+    },
+    {
+     "offset": 329,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 66"
+    },
+    {
+     "offset": 334,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 67"
+    },
+    {
+     "offset": 339,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 68"
+    },
+    {
+     "offset": 344,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 69"
+    },
+    {
+     "offset": 349,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 70"
+    },
+    {
+     "offset": 354,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 71"
+    },
+    {
+     "offset": 359,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 72"
+    },
+    {
+     "offset": 364,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 73"
+    },
+    {
+     "offset": 369,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 74"
+    },
+    {
+     "offset": 374,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 75"
+    },
+    {
+     "offset": 379,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 76"
+    },
+    {
+     "offset": 384,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 77"
+    },
+    {
+     "offset": 389,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 78"
+    },
+    {
+     "offset": 394,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 79"
+    },
+    {
+     "offset": 399,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 80"
+    },
+    {
+     "offset": 404,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 81"
+    },
+    {
+     "offset": 409,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 82"
+    },
+    {
+     "offset": 414,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 83"
+    },
+    {
+     "offset": 419,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 84"
+    },
+    {
+     "offset": 424,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 85"
+    },
+    {
+     "offset": 429,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 86"
+    },
+    {
+     "offset": 434,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 87"
+    },
+    {
+     "offset": 439,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 88"
+    },
+    {
+     "offset": 444,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 89"
+    },
+    {
+     "offset": 449,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 90"
+    },
+    {
+     "offset": 454,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 91"
+    },
+    {
+     "offset": 459,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 92"
+    },
+    {
+     "offset": 464,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 93"
+    },
+    {
+     "offset": 469,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 94"
+    },
+    {
+     "offset": 474,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 95"
+    },
+    {
+     "offset": 479,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 96"
+    },
+    {
+     "offset": 484,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 97"
+    },
+    {
+     "offset": 489,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 98"
+    },
+    {
+     "offset": 494,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 99"
+    },
+    {
+     "offset": 499,
+     "size": 5,
+     "bits": 7,
+     "name": "Beat Point 100"
+    }
+   ]
+  },
+  "xr-sample-misc": {
+   "name": "Sample Misc",
+   "size": 16,
+   "params": [
+    {
+     "offset": 0,
+     "size": 2,
+     "bits": 4,
+     "name": "Start Point Fine",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "offset": 2,
+     "size": 2,
+     "bits": 4,
+     "name": "Loop Start Point Fine",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "offset": 4,
+     "size": 2,
+     "bits": 4,
+     "name": "Loop End Point Fine",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "offset": 6,
+     "size": 1,
+     "bits": 7,
+     "name": "Loop Mode",
+     "min": 0,
+     "max": 3,
+     "labels": [
+      "FWD",
+      "ONE-SHOT",
+      "REV",
+      "REV-ONE"
+     ]
+    },
+    {
+     "offset": 7,
+     "size": 1,
+     "bits": 7,
+     "name": "Loop Tune",
+     "min": 14,
+     "max": 114,
+     "display": "-50 - +50"
+    },
+    {
+     "offset": 8,
+     "size": 1,
+     "bits": 7,
+     "name": "Original Key",
+     "min": 0,
+     "max": 127,
+     "labels": [
+      "0(C -1)",
+      "1(C#-1)",
+      "2(D -1)",
+      "3(Eb-1)",
+      "4(E -1)",
+      "5(F -1)",
+      "6(F#-1)",
+      "7(G -1)",
+      "8(G#-1)",
+      "9(A -1)",
+      "10(Bb-1)",
+      "11(B -1)",
+      "12(C 0)",
+      "13(C# 0)",
+      "14(D 0)",
+      "15(Eb 0)",
+      "16(E 0)",
+      "17(F 0)",
+      "18(F# 0)",
+      "19(G 0)",
+      "20(G# 0)",
+      "21(A 0)",
+      "22(Bb 0)",
+      "23(B 0)",
+      "24(C 1)",
+      "25(C# 1)",
+      "26(D 1)",
+      "27(Eb 1)",
+      "28(E 1)",
+      "29(F 1)",
+      "30(F# 1)",
+      "31(G 1)",
+      "32(G# 1)",
+      "33(A 1)",
+      "34(Bb 1)",
+      "35(B 1)",
+      "36(C 2)",
+      "37(C# 2)",
+      "38(D 2)",
+      "39(Eb 2)",
+      "40(E 2)",
+      "41(F 2)",
+      "42(F# 2)",
+      "43(G 2)",
+      "44(G# 2)",
+      "45(A 2)",
+      "46(Bb 2)",
+      "47(B 2)",
+      "48(C 3)",
+      "49(C# 3)",
+      "50(D 3)",
+      "51(Eb 3)",
+      "52(E 3)",
+      "53(F 3)",
+      "54(F# 3)",
+      "55(G 3)",
+      "56(G# 3)",
+      "57(A 3)",
+      "58(Bb 3)",
+      "59(B 3)",
+      "60(C 4)",
+      "61(C# 4)",
+      "62(D 4)",
+      "63(Eb 4)",
+      "64(E 4)",
+      "65(F 4)",
+      "66(F# 4)",
+      "67(G 4)",
+      "68(G# 4)",
+      "69(A 4)",
+      "70(Bb 4)",
+      "71(B 4)",
+      "72(C 5)",
+      "73(C# 5)",
+      "74(D 5)",
+      "75(Eb 5)",
+      "76(E 5)",
+      "77(F 5)",
+      "78(F# 5)",
+      "79(G 5)",
+      "80(G# 5)",
+      "81(A 5)",
+      "82(Bb 5)",
+      "83(B 5)",
+      "84(C 6)",
+      "85(C# 6)",
+      "86(D 6)",
+      "87(Eb 6)",
+      "88(E 6)",
+      "89(F 6)",
+      "90(F# 6)",
+      "91(G 6)",
+      "92(G# 6)",
+      "93(A 6)",
+      "94(Bb 6)",
+      "95(B 6)",
+      "96(C 7)",
+      "97(C# 7)",
+      "98(D 7)",
+      "99(Eb 7)",
+      "100(E 7)",
+      "101(F 7)",
+      "102(F# 7)",
+      "103(G 7)",
+      "104(G# 7)",
+      "105(A 7)",
+      "106(Bb 7)",
+      "107(B 7)",
+      "108(C 8)",
+      "109(C# 8)",
+      "110(D 8)",
+      "111(Eb 8)",
+      "112(E 8)",
+      "113(F 8)",
+      "114(F# 8)",
+      "115(G 8)",
+      "116(G# 8)",
+      "117(A 8)",
+      "118(Bb 8)",
+      "119(B 8)",
+      "120(C 9)",
+      "121(C# 9)",
+      "122(D 9)",
+      "123(Eb 9)",
+      "124(E 9)",
+      "125(F 9)",
+      "126(F# 9)",
+      "127(G 9)"
+     ]
+    },
+    {
+     "offset": 9,
+     "size": 1,
+     "bits": 7,
+     "name": "Time Stretch Window Type",
+     "min": 0,
+     "max": 9,
+     "labels": [
+      "TYPE01",
+      "TYPE02",
+      "TYPE03",
+      "TYPE04",
+      "TYPE05",
+      "TYPE06",
+      "TYPE07",
+      "TYPE08",
+      "TYPE09",
+      "TYPE10"
+     ]
+    },
+    {
+     "offset": 10,
+     "size": 3,
+     "bits": 7,
+     "name": "BPM",
+     "min": 500,
+     "max": 30000
+    },
+    {
+     "offset": 13,
+     "size": 1,
+     "bits": 7,
+     "name": "Gain",
+     "min": 0,
+     "max": 2,
+     "labels": [
+      "0",
+      "+6",
+      "+12"
+     ]
+    },
+    {
+     "offset": 14,
+     "size": 1,
+     "bits": 7,
+     "name": "Level",
+     "min": 1,
+     "max": 127
+    },
+    {
+     "offset": 15,
+     "size": 1,
+     "bits": 7,
+     "name": "Fine Tune",
+     "min": 14,
+     "max": 114,
+     "display": "-50 - +50"
+    }
+   ]
+  },
+  "xr-multisample-common": {
+   "name": "Multisample Common",
+   "size": 12,
+   "params": [
+    {
+     "offset": 0,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 1",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 1,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 2",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 2,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 3",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 3,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 4",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 4,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 5",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 5,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 6",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 6,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 7",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 7,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 8",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 8,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 9",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 9,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 10",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 10,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 11",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    },
+    {
+     "offset": 11,
+     "size": 1,
+     "bits": 7,
+     "name": "Multisample Name 12",
+     "min": 32,
+     "max": 127,
+     "display": "32 - 127 [ASCII]"
+    }
+   ]
+  },
+  "xr-multisample-wave": {
+   "name": "Multisample Wave",
+   "size": 12,
+   "params": [
+    {
+     "offset": 0,
+     "size": 4,
+     "bits": 4,
+     "name": "Wave Group ID",
+     "min": 0,
+     "max": 16384
+    },
+    {
+     "offset": 4,
+     "size": 4,
+     "bits": 4,
+     "name": "Wave Number L",
+     "min": 0,
+     "max": 16384
+    },
+    {
+     "offset": 8,
+     "size": 4,
+     "bits": 4,
+     "name": "Wave Number R",
+     "min": 0,
+     "max": 16384
+    }
+   ]
   }
  }
 }

@@ -2,7 +2,8 @@
 
 A machine's sounds are reached over MIDI by address: its Data Sets (`DT1`) and Data Requests (`RQ1`) name a place in
 a map its MIDI implementation prints, and each parameter has an offset there.  `maps/<model>.json` is that map for
-one model, transcribed from its manual; `tools/maps.py` makes `src/maps.cpp` of all of them (`just maps`), the tables
+one model, transcribed from its manual and, where they know more, from the maker's own editors (a model's section
+says which); `tools/maps.py` makes `src/maps.cpp` of all of them (`just maps`), the tables
 `src/maps.hpp` declares, which is checked in.  The tables keep each parameter's place and range and the place of a
 block's name, not the parameters' names or texts.
 
@@ -194,20 +195,55 @@ starting on a byte (the 22 bytes of an XV's part, then 14), and a zone's six con
 ## The Fantom-XR
 
 `fantomxr`: model ID `00 6B`, which the Fantom-X6, X7 and X8 share; four-byte addresses, a value of more than one
-unit in nibbles.  Its manual's map has temporary areas alone: the setup at `01`, the system at `02` (`xr-system`: its
-common, mastering and external input), the performance at `10` (`xr-performance`: its common, three MFX, chorus,
-reverb, sixteen channels' MIDI, sixteen parts and a controller), each part's patch and rhythm set from `11 00`, a part
-every `00 20` and the rhythm set `00 10` into it (`xr-patch`, `xr-rhythm`), the performance mode's arpeggio, chord and
+unit in nibbles.
+
+**From the XR's manual's MIDI implementation**: the setup at `01`, the system at `02` (`xr-system`: its common,
+mastering and external input), the performance at `10` (`xr-performance`: its common, three MFX, chorus, reverb,
+sixteen channels' MIDI, sixteen parts and a controller), each part's patch and rhythm set from `11 00`, a part every
+`00 20` and the rhythm set `00 10` into it (`xr-patch`, `xr-rhythm`), the performance mode's arpeggio, chord and
 rhythm group at `1E 01` to `1E 03` and the patch mode's at `1E 11` to `1E 13` (`xr-arpeggio`, `xr-chord`,
 `xr-rhythm-group`), and the patch mode's patch and rhythm set at `1F`.  A patch and a rhythm set have the Fantom's
 blocks at its places but for its controller, the chorus with twenty parameters, a tone with the step LFO's type and
-sixteen steps after its LFOs, a rhythm key with two more at its end; the performance has no zones.  The manual names a temporary
-rhythm pattern at `1E 00 00 00` but gives it no block, and gives no user areas: neither is in the map.  The places it
-reserves keep their bits and no range, each named by its offset ("(reserved 0x0e)").  It has no packed records.
+sixteen steps after its LFOs, a rhythm key with two more at its end.  The manual names a temporary rhythm pattern at
+`1E 00 00 00` but gives it no block, nor does anything else: it is not in the map, nor are the user rhythm patterns.
+The places it reserves keep their bits and no range, each named by its offset ("(reserved 0x0e)").  It has no packed
+records.
 
-The keyboards' map is the XR's with their own parameters in places the XR reserves (the pads, the D Beam, the knobs
-and switches, the transpose and octave shift), a second part in the patch mode at `1F 20`, the performance's sixteen
-zones at `00 50`, which take the parts' keyboard ranges, and the system's controller at `00 40`; it is not here.
+**The keyboards' parameters**, in places the XR's manual reserves or leaves out, as the X6/X7/X8's manual prints them
+and Roland's Fantom-X Editor has them too: the setup's pad patch (`07` to `09`), the patch mode's chorus and reverb
+source, transpose and octave shift (`10` to `13`); the system common's pad patch channel (`0B`); the performance's
+sixteen zones at `00 50` (`xr-performance-zone`); and the patch mode's second part, the pads', its patch at `1F 20`
+and rhythm set at `1F 30`.  The editor shows them only with a keyboard connected, and Roland's Fantom-X Librarian reads
+no zones from an XR.  The keyboards' manual has more that is theirs alone, not here: in the XR's reserved places the
+D Beam's, knobs' and pads' settings (the setup's selects, most of the performance controller, a system controller at
+`00 40`), longer arpeggio and rhythm group names; and some places read otherwise, a part's keyboard range reserved
+(the zones have it), a rhythm group's pads where the XR's has notes, the controller's arpeggio and rhythm pattern
+channels as a zone and the pads' channel.
+
+**From Roland's Fantom-X Editor**, which the manuals leave out:
+- the information block at `0F 00` (`xr-system-information`): a Data Request to one of its places asks for a list (of
+  the boards, the names of a bank, the samples), its four size bytes the question, and is answered by a Data Set for
+  each entry; `PC Mode Request` (`7F 00`) 1 enters PC mode and 0 leaves it, and the unit sends `PC Mode Result` as it
+  does;
+- the sample editing block at `0F 01` (`xr-sample-edit`: select, modify, preview, the wave reader and unload, each its
+  own row) and the selected sample's parameters at `0F 02` (`xr-sample`: its name, points, beat points and the rest);
+- the multisample banks, user at `60` and card at `68`, 128 multisamples each `00 02 00 00` apart (`xr-multisample`:
+  its name and a wave for each of 128 keys).  The editor gives these blocks their sizes and their parameters in order
+  but not their offsets, which are taken in that order (they fill the sizes); it reads their names through the
+  information block, and the unit has not been seen to answer at those addresses;
+- the patch category's names and the pitch bend range down's display, which the manual gives as ranges.
+
+**The user memory**, as Roland's Fantom-X Librarian reads it, each record laid out as the temporary one of its kind
+and as many as the XR's manual's specifications give: 64 performances at `20 nn`, 256 patches at `30 nn` and `31 nn`,
+32 rhythm sets from `40 00` every `00 10`, 64 chord forms from `50 00 00 00` every `00 00 02 00`, 128 arpeggio styles
+at `51 nn`, 32 rhythm groups at `58 00 nn`.  The unit takes Data Sets into the user memory only in PC mode; it answers
+Data Requests there in either.  The map cannot say so, and keeps them as any other areas.
+
+Where the editor and the XR's manual differ, the manual's reading is kept: Sound Mode 0 to 4 (the editor's 0 to 5
+has the keyboards' PIANO, which they ignore), the MFX's, chorus's and reverb's Output Assign 0 to 3 (the editor's 0
+to 1), the setup's 52 units (the editor's 20 and then 22 at `14`), the performance controller's 88 (the editor's 31,
+of three switches); in a zone the keyboards' manual reserves `19` and `1A`, which the editor names Control Switch 1
+and 2.
 
 ## The S-700 series
 
