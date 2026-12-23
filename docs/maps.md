@@ -209,6 +209,10 @@ sixteen steps after its LFOs, a rhythm key with two more at its end.  The manual
 The places it reserves keep their bits and no range, each named by its offset ("(reserved 0x0e)"), the keyboards'
 parameters among them (the setup's pad patch, the patch mode's effect sources, transpose and octave shift, the pad
 patch's channel, which `fantomx` has).  It has no zones and one patch-mode part.  It has no packed records.
+A rhythm group's key Mode is 0 to 3 where the manual prints 2 and 3: an XR keeps 0 and 1 from a Data Set, shows them
+on its panel as PTN START and plays them so (its factory groups have 0 at the keys past the twelfth).  What the
+keyboards' map names in the group (a name of sixteen characters, a recommended rhythm set, a note for each key) an XR
+keeps but neither shows past the name's twelfth character nor plays, so those places stay reserved.
 
 **From Roland's Fantom-X Editor**, which the manuals leave out, read from the editor's script and answered by an XR:
 - the information block at `0F 00` (`xr-system-information`): a Data Request to one of its places asks for a list (of

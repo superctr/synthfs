@@ -19416,9 +19416,9 @@
      "size": 1,
      "bits": 7,
      "name": "Note 1 Mode",
-     "min": 2,
+     "min": 0,
      "max": 3,
-     "display": "PTN-START, PTN-STOP"
+     "display": "PTN-START, PTN-START, PTN-START, PTN-STOP"
     },
     {
      "offset": 20,
@@ -19458,9 +19458,9 @@
      "size": 1,
      "bits": 7,
      "name": "Note 2 Mode",
-     "min": 2,
+     "min": 0,
      "max": 3,
-     "display": "PTN-START, PTN-STOP"
+     "display": "PTN-START, PTN-START, PTN-START, PTN-STOP"
     },
     {
      "offset": 26,
@@ -19500,9 +19500,9 @@
      "size": 1,
      "bits": 7,
      "name": "Note 3 Mode",
-     "min": 2,
+     "min": 0,
      "max": 3,
-     "display": "PTN-START, PTN-STOP"
+     "display": "PTN-START, PTN-START, PTN-START, PTN-STOP"
     },
     {
      "offset": 32,
@@ -19542,9 +19542,9 @@
      "size": 1,
      "bits": 7,
      "name": "Note 4 Mode",
-     "min": 2,
+     "min": 0,
      "max": 3,
-     "display": "PTN-START, PTN-STOP"
+     "display": "PTN-START, PTN-START, PTN-START, PTN-STOP"
     },
     {
      "offset": 38,
@@ -19584,9 +19584,9 @@
      "size": 1,
      "bits": 7,
      "name": "Note 5 Mode",
-     "min": 2,
+     "min": 0,
      "max": 3,
-     "display": "PTN-START, PTN-STOP"
+     "display": "PTN-START, PTN-START, PTN-START, PTN-STOP"
     },
     {
      "offset": 44,
@@ -19626,9 +19626,9 @@
      "size": 1,
      "bits": 7,
      "name": "Note 6 Mode",
-     "min": 2,
+     "min": 0,
      "max": 3,
-     "display": "PTN-START, PTN-STOP"
+     "display": "PTN-START, PTN-START, PTN-START, PTN-STOP"
     },
     {
      "offset": 50,
@@ -19668,9 +19668,9 @@
      "size": 1,
      "bits": 7,
      "name": "Note 7 Mode",
-     "min": 2,
+     "min": 0,
      "max": 3,
-     "display": "PTN-START, PTN-STOP"
+     "display": "PTN-START, PTN-START, PTN-START, PTN-STOP"
     },
     {
      "offset": 56,
@@ -19710,9 +19710,9 @@
      "size": 1,
      "bits": 7,
      "name": "Note 8 Mode",
-     "min": 2,
+     "min": 0,
      "max": 3,
-     "display": "PTN-START, PTN-STOP"
+     "display": "PTN-START, PTN-START, PTN-START, PTN-STOP"
     },
     {
      "offset": 62,
@@ -19752,9 +19752,9 @@
      "size": 1,
      "bits": 7,
      "name": "Note 9 Mode",
-     "min": 2,
+     "min": 0,
      "max": 3,
-     "display": "PTN-START, PTN-STOP"
+     "display": "PTN-START, PTN-START, PTN-START, PTN-STOP"
     },
     {
      "offset": 68,
@@ -19794,9 +19794,9 @@
      "size": 1,
      "bits": 7,
      "name": "Note 10 Mode",
-     "min": 2,
+     "min": 0,
      "max": 3,
-     "display": "PTN-START, PTN-STOP"
+     "display": "PTN-START, PTN-START, PTN-START, PTN-STOP"
     },
     {
      "offset": 74,
@@ -19836,9 +19836,9 @@
      "size": 1,
      "bits": 7,
      "name": "Note 11 Mode",
-     "min": 2,
+     "min": 0,
      "max": 3,
-     "display": "PTN-START, PTN-STOP"
+     "display": "PTN-START, PTN-START, PTN-START, PTN-STOP"
     },
     {
      "offset": 80,
@@ -19878,9 +19878,9 @@
      "size": 1,
      "bits": 7,
      "name": "Note 12 Mode",
-     "min": 2,
+     "min": 0,
      "max": 3,
-     "display": "PTN-START, PTN-STOP"
+     "display": "PTN-START, PTN-START, PTN-START, PTN-STOP"
     },
     {
      "offset": 86,
@@ -19920,9 +19920,9 @@
      "size": 1,
      "bits": 7,
      "name": "Note 13 Mode",
-     "min": 2,
+     "min": 0,
      "max": 3,
-     "display": "PTN-START, PTN-STOP"
+     "display": "PTN-START, PTN-START, PTN-START, PTN-STOP"
     },
     {
      "offset": 92,
@@ -19962,9 +19962,9 @@
      "size": 1,
      "bits": 7,
      "name": "Note 14 Mode",
-     "min": 2,
+     "min": 0,
      "max": 3,
-     "display": "PTN-START, PTN-STOP"
+     "display": "PTN-START, PTN-START, PTN-START, PTN-STOP"
     },
     {
      "offset": 98,
@@ -20004,9 +20004,9 @@
      "size": 1,
      "bits": 7,
      "name": "Note 15 Mode",
-     "min": 2,
+     "min": 0,
      "max": 3,
-     "display": "PTN-START, PTN-STOP"
+     "display": "PTN-START, PTN-START, PTN-START, PTN-STOP"
     },
     {
      "offset": 104,
@@ -20046,9 +20046,9 @@
      "size": 1,
      "bits": 7,
      "name": "Note 16 Mode",
-     "min": 2,
+     "min": 0,
      "max": 3,
-     "display": "PTN-START, PTN-STOP"
+     "display": "PTN-START, PTN-START, PTN-START, PTN-STOP"
     },
     {
      "offset": 110,
