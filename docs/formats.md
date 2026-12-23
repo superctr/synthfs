@@ -284,18 +284,23 @@ passes over what lies after its blocks' ends; the XV-5080 and XV-3080 share
 (a part past the sixteenth, the system's equalizer), else by the XV-3080's, whose system and performances are whole
 with sixteen parts.  The Fantom has that ID as well: a file is read by its map where more of the file's data is
 at addresses of its map than of the XV-5080's (a multitimbre, its system, a patch's controller), so a Fantom's
-patch sent without its controller reads as an XV's.  Data Sets of that model with a right sum
+patch sent without its controller reads as an XV's.  The Fantom-S, the Fantom-X6/X7/X8 and the Fantom-XR share
+`00 6B`, and lay out a patch and a rhythm set alike: a file is read by the Fantom-X's map where more of its data is
+at addresses of that map than of the Fantom-S's (the X's longer setup and performance controller, the user memory),
+else by the Fantom-S's; of either, by the XR's where nothing in it lies past the XR's map (a zone, the system
+controller, the second patch-mode part), so a temporary patch of any of the three reads as an XR's, and a system
+with its controller as a Fantom-S's.  Data Sets of that model with a right sum
 are put where the map has their addresses, in whatever pieces and order they come; other messages, other models'
 and bytes between messages are passed over.
 
 Each area of the map that the file fills whole is an entry: an area is one block at a place (an S-700's patch) or
 a group's blocks (a JV-1080's patch: its common and four tones; a rhythm set: its common and 64 keys).  Its type is
-the area's (a volume, performance, patch, partial or sample; a JV-1080's or an XV's system, performance, patch or
-rhythm set), its name its first block's name parameters' (a system's the area's own), its format the model's
-records' (`S-760`, `JV-1080`, `JV-2080`, `XV-5080`, `XV-3080`, `Fantom`).  An area filled in part is none, but that where the area has a
+the area's (a volume, performance, patch, partial or sample; a JV-1080's, an XV's or a Fantom's system, performance,
+patch or rhythm set), its name its first block's name parameters' (a system's the area's own), its format the model's
+records' (`S-760`, `JV-1080`, `JV-2080`, `XV-5080`, `XV-3080`, `Fantom`, `Fantom-S`, `Fantom-X`, `Fantom-XR`).  An area filled in part is none, but that where the area has a
 packed record a block that is not in it may be missing: an XV-5080's patch's split keys, which the machine does not
 send.  An S-700's entries are numbered by their places in memory.  A
-JV-1080's and an XV's are under banks, one for each kind of area the file has anything of, named as the map names them
+JV-1080's, an XV's and a Fantom's are under banks, one for each kind of area the file has anything of, named as the map names them
 ("User Patch", "Card Rhythm", "Temporary Patch"), and numbered by their place in the bank: a temporary patch's the
 performance's parts in the map's order and then the patch mode's.  An S-700 performance's name may have a number with its top bit set
 where the colon is (its fourth character, as the records on some floppies do **[seen]**); it reads as the colon.

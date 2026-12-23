@@ -24,7 +24,7 @@ struct Kind {
 struct Family {
 	const char *map;     // the map its files are read by
 	syfs_key format;     // what its entries' records are
-	const char *lesser;  // a model of the same ID whose map is part of this, a file of nothing more read by it
+	const char *lesser;  // a model of the same ID whose map has what this one's file has, a file of nothing more read by it
 	syfs_key lesser_format;
 	bool banks;          // its entries are under their areas' banks
 	const Kind *kinds;
@@ -77,12 +77,30 @@ constexpr Kind fantom_kinds[] = {
 	{ "fa-patch", SYFS_TYPE_PATCH, nullptr },
 	{ "fa-rhythm", SYFS_TYPE_RHYTHM_SET, nullptr },
 };
+// the Fantom-X's, XR's and Fantom-S's: each map's blocks named by its own prefix
+constexpr Kind fantomx_kinds[] = {
+	{ "fx-system", SYFS_TYPE_SYSTEM, nullptr },
+	{ "fx-performance", SYFS_TYPE_PERFORMANCE, nullptr },
+	{ "fx-patch", SYFS_TYPE_PATCH, nullptr },
+	{ "fx-rhythm", SYFS_TYPE_RHYTHM_SET, nullptr },
+	{ "xr-system", SYFS_TYPE_SYSTEM, nullptr },
+	{ "xr-performance", SYFS_TYPE_PERFORMANCE, nullptr },
+	{ "xr-patch", SYFS_TYPE_PATCH, nullptr },
+	{ "xr-rhythm", SYFS_TYPE_RHYTHM_SET, nullptr },
+	{ "fs-system", SYFS_TYPE_SYSTEM, nullptr },
+	{ "fs-performance", SYFS_TYPE_PERFORMANCE, nullptr },
+	{ "fs-patch", SYFS_TYPE_PATCH, nullptr },
+	{ "fs-rhythm", SYFS_TYPE_RHYTHM_SET, nullptr },
+};
 // the S-700 series share a model ID: the S-760's map has every block of the others'.  The JV-2080 shares the
 // JV-1080's, and what it adds lies past the JV-1080's blocks' ends: a file is its where more of it is in its map,
 // else the JV-1080's.  The XV-3080 shares the XV-5080's and has fewer
 // parts and no system equalizer, so its system and performances are whole by its own map alone.  The Fantom shares
 // their ID too: a file is its where more of the file is in its map than in theirs (its multitimbres, its system, a
-// patch's controller)
+// patch's controller).  The Fantom-S, the Fantom-X and the XR share 00 6B, and lay out a patch and a rhythm set
+// alike: a file is the Fantom-X's where more of it is in the X's map than in the Fantom-S's (the X's longer setup and
+// performance controller, the user memory), the Fantom-S's where as much is; of either, the XR's where it has nothing
+// past the XR's map (no zones, no system controller, no second patch-mode part)
 constexpr Family families[] = {
 	{ "s760", SYFS_FORMAT_S760, nullptr, SYFS_NONE, false, s700_kinds, std::size(s700_kinds) },
 	{ "jv1080", SYFS_FORMAT_JV1080, nullptr, SYFS_NONE, true, jv1080_kinds, std::size(jv1080_kinds) },
@@ -92,6 +110,8 @@ constexpr Family families[] = {
 	{ "jd800", SYFS_FORMAT_JD800, nullptr, SYFS_NONE, true, jd800_kinds, std::size(jd800_kinds) },
 	{ "xv5080", SYFS_FORMAT_XV5080, "xv3080", SYFS_FORMAT_XV3080, true, xv_kinds, std::size(xv_kinds) },
 	{ "fantom", SYFS_FORMAT_FANTOM, nullptr, SYFS_NONE, true, fantom_kinds, std::size(fantom_kinds) },
+	{ "fantoms", SYFS_FORMAT_FANTOMS, "fantomxr", SYFS_FORMAT_FANTOMXR, true, fantomx_kinds, std::size(fantomx_kinds) },
+	{ "fantomx", SYFS_FORMAT_FANTOMX, "fantomxr", SYFS_FORMAT_FANTOMXR, true, fantomx_kinds, std::size(fantomx_kinds) },
 };
 
 // a Data Set of a map's model: its device and address, and its data's place in the bytes

@@ -3143,7 +3143,7 @@ static void test_keys()
 	formats += !strcmp(cls, "format");
 	SYFS_KEYS(X)
 #undef X
-	CHECK(formats == 28 && syfs_format_at(0) == SYFS_FORMAT_S550 && syfs_format_at(formats - 1) == SYFS_FORMAT_KORG_01W
+	CHECK(formats == 31 && syfs_format_at(0) == SYFS_FORMAT_S550 && syfs_format_at(formats - 1) == SYFS_FORMAT_KORG_01W
 		&& syfs_format_at(formats) == SYFS_NONE);
 	CHECK(!strcmp(syfs_name(SYFS_NONE), "none") && !syfs_name(syfs_key_of("no such name")));
 	CHECK(syfs_key_of("rhythm-set") == SYFS_TYPE_RHYTHM_SET && !strcmp(syfs_title(SYFS_TYPE_RHYTHM_SET), "rhythm set"));
@@ -4228,6 +4228,66 @@ static void test_map_fantoms()
 	const map::Param *mode = param_at(setup, 0), *arp = param_at(setup, 0x16), *pads = param_at(system, 0x1A);
 	CHECK(mode && mode->max == 5 && arp && arp->max == 1 && pads && pads->max == 2);
 	CHECK(sent_and_read(*fs, *perf) && sent_and_read(*fs, *group) && sent_and_read(*fs, *sys));
+}
+
+// files of the Fantom-S's, Fantom-X's and XR's Data Sets, which share 00 6B: each read by its model's map, a file of
+// nothing past the XR's by the XR's
+static void test_syx_fantomx()
+{
+	namespace map = syfs::map;
+	const map::Map *fs = map::find("fantoms"), *fx = map::find("fantomx"), *xr = map::find("fantomxr");
+	CHECK(fs && fx && xr);
+	if (!fs || !fx || !xr)
+		return;
+	// an area's blocks as Data Sets, its name in its first block
+	auto file = [](const map::Map &m, const char *bank, uint32_t number, const char *name, Bytes &out) {
+		const map::Area *a = m.area(bank, number);
+		CHECK(a != nullptr);
+		for (uint32_t k = 0; a && k < a->count; k++) {
+			const map::Entry &e = m.entries[a->first + k];
+			const map::Block &b = m.blocks[e.block];
+			std::vector<uint8_t> units(b.size, 0);
+			for (uint32_t c = 0; !k && c < b.name_size; c++)
+				units[b.name_at + c * b.name_units] = uint8_t(c < strlen(name) ? name[c] : ' ');
+			syfs::roland::syx::put(out, m, 0x10, e.addr, units.data(), units.size());
+		}
+	};
+	auto read = [](Bytes &bytes, std::vector<std::tuple<std::string, syfs_key, syfs_key>> want) {
+		syfs_io io = io_of(bytes);
+		syfs_key medium = SYFS_NONE;
+		CHECK(probe(&io, &medium) == SYFS_FORMAT_SYX);
+		syfs_image *sx = syfs_open(&io, nullptr, 0);
+		CHECK(sx != nullptr);
+		if (!sx)
+			return;
+		Bytes all;
+		for (auto [name, kind, format] : want) {
+			const size_t i = find(sx, name.c_str(), kind);
+			CHECK(i != syfs::NONE && entry_at(sx, i)->format == format);
+			if (i != syfs::NONE) {
+				const Bytes one = syx_of(sx, i);
+				all.insert(all.end(), one.begin(), one.end());
+			}
+		}
+		CHECK(all == bytes);
+		close_image(sx);
+	};
+	// the XR's: a user performance with no zones and a user patch, which only the X's and XR's maps have
+	Bytes x1;
+	file(*xr, "User Performance", 0, "XR Perform", x1), file(*xr, "User Patch", 4, "XR Patch", x1);
+	read(x1, { { "XR Perform", SYFS_TYPE_PERFORMANCE, SYFS_FORMAT_FANTOMXR }, { "XR Patch", SYFS_TYPE_PATCH, SYFS_FORMAT_FANTOMXR } });
+	// the X's: a performance with its zones and a user rhythm set
+	Bytes x2;
+	file(*fx, "Temporary Performance", 0, "X Zones", x2), file(*fx, "User Rhythm", 31, "X Kit", x2);
+	read(x2, { { "X Zones", SYFS_TYPE_PERFORMANCE, SYFS_FORMAT_FANTOMX }, { "X Kit", SYFS_TYPE_RHYTHM_SET, SYFS_FORMAT_FANTOMX } });
+	// the Fantom-S's: a performance with its zones and a controller of 86 units, the system with its controller
+	Bytes s1;
+	file(*fs, "Temporary Performance", 0, "S Perform", s1), file(*fs, "System", 0, "", s1);
+	read(s1, { { "S Perform", SYFS_TYPE_PERFORMANCE, SYFS_FORMAT_FANTOMS }, { "System", SYFS_TYPE_SYSTEM, SYFS_FORMAT_FANTOMS } });
+	// a temporary patch, laid out alike in all three: the XR's
+	Bytes s2;
+	file(*fs, "Temporary Patch", 16, "Any Patch", s2);
+	read(s2, { { "Any Patch", SYFS_TYPE_PATCH, SYFS_FORMAT_FANTOMXR } });
 }
 
 // the JV-880's records: each parameter in a field of a byte of its own block, a signed value kept less 64
@@ -6138,6 +6198,7 @@ int main()
 	test_map_fantomxr();
 	test_map_fantomx();
 	test_map_fantoms();
+	test_syx_fantomx();
 	test_syx_jv880();
 	test_syx_jd990();
 	test_korg_syx();
