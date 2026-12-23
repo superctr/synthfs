@@ -194,7 +194,7 @@ starting on a byte (the 22 bytes of an XV's part, then 14), and a zone's six con
 
 ## The Fantom-XR
 
-`fantomxr`: model ID `00 6B`, which the Fantom-X6, X7, X8 (`fantomx`) and the Fantom-S share; four-byte
+`fantomxr`: model ID `00 6B`, which the Fantom-X6, X7, X8 (`fantomx`) and the Fantom-S (`fantoms`) share; four-byte
 addresses, a value of more than one unit in nibbles.
 
 **From the XR's manual's MIDI implementation**: the setup at `01`, the system at `02` (`xr-system`: its common,
@@ -270,6 +270,20 @@ seen from an XR alone.
 256 patches, 32 rhythm sets, 64 chord forms, 128 arpeggio styles, 32 rhythm groups.  Each record is laid out as the
 temporary one, so a performance has its zones; the librarian's reading of it was seen from an XR alone, which keeps
 none.  PC mode gates the Data Sets into it as on the XR.  It has no packed records.
+
+## The Fantom-S and S88
+
+`fantoms`: model ID `00 6B`, the Fantom-X's and XR's, the same addresses and units; its blocks named `fs-`.  From the
+MIDI implementation of its Parameter List (Roland printed it apart from the owner's manual) alone: Roland's software
+for it is not read here, and the map has no user memory, information or sample blocks.
+
+Its map is the Fantom-X's but for: a setup of 47 units, with an arpeggio and pattern switch at `16` and nothing past
+the knob part select at `2E`; a performance controller of 86, with an arpeggio and pattern switch at `0D` and the pad
+set and base note at `21` and `22`, the system controller's pad set and base note at `1A` and `1B` likewise; the
+shorter lists of the pedal's, D Beam's and knobs' assigns; the performance MFX's types 0 to 127 as the rest.  Sound
+Mode is 0 to 5, PIANO the S88's alone (marked so, and in the map as a note).  The D Beam Select is printed 0 to 5 with
+four names, and is kept as printed.  The temporary rhythm pattern at `1E 00 00 00` has no block, as on the X and XR.
+It has no packed records.
 
 ## The S-700 series
 

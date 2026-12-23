@@ -3155,7 +3155,7 @@ static void test_maps()
 	namespace map = syfs::map;
 	size_t count = 0;
 	const map::Map *maps = map::all(count);
-	CHECK(count == 19 && maps == map::find("fantom") && !map::find("s7"));
+	CHECK(count == 20 && maps == map::find("fantom") && !map::find("s7"));
 	// the S-550's and S-330's: 16 and 32 patches of 512 units, the function (1024) and MIDI (512) parameters, 32
 	// and 64 tones of 256, their names at their starts, a unit a nibble
 	const std::tuple<const char *, uint32_t, uint32_t> s50s[] = { { "s550", 32, 64 }, { "s330", 16, 32 } };
@@ -4193,6 +4193,41 @@ static void test_map_fantomx()
 		&& beam->max == 3 && range && range->max == 127 && pad_mode && pad_mode->max == 2 && zone_number && zone_number->max == 15
 		&& velocity && velocity->max == 127);
 	CHECK(sent_and_read(*fx, *up) && sent_and_read(*fx, *pad_rhythm) && sent_and_read(*fx, *sys));
+}
+
+// the Fantom-S/S88's map: the keyboards' blocks of the Fantom-X with a shorter setup and performance controller, the
+// temporary areas alone; a performance and a rhythm group as Data Sets and back
+static void test_map_fantoms()
+{
+	namespace map = syfs::map;
+	const map::Map *fs = map::find("fantoms");
+	CHECK(fs && !strcmp(fs->model, "Fantom-S/S88") && fs->model_id_size == 2 && fs->model_id[0] == 0
+		&& fs->model_id[1] == 0x6B && fs->addr_size == 4 && !fs->high_first);
+	if (!fs)
+		return;
+	CHECK(fs->areas_of("Temporary Patch") == 18 && fs->areas_of("Temporary Rhythm") == 18 && fs->areas_of("Temporary Performance") == 1
+		&& fs->areas_of("Temporary Arpeggio") == 2 && fs->areas_of("Temporary Chord") == 2 && fs->areas_of("Temporary Rhythm Group") == 2
+		&& fs->areas_of("Setup") == 1 && fs->areas_of("System") == 1 && fs->area_count == 1 + 1 + 1 + 18 * 2 + 6);
+	const map::Area *perf = fs->area("Temporary Performance", 0), *pad = fs->area("Temporary Rhythm", 17);
+	const map::Area *group = fs->area("Temporary Rhythm Group", 1), *sys = fs->area("System", 0);
+	CHECK(perf && perf->addr == 0x10u << 21 && perf->count == 6 + 16 + 16 + 16 + 1 && pad
+		&& pad->addr == (0x1Fu << 21 | 0x30 << 14) && pad->count == 4 + 88 && group && group->addr == (0x1Eu << 21 | 0x13 << 14)
+		&& group->count == 1 && sys && sys->count == 4 && !fs->entry_of(0x0Fu << 21) && !fs->entry_of(0x20u << 21));
+	if (!perf || !group)
+		return;
+	const map::Entry *ctl = &fs->entries[perf->first + perf->count - 1], *zone = &fs->entries[perf->first + perf->count - 2];
+	const map::Entry *key = &fs->entries[pad->first + pad->count - 1];
+	CHECK(ctl->addr == perf->addr + (0x60 << 7) && fs->blocks[ctl->block].size == 86 && !fs->entry_of(ctl->addr + 86)
+		&& zone->addr == perf->addr + (0x5F << 7) && fs->blocks[zone->block].size == 27 && key->addr == pad->addr + (1 << 14 | 0x3E << 7)
+		&& fs->blocks[key->block].size == 195);
+	const map::Block *setup = fs->block("fs-setup"), *system = fs->block("fs-system-controller"), *names = fs->block("fs-rhythm-group-params");
+	const map::Block *common = fs->block("fs-patch-common"), *tone = fs->block("fs-patch-tone");
+	CHECK(setup && setup->size == 47 && system && system->size == 76 && names && names->size == 115 && names->name_size == 16
+		&& common && common->size == 79 && common->name_size == 12 && tone && tone->size == 154);
+	// Sound Mode with the S88's PIANO, the setup's arpeggio and pattern switch; the system controller's pad set
+	const map::Param *mode = param_at(setup, 0), *arp = param_at(setup, 0x16), *pads = param_at(system, 0x1A);
+	CHECK(mode && mode->max == 5 && arp && arp->max == 1 && pads && pads->max == 2);
+	CHECK(sent_and_read(*fs, *perf) && sent_and_read(*fs, *group) && sent_and_read(*fs, *sys));
 }
 
 // the JV-880's records: each parameter in a field of a byte of its own block, a signed value kept less 64
@@ -6102,6 +6137,7 @@ int main()
 	test_syx_fantom();
 	test_map_fantomxr();
 	test_map_fantomx();
+	test_map_fantoms();
 	test_syx_jv880();
 	test_syx_jd990();
 	test_korg_syx();
