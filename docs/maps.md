@@ -191,6 +191,24 @@ common, three MFX, chorus, reverb, sixteen channels' MIDI, sixteen parts, sixtee
 memories"), with the three MFX together after the common, a part's parameters from the decay time offset on
 starting on a byte (the 22 bytes of an XV's part, then 14), and a zone's six control switches on its last byte.
 
+## The Fantom-XR
+
+`fantomxr`: model ID `00 6B`, which the Fantom-X6, X7 and X8 share; four-byte addresses, a value of more than one
+unit in nibbles.  Its manual's map has temporary areas alone: the setup at `01`, the system at `02` (`xr-system`: its
+common, mastering and external input), the performance at `10` (`xr-performance`: its common, three MFX, chorus,
+reverb, sixteen channels' MIDI, sixteen parts and a controller), each part's patch and rhythm set from `11 00`, a part
+every `00 20` and the rhythm set `00 10` into it (`xr-patch`, `xr-rhythm`), the performance mode's arpeggio, chord and
+rhythm group at `1E 01` to `1E 03` and the patch mode's at `1E 11` to `1E 13` (`xr-arpeggio`, `xr-chord`,
+`xr-rhythm-group`), and the patch mode's patch and rhythm set at `1F`.  A patch and a rhythm set have the Fantom's
+blocks at its places but for its controller, the chorus with twenty parameters, a tone with the step LFO's type and
+sixteen steps after its LFOs, a rhythm key with two more at its end; the performance has no zones.  The manual names a temporary
+rhythm pattern at `1E 00 00 00` but gives it no block, and gives no user areas: neither is in the map.  The places it
+reserves keep their bits and no range, each named by its offset ("(reserved 0x0e)").  It has no packed records.
+
+The keyboards' map is the XR's with their own parameters in places the XR reserves (the pads, the D Beam, the knobs
+and switches, the transpose and octave shift), a second part in the patch mode at `1F 20`, the performance's sixteen
+zones at `00 50`, which take the parts' keyboard ranges, and the system's controller at `00 40`; it is not here.
+
 ## The S-700 series
 
 `s760`, `s770`, `s750`, `sp700`: model ID `34`, four-byte addresses, every value in nibbles, the high one first.  A

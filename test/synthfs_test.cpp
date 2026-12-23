@@ -3155,7 +3155,7 @@ static void test_maps()
 	namespace map = syfs::map;
 	size_t count = 0;
 	const map::Map *maps = map::all(count);
-	CHECK(count == 17 && maps == map::find("fantom") && !map::find("s7"));
+	CHECK(count == 18 && maps == map::find("fantom") && !map::find("s7"));
 	// the S-550's and S-330's: 16 and 32 patches of 512 units, the function (1024) and MIDI (512) parameters, 32
 	// and 64 tones of 256, their names at their starts, a unit a nibble
 	const std::tuple<const char *, uint32_t, uint32_t> s50s[] = { { "s550", 32, 64 }, { "s330", 16, 32 } };
@@ -3976,6 +3976,82 @@ static void test_syx_fantom()
 	if (sx)
 		close_image(sx);
 	close_image(fs);
+}
+
+// the Fantom-XR's map: temporary areas alone, a part's patch and rhythm set from 11 00 00 00, a rhythm set's keys 21
+// to 108 two rows of 128 apart, its arpeggios, chords and rhythm groups beside them; a temporary patch as Data Sets
+// and back
+static void test_map_fantomxr()
+{
+	namespace map = syfs::map;
+	const map::Map *xr = map::find("fantomxr");
+	CHECK(xr && !strcmp(xr->model, "Fantom-XR") && xr->model_id_size == 2 && xr->model_id[0] == 0 && xr->model_id[1] == 0x6B
+		&& xr->addr_size == 4 && !xr->high_first);
+	if (!xr)
+		return;
+	CHECK(xr->areas_of("Temporary Patch") == 17 && xr->areas_of("Temporary Rhythm") == 17 && xr->areas_of("Temporary Performance") == 1
+		&& xr->areas_of("Temporary Arpeggio") == 2 && xr->areas_of("Temporary Chord") == 2 && xr->areas_of("Temporary Rhythm Group") == 2
+		&& xr->areas_of("Setup") == 1 && xr->areas_of("System") == 1 && !xr->areas_of("User Patch"));
+	const map::Area *drums = xr->area("Temporary Rhythm", 15), *patch = xr->area("Temporary Patch", 16);
+	const map::Area *perf = xr->area("Temporary Performance", 0), *arp = xr->area("Temporary Arpeggio", 1);
+	CHECK(drums && drums->addr == (0x14u << 21 | 0x70 << 14) && drums->count == 4 + 88 && patch && patch->addr == 0x1Fu << 21
+		&& patch->count == 9 && perf && perf->count == 6 + 16 + 16 + 1 && arp && arp->addr == (0x1Eu << 21 | 0x11 << 14) && arp->count == 17);
+	if (!drums || !patch || !perf)
+		return;
+	const map::Entry *key = &xr->entries[drums->first + drums->count - 1], *mfx3 = &xr->entries[perf->first + 5];
+	CHECK(key->addr == drums->addr + (1 << 14 | 0x3E << 7) && xr->blocks[key->block].size == 195 && xr->entry_of(key->addr + 194) == key
+		&& !xr->entry_of(key->addr + 195) && mfx3->addr == perf->addr + (0x0A << 7) && xr->blocks[mfx3->block].size == 145);
+	// the system's external input, 86 units at 02 00 03 00; no block at the temporary rhythm pattern's 1E 00 00 00
+	const map::Entry *ext = xr->entry_of(0x02u << 21 | 3 << 7);
+	CHECK(ext && ext->addr == (0x02u << 21 | 3 << 7) && xr->blocks[ext->block].size == 86 && xr->entry_of(ext->addr + 85) == ext
+		&& !xr->entry_of(ext->addr + 86) && !xr->entry_of(0x1Eu << 21));
+	const map::Block *common = xr->block("xr-patch-common"), *tone = xr->block("xr-patch-tone"), *chord = xr->block("xr-chord-pattern");
+	const map::Block *arpeggio = xr->block("xr-arpeggio-common"), *setup = xr->block("xr-setup"), *chorus = xr->block("xr-patch-common-chorus");
+	CHECK(common && common->size == 79 && common->name_size == 12 && !common->name_at && tone && tone->size == 154 && !tone->name_size
+		&& chord && chord->size == 144 && chord->name_at == 128 && chord->name_size == 12 && arpeggio && arpeggio->name_at == 2
+		&& setup && setup->size == 52 && chorus && chorus->size == 84);
+	const map::Param *step = nullptr, *style = nullptr;
+	for (uint32_t n = 0; tone && n < tone->count; n++)
+		if (tone->params[n].offset == 0x99)
+			step = &tone->params[n];
+	for (uint32_t n = 0; setup && n < setup->count; n++)
+		if (setup->params[n].offset == 0x23)
+			style = &setup->params[n];
+	CHECK(step && step->min == 28 && step->max == 100 && style && style->size == 2 && style->bits == 4 && style->max == 255);
+	// the temporary patch's blocks as Data Sets, none over a row of 128 addresses, and the units read back by the map
+	std::vector<uint8_t> out;
+	std::map<uint32_t, std::vector<uint8_t>> sent, got;
+	for (uint32_t k = 0; k < patch->count; k++) {
+		const map::Entry &e = xr->entries[patch->first + k];
+		std::vector<uint8_t> units(xr->blocks[e.block].size);
+		for (size_t u = 0; u < units.size(); u++)
+			units[u] = uint8_t((u * 29 + k * 7 + 3) & 127);
+		syfs::roland::syx::put(out, *xr, 0x10, e.addr, units.data(), units.size());
+		sent[e.addr] = units;
+	}
+	for (size_t at = 0; at < out.size();) {
+		size_t end = at;
+		while (end < out.size() && out[end] != 0xF7)
+			end++;
+		CHECK(end < out.size() && end - at >= 12 && out[at] == 0xF0 && out[at + 1] == 0x41 && out[at + 2] == 0x10 && out[at + 3] == 0
+			&& out[at + 4] == 0x6B && out[at + 5] == 0x12);
+		if (end >= out.size() || end - at < 12)
+			break;
+		unsigned sum = 0;
+		for (size_t k = at + 6; k < end; k++)
+			sum += out[k];
+		const uint32_t addr = uint32_t(out[at + 6]) << 21 | out[at + 7] << 14 | out[at + 8] << 7 | out[at + 9];
+		const size_t n = end - 1 - (at + 10);
+		const map::Entry *e = xr->entry_of(addr);
+		CHECK(sum % 128 == 0 && n && addr / 128 == (addr + n - 1) / 128 && e && xr->entry_of(uint32_t(addr + n - 1)) == e);
+		if (e) {
+			std::vector<uint8_t> &units = got[e->addr];
+			units.resize(xr->blocks[e->block].size);
+			std::copy(out.begin() + at + 10, out.begin() + end - 1, units.begin() + (addr - e->addr));
+		}
+		at = end + 1;
+	}
+	CHECK(got == sent && got.size() == 9);
 }
 
 // the JV-880's records: each parameter in a field of a byte of its own block, a signed value kept less 64
@@ -5883,6 +5959,7 @@ int main()
 	test_syx_jv();
 	test_syx_xv();
 	test_syx_fantom();
+	test_map_fantomxr();
 	test_syx_jv880();
 	test_syx_jd990();
 	test_korg_syx();
