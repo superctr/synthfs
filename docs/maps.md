@@ -283,7 +283,15 @@ cannot carry a version, so the whole is kept here.
 256 patches, 32 rhythm sets, 64 chord forms, 128 arpeggio styles, 32 rhythm groups, and the XR's rhythm patterns (`fx-rhythm-pattern`, the temporary one and 256 user
 ones, as read from an XR).  Each record is laid out as the
 temporary one, so a performance has its zones; the librarian's reading of it was seen from an XR alone, which keeps
-none.  PC mode gates the Data Sets into it as on the XR.  It has no packed records.
+none.  PC mode gates the Data Sets into it as on the XR.
+
+**Its packed records** (`maps/records/fantomx.json`) are the records of a Fantom-X's or an XR's `.svd`
+(`formats.md`, "Fantom-X files"), from each byte's top bit, a block from a byte: the system's common, mastering and
+external input (the controller not read); a performance's common, its three MFX together, chorus, reverb, MIDI, parts
+(two bits first, the reserved `02` and `03` not kept, the decay time offset on from a byte), zones (the control switches
+from a byte) and controller; a patch's and a rhythm set's blocks as the XVs' in order; the arpeggio styles, chord forms,
+rhythm groups, rhythm patterns and multisamples.  Each was checked against the unit's answers to Data Requests, the
+XR's and the X6's.
 
 ## The Fantom-S and S88
 

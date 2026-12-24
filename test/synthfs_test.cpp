@@ -4167,7 +4167,7 @@ static void test_map_fantomx()
 	namespace map = syfs::map;
 	const map::Map *fx = map::find("fantomx");
 	CHECK(fx && !strcmp(fx->model, "Fantom-X6/X7/X8") && fx->model_id_size == 2 && fx->model_id[0] == 0
-		&& fx->model_id[1] == 0x6B && fx->addr_size == 4 && !fx->high_first);
+		&& fx->model_id[1] == 0x6B && fx->addr_size == 4 && fx->high_first);
 	if (!fx)
 		return;
 	CHECK(fx->areas_of("Temporary Patch") == 18 && fx->areas_of("Temporary Rhythm") == 18 && fx->areas_of("Temporary Performance") == 1
@@ -4334,6 +4334,149 @@ static void test_syx_fantomx()
 	Bytes s2;
 	file(*fs, "Temporary Patch", 16, "Any Patch", s2);
 	read(s2, { { "Any Patch", SYFS_TYPE_PATCH, SYFS_FORMAT_FANTOMXR } });
+}
+
+// a Fantom-X's or an XR's .svd: sixteen chunks of the model FANS, each record its map's blocks packed from the top bit,
+// a block on a byte; every place below as the units' Data Sets show it, the rest zero
+static void test_svd_fantomx()
+{
+	namespace map = syfs::map;
+	const map::Map *fx = map::find("fantomx");
+	CHECK(fx != nullptr);
+	if (!fx)
+		return;
+	auto put = [](Bytes &b, size_t at, size_t bit, unsigned bits, unsigned v) {
+		for (unsigned k = 0; k < bits; k++)
+			if (v >> (bits - 1 - k) & 1)
+				b[at + (bit + k) / 8] |= uint8_t(0x80 >> (bit + k) % 8);
+	};
+	auto name = [&](Bytes &b, size_t at, size_t bit, size_t chars, const char *s) {
+		for (size_t i = 0; i < chars; i++)
+			put(b, at, bit + 7 * i, 7, i < strlen(s) ? uint8_t(s[i]) : ' ');
+	};
+	// the chunks as the unit writes them: tag, count, a record's bytes
+	const std::tuple<const char *, uint32_t, uint32_t> chunks[] = { { "PRFa", 64, 1220 }, { "PATa", 256, 664 },
+		{ "RHYa", 32, 10928 }, { "SEQa", 1, 6 }, { "SMPa", 1, 2 }, { "SYSa", 1, 352 }, { "VLKa", 1, 12 }, { "SYNa", 1, 17 },
+		{ "PNLa", 1, 3 }, { "ARPa", 128, 543 }, { "CHDa", 2, 30 }, { "PTNa", 256, 543 }, { "PGPa", 32, 77 }, { "VIPa", 64, 3 },
+		{ "VIFa", 64, 3 }, { "MLSa", 128, 779 } };
+	Bytes svd(16 + 16 * std::size(chunks), 0);
+	svd[0] = uint8_t((svd.size() - 2) >> 8), svd[1] = uint8_t(svd.size() - 2);
+	memcpy(&svd[2], "SVD1", 4);
+	std::map<std::string, size_t> first;
+	size_t entry = 16;
+	for (auto [tag, count, size] : chunks) {
+		memcpy(&svd[entry], tag, 4), memcpy(&svd[entry + 4], "FANS", 4);
+		const uint32_t head[6] = { uint32_t(svd.size()), 16 + count * size, count, size, 16, 0 };
+		for (int w = 0; w < 2; w++)
+			for (int k = 0; k < 4; k++)
+				svd[entry + 8 + 4 * w + k] = uint8_t(head[w] >> (24 - 8 * k));
+		for (int w = 2; w < 6; w++)
+			for (int k = 0; k < 4; k++)
+				svd.push_back(uint8_t(head[w] >> (24 - 8 * k)));
+		first[tag] = svd.size();
+		svd.insert(svd.end(), size_t(count) * size, 0);
+		entry += 16;
+	}
+	const size_t perf = first["PRFa"] + 63 * 1220, patch = first["PATa"] + 2 * 664, kit = first["RHYa"] + 31 * 10928;
+	const size_t sys = first["SYSa"], arp = first["ARPa"] + 127 * 543, chord = first["CHDa"] + 30, group = first["PGPa"] + 77;
+	const size_t pattern = first["PTNa"] + 255 * 543, multi = first["MLSa"];
+	name(svd, perf, 0, 12, "Zones & Arp"), name(svd, patch, 0, 12, "Glass Lead"), name(svd, kit, 0, 12, "Test Kit 32");
+	name(svd, arp, 8, 16, "Up Down Sixteen"), name(svd, group, 0, 16, "Group Two"), name(svd, pattern, 8, 16, "Last Pattern");
+	name(svd, multi, 0, 12, "Multi One"), name(svd, chord, 128, 16, "Cm Test");
+	put(svd, patch, 92, 7, 101);                     // the patch level
+	put(svd, patch + 250 + 99, 0, 7, 93);            // tone 2's level, after the 32 bytes of the mix table and tone 1's 99
+	put(svd, patch + 250, 33, 5, 26);                // tone 1's pan keyfollow, a value about 64 in five bits: 74
+	put(svd, perf + 126, 0, 7, 5);                   // the second MFX's type, the three MFX after the 48 bytes of the common
+	put(svd, perf + 398 + 36, 2, 4, 9);              // part 2's channel, after two bits
+	put(svd, perf + 398 + 36 + 22, 0, 7, 70);        // its decay time offset, on a byte
+	put(svd, perf + 974 + 15 * 11 + 8, 0, 1, 1);     // zone 16's bender switch, its control switches from its ninth byte
+	put(svd, perf + 974 + 15 * 11 + 8, 6, 1, 1);     // and its D Beam
+	put(svd, perf + 1150, 1, 7, 99);                 // the controller's beam assign
+	put(svd, sys, 22, 7, 99);                        // the master level
+	put(svd, sys + 38, 15, 6, 17);                   // the mastering's low band threshold
+	put(svd, arp, 0, 8, 16);                         // the arpeggio's end step
+	put(svd, chord, 2, 1, 1);                        // chord form 2's third note, its name after its 128 notes
+	syfs_io io = io_of(svd);
+	syfs_key medium = SYFS_NONE;
+	CHECK(probe(&io, &medium) == SYFS_FORMAT_FANTOMX && medium == SYFS_MEDIUM_FILE);
+	syfs_image *fs = syfs_open(&io, nullptr, 0);
+	CHECK(fs && count_of(fs) == 9);
+	if (!fs)
+		return;
+	// an entry's Data Sets, of model 00 6B, as units by address; how many messages
+	struct Units {
+		std::map<uint32_t, int> at;
+		size_t messages = 0;
+	};
+	auto sets = [&](const char *n, syfs_key kind, uint32_t number) {
+		const size_t i = find(fs, n, kind);
+		CHECK(i != syfs::NONE && entry_at(fs, i)->number == number && entry_at(fs, i)->format == SYFS_FORMAT_FANTOMX);
+		Units u;
+		const Bytes b = i == syfs::NONE ? Bytes() : syx_of(fs, i);
+		for (size_t at = 0; at + 12 <= b.size();) {
+			size_t end = at + 1;
+			while (end < b.size() && b[end] != 0xF7)
+				end++;
+			CHECK(end < b.size() && b[at] == 0xF0 && b[at + 1] == 0x41 && b[at + 3] == 0 && b[at + 4] == 0x6B && b[at + 5] == 0x12);
+			unsigned sum = 0;
+			for (size_t k = at + 6; k < end; k++)
+				sum += b[k];
+			CHECK(sum % 128 == 0);
+			const uint32_t a = uint32_t(b[at + 6]) << 21 | b[at + 7] << 14 | b[at + 8] << 7 | b[at + 9];
+			for (size_t k = at + 10; k + 1 < end; k++)
+				u.at[a + uint32_t(k - at - 10)] = b[k];
+			u.messages++;
+			at = end + 1;
+		}
+		return u;
+	};
+	auto unit = [](const Units &u, uint32_t addr, size_t k) {
+		auto f = u.at.find(addr + uint32_t(k));
+		return f == u.at.end() ? -1 : f->second;
+	};
+	auto addr = [&](const char *bank, uint32_t n, size_t member) {
+		const map::Area *a = fx->area(bank, n);
+		return a ? fx->entries[a->first + member].addr : 0;
+	};
+	auto got = sets("Glass Lead", SYFS_TYPE_PATCH, 2);
+	// a Data Set a block, as the units answer, the MFX's 145 units in one
+	CHECK(got.messages == 9 && got.at.begin()->first == addr("User Patch", 2, 0) && unit(got, addr("User Patch", 2, 0), 14) == 101
+		&& unit(got, addr("User Patch", 2, 6), 0) == 93 && unit(got, addr("User Patch", 2, 5), 5) == 74
+		&& unit(got, addr("User Patch", 2, 5), 0) == 0);
+	got = sets("Zones & Arp", SYFS_TYPE_PERFORMANCE, 63);
+	CHECK(got.messages == 55 && got.at.size() == 56 + 3 * 145 + 84 + 83 + 16 * (12 + 49 + 27) + 88 && unit(got, addr("User Performance", 63, 4), 0) == 5 && unit(got, addr("User Performance", 63, 1), 0) == 0
+		&& unit(got, addr("User Performance", 63, 23), 0) == 9 && unit(got, addr("User Performance", 63, 23), 33) == 70
+		&& unit(got, addr("User Performance", 63, 53), 14) == 1 && unit(got, addr("User Performance", 63, 53), 15) == 0
+		&& unit(got, addr("User Performance", 63, 53), 20) == 1 && unit(got, addr("User Performance", 63, 54), 1) == 99);
+	got = sets("Test Kit 32", SYFS_TYPE_RHYTHM_SET, 31);
+	CHECK(got.at.size() == 18 + 145 + 84 + 83 + 88 * 195 && unit(got, addr("User Rhythm", 31, 0), 0) == 'T');
+	got = sets("System", SYFS_TYPE_SYSTEM, 0);
+	CHECK(got.at.size() == 30 + 18 + 86 && unit(got, addr("System", 0, 0), 5) == 99 && unit(got, addr("System", 0, 1), 3) == 17);
+	got = sets("Up Down Sixteen", SYFS_TYPE_ARPEGGIO, 127);
+	CHECK(got.at.size() == 18 + 16 * 66 && unit(got, addr("User Arpeggio", 127, 0), 0) == 1 && unit(got, addr("User Arpeggio", 127, 0), 1) == 0);
+	got = sets("Cm Test", SYFS_TYPE_CHORD_FORM, 1);
+	CHECK(got.at.size() == 144 && unit(got, addr("User Chord", 1, 0), 2) == 1 && unit(got, addr("User Chord", 1, 0), 1) == 0
+		&& unit(got, addr("User Chord", 1, 0), 128) == 'C');
+	sets("Group Two", SYFS_TYPE_RHYTHM_GROUP, 1), sets("Last Pattern", SYFS_TYPE_RHYTHM_PATTERN, 255);
+	sets("Multi One", SYFS_TYPE_MULTISAMPLE, 0);
+	// on the unit's user disk, ROLAND/SND/fans.svd: its sounds under it, the same Data Sets
+	Sparse disk(1440 * 1024);
+	syfs_io w { &disk, sparse_read, sparse_write, disk.size };
+	char err[128];
+	CHECK(syfs_create(&w, SYFS_FORMAT_FAT, SYFS_MEDIUM_FLOPPY, nullptr, nullptr, err, sizeof err));
+	syfs_image *fat = syfs_open(&w, nullptr, 0);
+	CHECK(fat && put_file(fat, SYFS_ROOT, "fans.svd", svd) != SYFS_NO_NODE);
+	if (fat)
+		syfs_close(fat);
+	syfs_io ro = io_of(disk);
+	fat = syfs_open(&ro, nullptr, 0);
+	CHECK(fat && count_of(fat) == 10);
+	if (fat) {
+		const size_t file = find(fat, "fans.svd"), in = find(fat, "Glass Lead");
+		CHECK(in != syfs::NONE && entry_at(fat, in)->parent == file && syx_of(fat, in) == syx_of(fs, find(fs, "Glass Lead")));
+		close_image(fat);
+	}
+	close_image(fs);
 }
 
 // the JV-880's records: each parameter in a field of a byte of its own block, a signed value kept less 64
@@ -6245,6 +6388,7 @@ int main()
 	test_map_fantomx();
 	test_map_fantoms();
 	test_syx_fantomx();
+	test_svd_fantomx();
 	test_syx_jv880();
 	test_syx_jd990();
 	test_korg_syx();

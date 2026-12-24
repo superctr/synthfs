@@ -26,7 +26,7 @@ Tried in this order:
 | ISO 9660 | disk | `\1CD001` at byte 0x8000 |
 | FAT | floppy, disk | a FAT boot sector at byte 0, or an MBR whose first FAT partition starts with one (below) |
 | System exclusive | file | `F0 41`, a device, the model ID of a model with a map and `12` at byte 0, 16 MB at most |
-| XV-5080, XV-3080, Fantom | file | `SVD1` at byte 2 and at byte 20 `XV88` (an XV's; a patch's record size tells which) or `NEXY` (a Fantom's), 16 MB at most (below, "XV-5080, XV-3080 and Fantom files") |
+| XV-5080, XV-3080, Fantom, Fantom-X | file | `SVD1` at byte 2 and at byte 20 `XV88` (an XV's; a patch's record size tells which), `NEXY` (a Fantom's) or `FANS` (a Fantom-X's or an XR's), 16 MB at most (below, "XV-5080, XV-3080 and Fantom files", "Fantom-X files") |
 | Korg M1, 01/W | card | a PCM card: `KORG 0F 00` in the first bytes, each XORed with one value, 1 MB at most (an M1's), or `KORG 1F 00` in the upper bytes of the first words, 16 MB at most (a 01/W's) (below, "Korg PCM cards") |
 | Korg M1, 01/W | card | a memory card: 32 KB, `KORG`, `10` to `12` and 0 or 1 (an M1's), or 32 or 64 KB, `KORG!`, a byte of bits 0 and 4 and `X-011 1990` (a 01/W's) (below, "Korg memory cards") |
 | Korg 01/W | floppy | 720 KB, `00 00 00 42 2B 2B 00 4B 4F 52 47 00` (`B++`, `KORG`) at byte 0 (below, "Korg 01/W floppies") |
@@ -1200,6 +1200,69 @@ entries under it, read from the file's bytes: a card or disk the machine saved t
 There they go with their file and are not removed, named or moved by themselves.  Checked on a card an XV-3080
 saved to: a patch read from the file on the card is the Data Sets of the same patch in the memory it was saved
 from.
+
+## Fantom-X files
+
+The file a Fantom-X6, X7, X8 or Fantom-XR keeps its user memory in, `ROLAND/SND/fans.svd`: on the XR's user disk (the
+second zone of its internal memory, which it lends over USB), and on a card the unit formats, which holds one too
+**[seen]**.  The frame is the XVs' (above): a head of 270 bytes, `SVD1`, then sixteen chunks, all of the model
+`FANS`, each a count, a record's size and the head's 16 bytes, then the records.  The keyboards' file and the XR's are
+alike to the byte in size and layout, 911 672 bytes, so the file does not say which wrote it; its format is
+`Fantom-X`, read by the keyboards' map (`maps.md`), whose blocks hold all the file does.
+
+| Chunk | Records | Bytes | Entries |
+|---|---|---|---|
+| `PRFa` | 64 | 1220 | performances |
+| `PATa` | 256 | 664 | patches |
+| `RHYa` | 32 | 10928 | rhythm sets |
+| `SEQa`, `SMPa`, `VLKa`, `SYNa`, `PNLa` | 1 each | 6, 2, 12, 17, 3 | not read |
+| `SYSa` | 1 | 352 | the system |
+| `ARPa` | 128 | 543 | arpeggio styles |
+| `CHDa` | 64 | 30 | chord forms |
+| `PTNa` | 256 | 543 | rhythm patterns |
+| `PGPa` | 32 | 77 | rhythm groups |
+| `VIPa`, `VIFa` | 64 each | 3 | not read |
+| `MLSa` | 128 | 779 | multisamples |
+
+A record is its area's blocks of the map packed one after another (`maps.md`, "Packed records"): each parameter in its
+bits times its units from a byte's top bit, a block from a byte, a value about 64 kept about the middle of fewer bits;
+the bytes each block has are in `maps/records/fantomx.json`.  A patch is its common (56 bytes), MFX (78), chorus and
+reverb (42 each), tone mix table (32) and four tones (99 each), 646 bytes, and 18 more no Data Set reaches; a rhythm
+set its common (14), MFX, chorus, reverb and 88 keys (122 each), 10 912 bytes, and 16 more.  A performance is its
+common (48), its three MFX together, the chorus, the reverb, sixteen channels' MIDI (2 each), sixteen parts (36 each:
+two bits first, the part's two reserved places not kept, the decay time offset on from a byte), sixteen zones (11
+each, the control switches from a byte) and the controller (70).  An arpeggio style and a rhythm pattern are a common
+of 15 and sixteen rows of 33; a chord form 30, a rhythm group 77, a multisample a common of 11 and 128 waves of 6.  The
+system's record is the system common (38 bytes, its 30 units in the first 20), the mastering (14) and the external
+input (44), then 176 bytes no Data Set reaches and, from byte 272, 80 bytes the keyboards' system controller is in;
+that controller is not read, its parameters not in the map's order and widths.  The setup is
+in no chunk.
+
+Each record whose name, by its map, is printable is an entry, numbered by its place, and reads as `syx` at the user
+place of that number (the system at the system's), a Data Set a block as the units answer their Data Requests (an
+XR takes no parameter split between two Data Sets: an MFX's parameter across its 128th unit, sent in two, was left as
+it was): performances, patches, rhythm sets, the system and the arpeggio
+styles, chord forms, rhythm patterns, rhythm groups and multisamples (types `arpeggio`, `chord-form`,
+`rhythm-pattern`, `rhythm-group`, `multisample`).  A chord form's name is after its 128 notes, an arpeggio style's
+and a rhythm pattern's after their end step.
+
+How it was found, on the programs run under emulation, the XR's 2.02 and the X6's 2.10, with the file read back from
+the unit's disk or card:
+- System Write makes the file where the disk has none (the XR's and the X6's own sets start without one); the XR's
+  file then held the same as its memory to the unit: each of the 256 patches, 32 rhythm
+  sets, 64 performances, 128 arpeggio styles, 64 chord forms, 32 rhythm groups, 256 rhythm patterns, 128 multisamples
+  and the system's common, mastering and external input, as its Data Requests answered them, unit for unit.  The X6's
+  likewise for its first eight performances, zones and controllers included, a patch, a rhythm set and the system's
+  three blocks.  The XR answers no Data Request at a zone's place or the system controller's.
+- With the file there, values written by Data Set (the master level, a scale tune, the mastering's low band threshold,
+  the external input's first) and kept by System Write changed those parameters' bits alone, in the system's record.
+- A patch written by Data Set into the edit buffer (its name, level, tone 1's level, tone 2's coarse tune) and saved
+  on the unit's panel to the first patch of a card it had formatted was, in the card's file, the edit buffer as the
+  unit answered for it, every unit; the file's other patches stayed the card's INIT PATCH.
+- Data Sets into the user memory, in PC mode, are not in the file after PC mode is left, nor after a System Write: the
+  file keeps the sounds the unit last saved itself.
+
+Not read: the Fantom-S's file (also `fans.svd`, on SmartMedia) and the MC-909's `snd909.svd`, neither seen yet.
 
 ## SmartMedia cards
 

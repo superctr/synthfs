@@ -69,6 +69,11 @@ type DRUM_KIT      drum-kit    "drum kit"
 type SONG          song
 type MULTISOUND    multisound
 type DRUM_SOUND    drum-sound  "drum sound"
+type ARPEGGIO      arpeggio    "arpeggio style"
+type CHORD_FORM    chord-form  "chord form"
+type RHYTHM_GROUP  rhythm-group "rhythm group"
+type RHYTHM_PATTERN rhythm-pattern "rhythm pattern"
+type MULTISAMPLE   multisample
 
 container RAW      raw
 container VHD      vhd         "VHD"

@@ -81,6 +81,11 @@ enum syfs_keys {
 	SYFS_TYPE_SONG = 0x115d7a14,              //!< "song"
 	SYFS_TYPE_MULTISOUND = 0x6a231899,        //!< "multisound"
 	SYFS_TYPE_DRUM_SOUND = 0x18722def,        //!< "drum-sound"
+	SYFS_TYPE_ARPEGGIO = 0x65854a27,          //!< "arpeggio"
+	SYFS_TYPE_CHORD_FORM = 0x4db481ee,        //!< "chord-form"
+	SYFS_TYPE_RHYTHM_GROUP = 0x39d04c87,      //!< "rhythm-group"
+	SYFS_TYPE_RHYTHM_PATTERN = 0x0f6395c6,    //!< "rhythm-pattern"
+	SYFS_TYPE_MULTISAMPLE = 0x47d0f228,       //!< "multisample"
 
 	SYFS_CONTAINER_RAW = 0x43ff12f1,          //!< "raw"
 	SYFS_CONTAINER_VHD = 0x1214ab35,          //!< "vhd"
@@ -209,6 +214,11 @@ enum syfs_keys {
 	X(SYFS_TYPE_SONG, "type", "song", "song") \
 	X(SYFS_TYPE_MULTISOUND, "type", "multisound", "multisound") \
 	X(SYFS_TYPE_DRUM_SOUND, "type", "drum-sound", "drum sound") \
+	X(SYFS_TYPE_ARPEGGIO, "type", "arpeggio", "arpeggio style") \
+	X(SYFS_TYPE_CHORD_FORM, "type", "chord-form", "chord form") \
+	X(SYFS_TYPE_RHYTHM_GROUP, "type", "rhythm-group", "rhythm group") \
+	X(SYFS_TYPE_RHYTHM_PATTERN, "type", "rhythm-pattern", "rhythm pattern") \
+	X(SYFS_TYPE_MULTISAMPLE, "type", "multisample", "multisample") \
 	X(SYFS_CONTAINER_RAW, "container", "raw", "raw") \
 	X(SYFS_CONTAINER_VHD, "container", "vhd", "VHD") \
 	X(SYFS_CONTAINER_HFE, "container", "hfe", "HFE") \

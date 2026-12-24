@@ -48,7 +48,8 @@ patches may use one partial, two partials one sample.
 | `rhythm-set` | a board or card: a rhythm set (named only in the later shapes) |
 | `wave` | a board or card: the sound a patch's tone names; its samples, one a split of its keys, under it |
 | `track` | a cue sheet's disc: a track, audio (with a wave) or data |
-| `system` | a system exclusive file: a machine's system settings; Korg: the global data |
+| `system` | a system exclusive file: a machine's system settings; a Fantom-X's `.svd` too; Korg: the global data |
+| `arpeggio`, `chord-form`, `rhythm-group`, `rhythm-pattern`, `multisample` | a Fantom-X's `.svd`: a user arpeggio style, chord form, rhythm group, rhythm pattern or multisample, read as `syx` like its sounds |
 
 ## The image's properties
 
@@ -57,7 +58,7 @@ patches may use one partial, two partials one sample.
 | `format` | key | the format told, `none` where the library tells none |
 | `container` | key | `vhd` where the image is in a VHD, read through its sectors; `hfe` where it is a floppy in an HFE file, the same; `cue` where it is a cue sheet's disc; else `raw` |
 | `sectors` | int | a cue sheet's disc: its sectors, where the lead-out starts |
-| `medium` | key | `disk` (a hard disk's, MO's or CD-ROM's image), `floppy`, `card` (a PCM card's ROM, a DATA card's RAM), `board`, `smartmedia` (a SmartMedia card's pages), `file` (a file of exclusive messages, an XV's `.SVD`), `memory` (a machine's battery memory, opened by `syfs_open_as`; Korg's are told by `syfs_open` too) |
+| `medium` | key | `disk` (a hard disk's, MO's or CD-ROM's image), `floppy`, `card` (a PCM card's ROM, a DATA card's RAM), `board`, `smartmedia` (a SmartMedia card's pages), `file` (a file of exclusive messages, an XV's or a Fantom-X's `.SVD`), `memory` (a machine's battery memory, opened by `syfs_open_as`; Korg's are told by `syfs_open` too) |
 | `label` | string | the image's own: an S-760/S-770 disk's system line, a floppy's kind line, an S-550 disk's title, an ISO 9660 volume's ID, a FAT volume's label, a board's name, a Korg card's; else empty |
 | `volume` | string | an S-760/S-770 disk's name, the twelve characters a machine's drive list shows; the label there is the system line |
 | `model` | string | a board or card of Roland's: the model it was sold as ("SR-JV80-08", "SO-PCM1-01", "SRX-07") |

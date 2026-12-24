@@ -1,0 +1,66 @@
+{
+ "map": "fantomx",
+ "packing": "bits",
+ "first": "high",
+ "blocks": {
+  "fx-system-common": 38,
+  "fx-system-mastering": 14,
+  "fx-system-external-input": 44,
+  "fx-performance-common": 48,
+  "fx-performance-common-mfx": 78,
+  "fx-performance-common-chorus": 42,
+  "fx-performance-common-reverb": 42,
+  "fx-performance-midi": 2,
+  "fx-performance-part": 36,
+  "fx-performance-zone": 11,
+  "fx-performance-controller": 70,
+  "fx-patch-common": 56,
+  "fx-patch-common-mfx": 78,
+  "fx-patch-common-chorus": 42,
+  "fx-patch-common-reverb": 42,
+  "fx-patch-tmt-tone-mix-table": 32,
+  "fx-patch-tone": 99,
+  "fx-rhythm-common": 14,
+  "fx-rhythm-common-mfx": 78,
+  "fx-rhythm-common-chorus": 42,
+  "fx-rhythm-common-reverb": 42,
+  "fx-rhythm-tone": 122,
+  "fx-arpeggio-common": 15,
+  "fx-arpeggio-pattern": 33,
+  "fx-chord-pattern": 30,
+  "fx-rhythm-group-params": 77,
+  "fx-rhythm-pattern-common": 15,
+  "fx-rhythm-pattern-row": 33,
+  "fx-multisample-common": 11,
+  "fx-multisample-wave": 6
+ },
+ "lead": {
+  "fx-performance-part": 2
+ },
+ "order": {
+  "fx-performance": [
+   "fx-performance-common",
+   "fx-performance-common-mfx",
+   "fx-performance-common-chorus",
+   "fx-performance-common-reverb",
+   "fx-performance-midi",
+   "fx-performance-part",
+   "fx-performance-zone",
+   "fx-performance-controller"
+  ]
+ },
+ "align": {
+  "fx-performance-part": [
+   33
+  ],
+  "fx-performance-zone": [
+   14
+  ]
+ },
+ "unkept": {
+  "fx-performance-part": [
+   2,
+   3
+  ]
+ }
+}

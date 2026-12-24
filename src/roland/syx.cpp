@@ -154,11 +154,11 @@ struct Filled {
 
 namespace syx {
 
-void put(std::vector<uint8_t> &out, const map::Map &m, uint8_t device, uint32_t addr, const uint8_t *units, size_t n)
+void put(std::vector<uint8_t> &out, const map::Map &m, uint8_t device, uint32_t addr, const uint8_t *units, size_t n, bool whole)
 {
 	for (size_t done = 0; done < n;) {
 		const uint32_t a = addr + uint32_t(done);
-		const size_t k = std::min<size_t>(n - done, ROW - a % ROW);
+		const size_t k = whole ? n : std::min<size_t>(n - done, ROW - a % ROW);
 		out.insert(out.end(), { EXCLUSIVE, ROLAND, device });
 		out.insert(out.end(), m.model_id, m.model_id + m.model_id_size);
 		out.push_back(DT1);
@@ -178,7 +178,7 @@ void put(std::vector<uint8_t> &out, const map::Map &m, uint8_t device, uint32_t 
 }
 
 bool packed(std::string_view map, std::string_view bank, uint32_t number, uint8_t device, const std::vector<uint8_t> &rec,
-	std::vector<uint8_t> &out)
+	std::vector<uint8_t> &out, bool whole)
 {
 	const map::Map *m = map::find(map);
 	const uint32_t places = m ? m->areas_of(bank) : 0;
@@ -188,7 +188,7 @@ bool packed(std::string_view map, std::string_view bank, uint32_t number, uint8_
 		return false;
 	for (uint32_t k = 0; k < a->count; k++)
 		if (!units[k].empty())
-			put(out, *m, device, m->entries[a->first + k].addr, units[k].data(), units[k].size());
+			put(out, *m, device, m->entries[a->first + k].addr, units[k].data(), units[k].size(), whole);
 	return true;
 }
 

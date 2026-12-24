@@ -17,13 +17,15 @@ namespace syfs::roland {
 
 //! Roland's exclusive messages.
 namespace syx {
-//! Units from an address on, added to out as Data Sets (DT1), none running over a row of 128 addresses.
-void put(std::vector<uint8_t> &out, const map::Map &m, uint8_t device, uint32_t addr, const uint8_t *units, size_t n);
+//! Units from an address on, added to out as Data Sets (DT1), none running over a row of 128 addresses; or, whole, one.
+void put(std::vector<uint8_t> &out, const map::Map &m, uint8_t device, uint32_t addr, const uint8_t *units, size_t n,
+	bool whole = false);
 //! Bytes as nibbles, the high one first.
 std::vector<uint8_t> nibbles(const uint8_t *bytes, size_t n);
 //! A packed record as Data Sets by a map, at the place its number has among a bank's areas; false where it is none.
+//! With whole, a Data Set a block, as a machine that keeps no parameter split between two answers its requests.
 bool packed(std::string_view map, std::string_view bank, uint32_t number, uint8_t device, const std::vector<uint8_t> &rec,
-	std::vector<uint8_t> &out);
+	std::vector<uint8_t> &out, bool whole = false);
 //! An area's units, its blocks' one after another, as Data Sets at the place its number has among a bank's areas.
 bool units(std::string_view map, std::string_view bank, uint32_t number, uint8_t device, const std::vector<uint8_t> &all,
 	std::vector<uint8_t> &out);
@@ -224,7 +226,7 @@ private:
 	mutable std::vector<int16_t> frames_;
 };
 
-//! An XV-5080's or XV-3080's file of its user memory (.SVD): its performances, patches and rhythm sets.
+//! An XV's, a Fantom's or a Fantom-X's file of its user memory (.SVD): its performances, patches, rhythm sets and the like.
 class Svd final : public Medium {
 public:
 	using Medium::Medium;
@@ -234,7 +236,7 @@ public:
 	bool data_sets(size_t i, std::vector<uint8_t> &out) const override;
 };
 
-//! An XV-5080's or XV-3080's .SVD file wherever its bytes are: an image of its own, or a file of a volume.
+//! An .SVD file wherever its bytes are: an image of its own, or a file of a volume.
 namespace svd {
 using Read = std::function<bool(uint64_t at, void *buf, size_t n)>;
 struct Record {
@@ -243,9 +245,9 @@ struct Record {
 	std::string name;
 	uint64_t bytes, at;  //!< Its bytes that are read, and where they start in the file.
 };
-//! Whose a file of a size is, SYFS_FORMAT_XV5080 or SYFS_FORMAT_XV3080; SYFS_NONE where it is none.
+//! Whose a file of a size is, SYFS_FORMAT_XV5080, _XV3080, _FANTOM or _FANTOMX; SYFS_NONE where it is none.
 syfs_key is(const Read &read, uint64_t size);
-//! Its performances, patches and rhythm sets that have names.
+//! Its records that have names (an XV's performances, patches and rhythm sets; a Fantom-X's system too, and more).
 void list(const Read &read, uint64_t size, const std::function<void(const Record &)> &found);
 //! A record's parameters as Data Sets, at the user place of its number.
 bool data_sets(const Read &read, syfs_key format, syfs_key kind, uint32_t number, uint64_t at, std::vector<uint8_t> &out);

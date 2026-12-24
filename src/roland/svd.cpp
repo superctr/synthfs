@@ -1,7 +1,9 @@
 // Copyright 2026 Ian Karlsson
-// An XV's or a Fantom's .SVD file: its user memory as it saves it to a card or a disk (docs/formats.md, "XV-5080,
-// XV-3080 and Fantom files")
+// An XV's, a Fantom's or a Fantom-X's .SVD file: its user memory as it saves it to a card or a disk (docs/formats.md,
+// "XV-5080, XV-3080 and Fantom files", "Fantom-X files")
 #include "roland.hpp"
+
+#include "../maps.hpp"
 
 namespace syfs::roland {
 
@@ -19,20 +21,34 @@ struct Chunk {
 struct Whose {
 	syfs_key format;
 	const char *map;
-	Chunk chunks[4];
+	// its records' names read by the map, from the bits of their first blocks, and a block a Data Set (the machine takes
+	// no parameter split between two); else 12 characters first, and Data Sets within rows of 128
+	bool by_map;
+	Chunk chunks[9];
 };
-constexpr char XV[] = "XV88", FANTOM[] = "NEXY";
+constexpr char XV[] = "XV88", FANTOM[] = "NEXY", FANTOMX[] = "FANS";
 constexpr uint32_t XV3080_PATCH = 574;
 // a Fantom's patch is in an XV-5080's 938 bytes, its tones' 574 and then the split keys' place, with its controller's
 // 18 after
 constexpr Whose files[] = {
-	{ SYFS_FORMAT_XV5080, "xv5080", { { "PRFa", XV, SYFS_TYPE_PERFORMANCE, 926, 0, 0, "User Performance" },
+	{ SYFS_FORMAT_XV5080, "xv5080", false, { { "PRFa", XV, SYFS_TYPE_PERFORMANCE, 926, 0, 0, "User Performance" },
 		{ "PATa", XV, SYFS_TYPE_PATCH, 574, 0, 0, "User Patch" }, { "RHYa", XV, SYFS_TYPE_RHYTHM_SET, 10808, 0, 0, "User Rhythm" } } },
-	{ SYFS_FORMAT_XV3080, "xv3080", { { "PRFa", XV, SYFS_TYPE_PERFORMANCE, 926, 0, 0, "User Performance" },
+	{ SYFS_FORMAT_XV3080, "xv3080", false, { { "PRFa", XV, SYFS_TYPE_PERFORMANCE, 926, 0, 0, "User Performance" },
 		{ "PATa", XV, SYFS_TYPE_PATCH, 574, 0, 0, "User Patch" }, { "RHYa", XV, SYFS_TYPE_RHYTHM_SET, 10808, 0, 0, "User Rhythm" } } },
-	{ SYFS_FORMAT_FANTOM, "fantom", { { "PRFa", FANTOM, SYFS_TYPE_PERFORMANCE, 1126, 0, 0, "User Performance" },
+	{ SYFS_FORMAT_FANTOM, "fantom", false, { { "PRFa", FANTOM, SYFS_TYPE_PERFORMANCE, 1126, 0, 0, "User Performance" },
 		{ "MLTa", FANTOM, SYFS_TYPE_MULTI, 954, 0, 0, "User Multitimbre" },
 		{ "PATa", XV, SYFS_TYPE_PATCH, 574, 938, 18, "User Patch" }, { "RHYa", XV, SYFS_TYPE_RHYTHM_SET, 10824, 0, 0, "User Rhythm" } } },
+	// the Fantom-X6/X7/X8's and the XR's, alike: every record its map's blocks packed, by the keyboards' map, whose
+	// blocks hold all the file does
+	{ SYFS_FORMAT_FANTOMX, "fantomx", true, { { "PRFa", FANTOMX, SYFS_TYPE_PERFORMANCE, 1220, 0, 0, "User Performance" },
+		{ "PATa", FANTOMX, SYFS_TYPE_PATCH, 646, 0, 0, "User Patch" },
+		{ "RHYa", FANTOMX, SYFS_TYPE_RHYTHM_SET, 10912, 0, 0, "User Rhythm" },
+		{ "ARPa", FANTOMX, SYFS_TYPE_ARPEGGIO, 543, 0, 0, "User Arpeggio" },
+		{ "CHDa", FANTOMX, SYFS_TYPE_CHORD_FORM, 30, 0, 0, "User Chord" },
+		{ "PGPa", FANTOMX, SYFS_TYPE_RHYTHM_GROUP, 77, 0, 0, "User Rhythm Group" },
+		{ "PTNa", FANTOMX, SYFS_TYPE_RHYTHM_PATTERN, 543, 0, 0, "User Rhythm Pattern" },
+		{ "MLSa", FANTOMX, SYFS_TYPE_MULTISAMPLE, 779, 0, 0, "User Multisample" },
+		{ "SYSa", FANTOMX, SYFS_TYPE_SYSTEM, 96, 0, 0, "System" } } },
 };
 const Whose *whose(syfs_key format)
 {
@@ -40,6 +56,43 @@ const Whose *whose(syfs_key format)
 		if (w.format == format)
 			return &w;
 	return nullptr;
+}
+
+// a record's name as the map has it: its area's first block's, unpacked; the bank's name where that block has none.
+// false where the record does not unpack or its name is not printable
+bool name_by_map(const svd::Read &read, const Whose &w, const Chunk &c, uint32_t number, uint64_t at, std::string &out)
+{
+	const map::Map *m = map::find(w.map);
+	const map::Area *a = m ? m->area(c.bank, number) : nullptr;
+	std::vector<uint8_t> rec(c.size);
+	std::vector<std::vector<uint8_t>> units;
+	if (!a || !read(at, rec.data(), rec.size()) || !map::unpack(*m, *a, rec.data(), rec.size(), units))
+		return false;
+	const map::Block &b = m->blocks[m->entries[a->first].block];
+	if (!b.name_size) {
+		out = c.bank;
+		return true;
+	}
+	out.clear();
+	for (uint32_t ch = 0; ch < b.name_size; ch++) {
+		unsigned v = 0;
+		for (uint32_t u = 0; u < b.name_units; u++)
+			v = v << b.params[0].bits | units[0][b.name_at + ch * b.name_units + u];
+		if (v < 32 || v >= 127)
+			return false;
+		out += char(v);
+	}
+	return true;
+}
+
+// an XV's record's name: twelve characters of seven bits from its first byte's top
+bool xv_named(const svd::Read &read, uint64_t at, std::string &out)
+{
+	uint8_t name[11];
+	if (!read(at, name, sizeof name) || !named(name, true))
+		return false;
+	out = xv_name(name);
+	return true;
 }
 
 uint32_t be(const uint8_t *p, int n)
@@ -64,6 +117,8 @@ syfs_key is(const Read &read, uint64_t size)
 		return SYFS_NONE;
 	if (!memcmp(h + HEAD + 4, FANTOM, 4))
 		return SYFS_FORMAT_FANTOM;
+	if (!memcmp(h + HEAD + 4, FANTOMX, 4))
+		return SYFS_FORMAT_FANTOMX;
 	if (memcmp(h + HEAD + 4, XV, 4))
 		return SYFS_NONE;
 	const uint32_t count = (be(h, 2) + 2 - HEAD) / ENTRY;
@@ -99,11 +154,11 @@ void list(const Read &read, uint64_t size, const std::function<void(const Record
 				continue;
 			for (uint32_t k = 0; k < records; k++) {
 				const uint64_t r = at + first + uint64_t(k) * stride;
-				uint8_t name[11];
-				if (r + stride > size || !read(r, name, sizeof name))
+				if (r + stride > size)
 					break;
-				if (named(name, true))
-					found({ c.kind, k, xv_name(name), c.size + c.more, r });
+				std::string name;
+				if (w->by_map ? name_by_map(read, *w, c, k, r, name) : xv_named(read, r, name))
+					found({ c.kind, k, name, c.size + c.more, r });
 			}
 		}
 	}
@@ -116,7 +171,7 @@ bool data_sets(const Read &read, syfs_key format, syfs_key kind, uint32_t number
 		if (w && c.tag && c.kind == kind) {
 			std::vector<uint8_t> rec(c.size + c.more);
 			return read(at, rec.data(), c.size) && (!c.more || read(at + c.more_at, &rec[c.size], c.more))
-				&& syx::packed(w->map, c.bank, number, 0x10, rec, out);
+				&& syx::packed(w->map, c.bank, number, 0x10, rec, out, w->by_map);
 		}
 	return false;
 }
