@@ -387,7 +387,7 @@ void Fat::list()
 		const syfs_key whose = roland::svd::is(read, bytes);
 		if (whose == SYFS_NONE)
 			continue;
-		roland::svd::list(read, bytes, whose, [&](const roland::svd::Record &r) {
+		roland::svd::list(read, bytes, [&](const roland::svd::Record &r) {
 			add(r.kind, whose, r.number, i, r.name, r.bytes, r.at);
 			first_.push_back(0);
 			slots_.emplace_back();

@@ -226,7 +226,7 @@ private:
 	mutable std::vector<int16_t> frames_;
 };
 
-//! An XV's, a Fantom's, a Fantom-X's or a Fantom-S's file of its user memory (.SVD): its performances, patches, rhythm sets and the like.
+//! An XV's, a Fantom's or a Fantom-X's file of its user memory (.SVD): its performances, patches, rhythm sets and the like.
 class Svd final : public Medium {
 public:
 	using Medium::Medium;
@@ -247,9 +247,8 @@ struct Record {
 };
 //! Whose a file of a size is, SYFS_FORMAT_XV5080, _XV3080, _FANTOM or _FANTOMX; SYFS_NONE where it is none.
 syfs_key is(const Read &read, uint64_t size);
-//! Its records that have names, read as the format's (an XV's performances, patches and rhythm sets; a Fantom-X's
-//! system too, and more): the one it is, or SYFS_FORMAT_FANTOMS for a Fantom-X's that a Fantom-S wrote.
-void list(const Read &read, uint64_t size, syfs_key format, const std::function<void(const Record &)> &found);
+//! Its records that have names (an XV's performances, patches and rhythm sets; a Fantom-X's system too, and more).
+void list(const Read &read, uint64_t size, const std::function<void(const Record &)> &found);
 //! A record's parameters as Data Sets, at the user place of its number.
 bool data_sets(const Read &read, syfs_key format, syfs_key kind, uint32_t number, uint64_t at, std::vector<uint8_t> &out);
 }

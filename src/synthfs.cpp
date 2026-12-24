@@ -398,17 +398,14 @@ syfs_image *syfs_open_as(const syfs_io *io, syfs_key format, syfs_key medium, ch
 	if (!io || !io->read)
 		return say(err, err_size, "no reader given"), nullptr;
 	const bool korg = format == SYFS_FORMAT_KORG_M1 || format == SYFS_FORMAT_KORG_01W;
-	// a Fantom-X's file, which a Fantom-S writes too, read as the Fantom-S's
-	const bool svd = format == SYFS_FORMAT_FANTOMS && medium == SYFS_MEDIUM_FILE;
-	if (!svd && (medium != SYFS_MEDIUM_MEMORY || (!korg && format != SYFS_FORMAT_JV80 && format != SYFS_FORMAT_JD990 && format != SYFS_FORMAT_JV1080 && format != SYFS_FORMAT_JV2080 && format != SYFS_FORMAT_XV5080 && format != SYFS_FORMAT_XV3080 && format != SYFS_FORMAT_FANTOM)))
+	if (medium != SYFS_MEDIUM_MEMORY || (!korg && format != SYFS_FORMAT_JV80 && format != SYFS_FORMAT_JD990 && format != SYFS_FORMAT_JV1080 && format != SYFS_FORMAT_JV2080 && format != SYFS_FORMAT_XV5080 && format != SYFS_FORMAT_XV3080 && format != SYFS_FORMAT_FANTOM))
 		return say(err, err_size, "no image is opened as that"), nullptr;
 	try {
 		const Image image(*io);
-		if (svd ? roland::Svd::probe(image) != SYFS_FORMAT_FANTOMX
-				: !(korg ? korg::Memory::fits(image, format) : roland::Memory::fits(*io, format)))
-			return say(err, err_size, svd ? "the image is not a Fantom-X's or a Fantom-S's file" : "the image is not that machine's memory"), nullptr;
+		if (!(korg ? korg::Memory::fits(image, format) : roland::Memory::fits(*io, format)))
+			return say(err, err_size, "the image is not that machine's memory"), nullptr;
 		auto im = std::make_unique<syfs_image>();
-		im->medium = (svd ? roland::Svd::open : korg ? korg::Memory::open : roland::Memory::open)(image, format);
+		im->medium = (korg ? korg::Memory::open : roland::Memory::open)(image, format);
 		im->medium->medium = medium;
 		return im.release();
 	} catch (const std::bad_alloc &) {

@@ -26,7 +26,7 @@ Tried in this order:
 | ISO 9660 | disk | `\1CD001` at byte 0x8000 |
 | FAT | floppy, disk | a FAT boot sector at byte 0, or an MBR whose first FAT partition starts with one (below) |
 | System exclusive | file | `F0 41`, a device, the model ID of a model with a map and `12` at byte 0, 16 MB at most |
-| XV-5080, XV-3080, Fantom, Fantom-X | file | `SVD1` at byte 2 and at byte 20 `XV88` (an XV's; a patch's record size tells which), `NEXY` (a Fantom's) or `FANS` (a Fantom-X's, an XR's or a Fantom-S's, told as the Fantom-X's), 16 MB at most (below, "XV-5080, XV-3080 and Fantom files", "Fantom-X files") |
+| XV-5080, XV-3080, Fantom, Fantom-X | file | `SVD1` at byte 2 and at byte 20 `XV88` (an XV's; a patch's record size tells which), `NEXY` (a Fantom's) or `FANS` (a Fantom-X's, an XR's or a Fantom-S's, one format), 16 MB at most (below, "XV-5080, XV-3080 and Fantom files", "Fantom-X files") |
 | Korg M1, 01/W | card | a PCM card: `KORG 0F 00` in the first bytes, each XORed with one value, 1 MB at most (an M1's), or `KORG 1F 00` in the upper bytes of the first words, 16 MB at most (a 01/W's) (below, "Korg PCM cards") |
 | Korg M1, 01/W | card | a memory card: 32 KB, `KORG`, `10` to `12` and 0 or 1 (an M1's), or 32 or 64 KB, `KORG!`, a byte of bits 0 and 4 and `X-011 1990` (a 01/W's) (below, "Korg memory cards") |
 | Korg 01/W | floppy | 720 KB, `00 00 00 42 2B 2B 00 4B 4F 52 47 00` (`B++`, `KORG`) at byte 0 (below, "Korg 01/W floppies") |
@@ -1268,13 +1268,13 @@ A Fantom-S or S88 writes the same file, `ROLAND/SND/fans.svd` on a SmartMedia ca
 chunks of the model `FANS`, their counts and record sizes are the Fantom-X's above, 911 672 bytes in all, and its
 records lie as the Fantom-X's do, every parameter at the same bits.  Where the X's map reserves a place the S's names
 a parameter (a performance controller's arpeggio and pattern switch at `0D`, its pad set and base note at `21` and
-`22`), and the record keeps it there; the S's controller is 86 units, ending at the recommended tempo, and the bits
-after it, which the X's rolled chord and its type take, are the S's nothing.  Nothing in the file tells the S's from
-the X's: a formatted card's files from the two differ only in their values (the system's, the user memory's arpeggio
-styles, rhythm patterns and groups, the init performance's parts).  So the file is told as the Fantom-X's, whose map
-reads every parameter of it, and a host that knows it is a Fantom-S's opens it as the format `Fantom-S`
-(`syfs_open_as`, the medium `file`): read by the S's map (`maps.md`), its records packed as the X's
-(`maps/records/fantoms.json`), its performances' Data Sets carrying the 86 units the S answers for its controller.
+`22`), and the record keeps it there, as the X's reserved places keep their bits.  Nothing in the file tells the S's
+from the X's: a formatted card's files from the two differ only in their values (the system's, the user memory's
+arpeggio styles, rhythm patterns and groups, the init performance's parts), and their chunks' sizes are the same.  So
+the file is one format, `Fantom-X`, whoever wrote it, read by the X's map and records, whose Data Sets carry every
+parameter of both.  They part only at the end of the performance controller: the S's is 86 units, ending at the
+recommended tempo, and the X's two after it (the rolled chord and its type) are the S's nothing.  A host sending a
+performance to a Fantom-S reads its Data Sets by the S's map (`maps.md`), which ends the controller at the tempo.
 
 How it was found, on the S's program 1.09 run under emulation, the file read back from the card:
 - Card Format (MENU, File Utility, the Card tab, Card Format, Exec) on a blank 64 MB card writes `fans.svd` with the
