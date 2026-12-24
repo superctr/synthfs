@@ -4336,8 +4336,8 @@ static void test_syx_fantomx()
 	read(s2, { { "Any Patch", SYFS_TYPE_PATCH, SYFS_FORMAT_FANTOMXR } });
 }
 
-// a Fantom-X's or an XR's .svd: sixteen chunks of the model FANS, each record its map's blocks packed from the top bit,
-// a block on a byte; every place below as the units' Data Sets show it, the rest zero
+// a Fantom-X's, an XR's or a Fantom-S's .svd: sixteen chunks of the model FANS, each record its map's blocks packed from
+// the top bit, a block on a byte; every place below as the units' Data Sets show it, the rest zero
 static void test_svd_fantomx()
 {
 	namespace map = syfs::map;
@@ -4392,6 +4392,10 @@ static void test_svd_fantomx()
 	put(svd, perf + 974 + 15 * 11 + 8, 0, 1, 1);     // zone 16's bender switch, its control switches from its ninth byte
 	put(svd, perf + 974 + 15 * 11 + 8, 6, 1, 1);     // and its D Beam
 	put(svd, perf + 1150, 1, 7, 99);                 // the controller's beam assign
+	put(svd, perf + 1150, 82, 1, 1);                 // the Fantom-S's arpeggio and pattern switch, the X's reserved 0x0D
+	put(svd, perf + 1150, 184, 7, 2);                // the S's pad set and base note, the X's reserved 0x21 and 0x22
+	put(svd, perf + 1150, 191, 7, 48);
+	put(svd, perf + 1150, 547, 1, 1);                // the X's rolled chord, after the tempo, which the S has not
 	put(svd, sys, 22, 7, 99);                        // the master level
 	put(svd, sys + 38, 15, 6, 17);                   // the mastering's low band threshold
 	put(svd, arp, 0, 8, 16);                         // the arpeggio's end step
@@ -4408,11 +4412,14 @@ static void test_svd_fantomx()
 		std::map<uint32_t, int> at;
 		size_t messages = 0;
 	};
+	// the image read, and the format its entries are
+	syfs_image *on = fs;
+	syfs_key as = SYFS_FORMAT_FANTOMX;
 	auto sets = [&](const char *n, syfs_key kind, uint32_t number) {
-		const size_t i = find(fs, n, kind);
-		CHECK(i != syfs::NONE && entry_at(fs, i)->number == number && entry_at(fs, i)->format == SYFS_FORMAT_FANTOMX);
+		const size_t i = find(on, n, kind);
+		CHECK(i != syfs::NONE && entry_at(on, i)->number == number && entry_at(on, i)->format == as);
 		Units u;
-		const Bytes b = i == syfs::NONE ? Bytes() : syx_of(fs, i);
+		const Bytes b = i == syfs::NONE ? Bytes() : syx_of(on, i);
 		for (size_t at = 0; at + 12 <= b.size();) {
 			size_t end = at + 1;
 			while (end < b.size() && b[end] != 0xF7)
@@ -4448,6 +4455,9 @@ static void test_svd_fantomx()
 		&& unit(got, addr("User Performance", 63, 23), 0) == 9 && unit(got, addr("User Performance", 63, 23), 33) == 70
 		&& unit(got, addr("User Performance", 63, 53), 14) == 1 && unit(got, addr("User Performance", 63, 53), 15) == 0
 		&& unit(got, addr("User Performance", 63, 53), 20) == 1 && unit(got, addr("User Performance", 63, 54), 1) == 99);
+	// the controller's places the X reserves keep their bits; its rolled chord at 86
+	CHECK(unit(got, addr("User Performance", 63, 54), 13) == 1 && unit(got, addr("User Performance", 63, 54), 33) == 2
+		&& unit(got, addr("User Performance", 63, 54), 34) == 48 && unit(got, addr("User Performance", 63, 54), 86) == 1);
 	got = sets("Test Kit 32", SYFS_TYPE_RHYTHM_SET, 31);
 	CHECK(got.at.size() == 18 + 145 + 84 + 83 + 88 * 195 && unit(got, addr("User Rhythm", 31, 0), 0) == 'T');
 	got = sets("System", SYFS_TYPE_SYSTEM, 0);
@@ -4459,10 +4469,37 @@ static void test_svd_fantomx()
 		&& unit(got, addr("User Chord", 1, 0), 128) == 'C');
 	sets("Group Two", SYFS_TYPE_RHYTHM_GROUP, 1), sets("Last Pattern", SYFS_TYPE_RHYTHM_PATTERN, 255);
 	sets("Multi One", SYFS_TYPE_MULTISAMPLE, 0);
+	// opened as a Fantom-S's, which writes the same file: read by its own map, a performance's controller of 86 units
+	const Bytes patch_x = syx_of(fs, find(fs, "Glass Lead"));
+	char err[128];
+	syfs_image *s = syfs_open_as(&io, SYFS_FORMAT_FANTOMS, SYFS_MEDIUM_FILE, err, sizeof err);
+	CHECK(s && count_of(s) == 9 && format_of(s) == SYFS_FORMAT_FANTOMS);
+	if (s) {
+		on = s, as = SYFS_FORMAT_FANTOMS;
+		got = sets("Zones & Arp", SYFS_TYPE_PERFORMANCE, 63);
+		CHECK(got.messages == 55 && got.at.size() == 56 + 3 * 145 + 84 + 83 + 16 * (12 + 49 + 27) + 86
+			&& unit(got, addr("User Performance", 63, 54), 1) == 99 && unit(got, addr("User Performance", 63, 54), 13) == 1
+			&& unit(got, addr("User Performance", 63, 54), 33) == 2 && unit(got, addr("User Performance", 63, 54), 34) == 48
+			&& unit(got, addr("User Performance", 63, 54), 86) == -1 && unit(got, addr("User Performance", 63, 23), 33) == 70);
+		got = sets("System", SYFS_TYPE_SYSTEM, 0);
+		CHECK(got.at.size() == 30 + 18 + 86 && unit(got, addr("System", 0, 0), 5) == 99);
+		sets("Up Down Sixteen", SYFS_TYPE_ARPEGGIO, 127), sets("Cm Test", SYFS_TYPE_CHORD_FORM, 1);
+		sets("Group Two", SYFS_TYPE_RHYTHM_GROUP, 1), sets("Last Pattern", SYFS_TYPE_RHYTHM_PATTERN, 255);
+		sets("Multi One", SYFS_TYPE_MULTISAMPLE, 0), sets("Test Kit 32", SYFS_TYPE_RHYTHM_SET, 31);
+		// a patch's blocks are the X's, at the same addresses
+		CHECK(syx_of(s, find(s, "Glass Lead", SYFS_TYPE_PATCH)) == patch_x);
+		close_image(s);
+		on = fs, as = SYFS_FORMAT_FANTOMX;
+	}
+	// what is not a Fantom-X's file is not opened as the S's, nor the S's file as a memory
+	Bytes other = svd;
+	memcpy(&other[16 + 4], "XV88", 4);
+	syfs_io oio = io_of(other);
+	CHECK(!syfs_open_as(&oio, SYFS_FORMAT_FANTOMS, SYFS_MEDIUM_FILE, err, sizeof err) && *err);
+	CHECK(!syfs_open_as(&io, SYFS_FORMAT_FANTOMS, SYFS_MEDIUM_MEMORY, err, sizeof err));
 	// on the unit's user disk, ROLAND/SND/fans.svd: its sounds under it, the same Data Sets
 	Sparse disk(1440 * 1024);
 	syfs_io w { &disk, sparse_read, sparse_write, disk.size };
-	char err[128];
 	CHECK(syfs_create(&w, SYFS_FORMAT_FAT, SYFS_MEDIUM_FLOPPY, nullptr, nullptr, err, sizeof err));
 	syfs_image *fat = syfs_open(&w, nullptr, 0);
 	CHECK(fat && put_file(fat, SYFS_ROOT, "fans.svd", svd) != SYFS_NO_NODE);

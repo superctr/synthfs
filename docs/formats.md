@@ -26,7 +26,7 @@ Tried in this order:
 | ISO 9660 | disk | `\1CD001` at byte 0x8000 |
 | FAT | floppy, disk | a FAT boot sector at byte 0, or an MBR whose first FAT partition starts with one (below) |
 | System exclusive | file | `F0 41`, a device, the model ID of a model with a map and `12` at byte 0, 16 MB at most |
-| XV-5080, XV-3080, Fantom, Fantom-X | file | `SVD1` at byte 2 and at byte 20 `XV88` (an XV's; a patch's record size tells which), `NEXY` (a Fantom's) or `FANS` (a Fantom-X's or an XR's), 16 MB at most (below, "XV-5080, XV-3080 and Fantom files", "Fantom-X files") |
+| XV-5080, XV-3080, Fantom, Fantom-X | file | `SVD1` at byte 2 and at byte 20 `XV88` (an XV's; a patch's record size tells which), `NEXY` (a Fantom's) or `FANS` (a Fantom-X's, an XR's or a Fantom-S's, told as the Fantom-X's), 16 MB at most (below, "XV-5080, XV-3080 and Fantom files", "Fantom-X files") |
 | Korg M1, 01/W | card | a PCM card: `KORG 0F 00` in the first bytes, each XORed with one value, 1 MB at most (an M1's), or `KORG 1F 00` in the upper bytes of the first words, 16 MB at most (a 01/W's) (below, "Korg PCM cards") |
 | Korg M1, 01/W | card | a memory card: 32 KB, `KORG`, `10` to `12` and 0 or 1 (an M1's), or 32 or 64 KB, `KORG!`, a byte of bits 0 and 4 and `X-011 1990` (a 01/W's) (below, "Korg memory cards") |
 | Korg 01/W | floppy | 720 KB, `00 00 00 42 2B 2B 00 4B 4F 52 47 00` (`B++`, `KORG`) at byte 0 (below, "Korg 01/W floppies") |
@@ -1262,7 +1262,61 @@ the unit's disk or card:
 - Data Sets into the user memory, in PC mode, are not in the file after PC mode is left, nor after a System Write: the
   file keeps the sounds the unit last saved itself.
 
-Not read: the Fantom-S's file (also `fans.svd`, on SmartMedia) and the MC-909's `snd909.svd`, neither seen yet.
+### The Fantom-S's
+
+A Fantom-S or S88 writes the same file, `ROLAND/SND/fans.svd` on a SmartMedia card it formats: the frame, the sixteen
+chunks of the model `FANS`, their counts and record sizes are the Fantom-X's above, 911 672 bytes in all, and its
+records lie as the Fantom-X's do, every parameter at the same bits.  Where the X's map reserves a place the S's names
+a parameter (a performance controller's arpeggio and pattern switch at `0D`, its pad set and base note at `21` and
+`22`), and the record keeps it there; the S's controller is 86 units, ending at the recommended tempo, and the bits
+after it, which the X's rolled chord and its type take, are the S's nothing.  Nothing in the file tells the S's from
+the X's: a formatted card's files from the two differ only in their values (the system's, the user memory's arpeggio
+styles, rhythm patterns and groups, the init performance's parts).  So the file is told as the Fantom-X's, whose map
+reads every parameter of it, and a host that knows it is a Fantom-S's opens it as the format `Fantom-S`
+(`syfs_open_as`, the medium `file`): read by the S's map (`maps.md`), its records packed as the X's
+(`maps/records/fantoms.json`), its performances' Data Sets carrying the 86 units the S answers for its controller.
+
+How it was found, on the S's program 1.09 run under emulation, the file read back from the card:
+- Card Format (MENU, File Utility, the Card tab, Card Format, Exec) on a blank 64 MB card writes `fans.svd` with the
+  patches INIT PATCH, the rhythm sets INIT RHYTHM and the performances INIT PERFORM, and the other lists as the user
+  memory holds them: the S's 128th arpeggio style, first chord form, first rhythm group, 169th rhythm pattern and
+  first multisample, and the system's common, mastering and external input, were in the file the unit's own answers to
+  Data Requests, unit for unit;
+- the temporary patch, rhythm set and performance, each with values written by Data Set first (a name, the patch's
+  level, a tone's level and coarse tune, a rhythm key's level, the controller's arpeggio and pattern switch, pad set
+  and base note), written on the panel to the card's patch 1, rhythm set 21 and performance 1, were in the file
+  the edit buffer as the unit answered for it: the patch's every unit, the performance's every unit, its controller's
+  86 among them, and the rhythm set's for each key whose answer arrived (53 of 88);
+- the same Card Format on a Fantom-X6 (2.10, on a PC card) writes a file with the same head and record sizes.
+
+### The MC-909's
+
+The MC-909 keeps its sounds in `ROLAND/SND/snd909.svd` (493 678 bytes on a card it formats; its patterns are files of
+their own, `ROLAND/SEQ/PTN/ptnNNNN.mcs`): the same frame, a head of 128 bytes, `SVD1`, then seven chunks, each of the
+model `GPRO`:
+
+| Chunk | Records | Bytes | Entries |
+|---|---|---|---|
+| `PATa` | 256 | 598 | patches |
+| `RHYa` | 128 | 2112 | rhythm sets |
+| `SEQa`, `SMPa` | 1 each | 3, 5 | |
+| `SYSa` | 1 | 246 | the system |
+| `ARPa` | 128 | 529 | arpeggio styles |
+| `CHDa` | 128 | 16 | chord forms |
+
+A patch is packed as a Fantom-X's: its name seven bits a character from the record's top bit, its category then, the
+level after one bit more (`0E` of the patch common in the MC-909's MIDI implementation, 101 written by Data Set was
+there); the record holds the patch common (81 units) and four tones (139 each), and a rhythm set its common and the
+sixteen pads' keys, 59 to 74.  A card patch written on the panel (CARD:043, its name and level written by Data Set
+first) is the record of that number, the others INIT PATCH; the rhythm sets are INIT RHYTHM.  How it was found: the
+program 1.23 run under emulation, Card Format (MENU, File Utility, the Card tab, Card Format, Execute) and the patch
+write, the file read back from the card.
+
+Not read: no map of the MC-909's (model `00 59`) is kept, so its file is not told.  A map would need the MC-909's
+MIDI implementation's blocks (setup, system, part info, its temporary patch and rhythm set, arpeggio and chord), with
+the bits each parameter has in a record (the implementation's bit patterns give most), its user places (the MIDI
+implementation prints only the temporary areas; the unit's answers to Data Requests would give the rest), and the
+system record's blocks, then `maps/records/` for the bytes of each block in the file's records.
 
 ## SmartMedia cards
 

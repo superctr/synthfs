@@ -1,5 +1,5 @@
 // Copyright 2026 Ian Karlsson
-// An XV's, a Fantom's or a Fantom-X's .SVD file: its user memory as it saves it to a card or a disk (docs/formats.md,
+// An XV's, a Fantom's, a Fantom-X's or a Fantom-S's .SVD file: its user memory as it saves it to a card or a disk (docs/formats.md,
 // "XV-5080, XV-3080 and Fantom files", "Fantom-X files")
 #include "roland.hpp"
 
@@ -28,6 +28,19 @@ struct Whose {
 };
 constexpr char XV[] = "XV88", FANTOM[] = "NEXY", FANTOMX[] = "FANS";
 constexpr uint32_t XV3080_PATCH = 574;
+// a Fantom-X's chunks: every record its map's blocks packed
+constexpr Whose fantom_x(syfs_key format, const char *map)
+{
+	return { format, map, true, { { "PRFa", FANTOMX, SYFS_TYPE_PERFORMANCE, 1220, 0, 0, "User Performance" },
+		{ "PATa", FANTOMX, SYFS_TYPE_PATCH, 646, 0, 0, "User Patch" },
+		{ "RHYa", FANTOMX, SYFS_TYPE_RHYTHM_SET, 10912, 0, 0, "User Rhythm" },
+		{ "ARPa", FANTOMX, SYFS_TYPE_ARPEGGIO, 543, 0, 0, "User Arpeggio" },
+		{ "CHDa", FANTOMX, SYFS_TYPE_CHORD_FORM, 30, 0, 0, "User Chord" },
+		{ "PGPa", FANTOMX, SYFS_TYPE_RHYTHM_GROUP, 77, 0, 0, "User Rhythm Group" },
+		{ "PTNa", FANTOMX, SYFS_TYPE_RHYTHM_PATTERN, 543, 0, 0, "User Rhythm Pattern" },
+		{ "MLSa", FANTOMX, SYFS_TYPE_MULTISAMPLE, 779, 0, 0, "User Multisample" },
+		{ "SYSa", FANTOMX, SYFS_TYPE_SYSTEM, 96, 0, 0, "System" } } };
+}
 // a Fantom's patch is in an XV-5080's 938 bytes, its tones' 574 and then the split keys' place, with its controller's
 // 18 after
 constexpr Whose files[] = {
@@ -38,17 +51,10 @@ constexpr Whose files[] = {
 	{ SYFS_FORMAT_FANTOM, "fantom", false, { { "PRFa", FANTOM, SYFS_TYPE_PERFORMANCE, 1126, 0, 0, "User Performance" },
 		{ "MLTa", FANTOM, SYFS_TYPE_MULTI, 954, 0, 0, "User Multitimbre" },
 		{ "PATa", XV, SYFS_TYPE_PATCH, 574, 938, 18, "User Patch" }, { "RHYa", XV, SYFS_TYPE_RHYTHM_SET, 10824, 0, 0, "User Rhythm" } } },
-	// the Fantom-X6/X7/X8's and the XR's, alike: every record its map's blocks packed, by the keyboards' map, whose
-	// blocks hold all the file does
-	{ SYFS_FORMAT_FANTOMX, "fantomx", true, { { "PRFa", FANTOMX, SYFS_TYPE_PERFORMANCE, 1220, 0, 0, "User Performance" },
-		{ "PATa", FANTOMX, SYFS_TYPE_PATCH, 646, 0, 0, "User Patch" },
-		{ "RHYa", FANTOMX, SYFS_TYPE_RHYTHM_SET, 10912, 0, 0, "User Rhythm" },
-		{ "ARPa", FANTOMX, SYFS_TYPE_ARPEGGIO, 543, 0, 0, "User Arpeggio" },
-		{ "CHDa", FANTOMX, SYFS_TYPE_CHORD_FORM, 30, 0, 0, "User Chord" },
-		{ "PGPa", FANTOMX, SYFS_TYPE_RHYTHM_GROUP, 77, 0, 0, "User Rhythm Group" },
-		{ "PTNa", FANTOMX, SYFS_TYPE_RHYTHM_PATTERN, 543, 0, 0, "User Rhythm Pattern" },
-		{ "MLSa", FANTOMX, SYFS_TYPE_MULTISAMPLE, 779, 0, 0, "User Multisample" },
-		{ "SYSa", FANTOMX, SYFS_TYPE_SYSTEM, 96, 0, 0, "System" } } },
+	// the Fantom-X6/X7/X8's and the XR's, alike, by the keyboards' map, whose blocks hold all the file does
+	fantom_x(SYFS_FORMAT_FANTOMX, "fantomx"),
+	// the Fantom-S's, laid out as theirs, its parameters at the same bits: opened so by a host that knows whose it is
+	fantom_x(SYFS_FORMAT_FANTOMS, "fantoms"),
 };
 const Whose *whose(syfs_key format)
 {
@@ -134,10 +140,10 @@ syfs_key is(const Read &read, uint64_t size)
 }
 
 // a chunk: a count, a record's size and the head's own length (longs), then the records
-void list(const Read &read, uint64_t size, const std::function<void(const Record &)> &found)
+void list(const Read &read, uint64_t size, syfs_key format, const std::function<void(const Record &)> &found)
 {
 	uint8_t h[HEAD];
-	const Whose *w = whose(is(read, size));
+	const Whose *w = whose(format);
 	if (!w || !read(0, h, sizeof h))
 		return;
 	const uint32_t count = (be(h, 2) + 2 - HEAD) / ENTRY;
@@ -185,7 +191,7 @@ syfs_key Svd::probe(const Image &im)
 
 void Svd::list()
 {
-	svd::list([&](uint64_t at, void *buf, size_t n) { return image.read(at, buf, n); }, image.size(),
+	svd::list([&](uint64_t at, void *buf, size_t n) { return image.read(at, buf, n); }, image.size(), format,
 		[&](const svd::Record &r) { add(r.kind, format, r.number, syfs::NONE, r.name, r.bytes, r.at); });
 }
 

@@ -797,7 +797,7 @@ void print_help(FILE *f, bool shell)
 			"       synthfs COMMAND --help\n"
 			"An IMAGE of the form FORMAT:MEDIUM=FILE is opened as that kind where the file does not tell it\n"
 			"(jv1080:memory=FILE, and so jv80 (a JV-880's), jv2080, jd990, xv5080, xv3080, fantom,\n"
-			"korg-m1, korg-01w: a machine's battery memory;\n"
+			"korg-m1, korg-01w: a machine's battery memory; fantoms:file=FILE, a Fantom-S's .svd;\n"
 			"a JD-990's with its program ROM after it, for its patches).\n");
 	auto group = [&](const char *head, Need need) {
 		fprintf(f, "\n%s\n", head);

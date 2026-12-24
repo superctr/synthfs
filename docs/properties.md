@@ -48,8 +48,8 @@ patches may use one partial, two partials one sample.
 | `rhythm-set` | a board or card: a rhythm set (named only in the later shapes) |
 | `wave` | a board or card: the sound a patch's tone names; its samples, one a split of its keys, under it |
 | `track` | a cue sheet's disc: a track, audio (with a wave) or data |
-| `system` | a system exclusive file: a machine's system settings; a Fantom-X's `.svd` too; Korg: the global data |
-| `arpeggio`, `chord-form`, `rhythm-group`, `rhythm-pattern`, `multisample` | a Fantom-X's `.svd`: a user arpeggio style, chord form, rhythm group, rhythm pattern or multisample, read as `syx` like its sounds |
+| `system` | a system exclusive file: a machine's system settings; a Fantom-X's or Fantom-S's `.svd` too; Korg: the global data |
+| `arpeggio`, `chord-form`, `rhythm-group`, `rhythm-pattern`, `multisample` | a Fantom-X's or Fantom-S's `.svd`: a user arpeggio style, chord form, rhythm group, rhythm pattern or multisample, read as `syx` like its sounds |
 
 ## The image's properties
 
@@ -58,7 +58,7 @@ patches may use one partial, two partials one sample.
 | `format` | key | the format told, `none` where the library tells none |
 | `container` | key | `vhd` where the image is in a VHD, read through its sectors; `hfe` where it is a floppy in an HFE file, the same; `cue` where it is a cue sheet's disc; else `raw` |
 | `sectors` | int | a cue sheet's disc: its sectors, where the lead-out starts |
-| `medium` | key | `disk` (a hard disk's, MO's or CD-ROM's image), `floppy`, `card` (a PCM card's ROM, a DATA card's RAM), `board`, `smartmedia` (a SmartMedia card's pages), `file` (a file of exclusive messages, an XV's or a Fantom-X's `.SVD`), `memory` (a machine's battery memory, opened by `syfs_open_as`; Korg's are told by `syfs_open` too) |
+| `medium` | key | `disk` (a hard disk's, MO's or CD-ROM's image), `floppy`, `card` (a PCM card's ROM, a DATA card's RAM), `board`, `smartmedia` (a SmartMedia card's pages), `file` (a file of exclusive messages, an XV's, a Fantom-X's or a Fantom-S's `.SVD`), `memory` (a machine's battery memory, opened by `syfs_open_as`; Korg's are told by `syfs_open` too) |
 | `label` | string | the image's own: an S-760/S-770 disk's system line, a floppy's kind line, an S-550 disk's title, an ISO 9660 volume's ID, a FAT volume's label, a board's name, a Korg card's; else empty |
 | `volume` | string | an S-760/S-770 disk's name, the twelve characters a machine's drive list shows; the label there is the system line |
 | `model` | string | a board or card of Roland's: the model it was sold as ("SR-JV80-08", "SO-PCM1-01", "SRX-07") |
@@ -116,7 +116,7 @@ What `syfs_read` gives of a node, by the names `exports` lists.
 | `raw` | a track: an audio track's sectors, a data track's user data; a FAT's or CD-ROM's file; a Korg 01/W's floppy's MIDI data; an AKAI program, sample, multi or file of another type | the file's bytes as its volume keeps them, as far as its chain reads |
 | `wav` | a node with a wave | a WAV file of 16-bit values, the channels as stored, with a `smpl` chunk for the original key and the loop where the sample has either; zeros where the wave is cut short in the image |
 | `s16` | a node with a wave | the values alone, in the host's byte order |
-| `syx` | an S-760/S-770 disk's or floppy's performance, patch, partial or sample; a board's patch or rhythm set of the JV-880's or the JV-1080's shape, its patch of the JD-990's, an SRX board's of an XV-3080's or XV-5080's bank; a JV-880's, JV-1080's or JD-990's DATA card's or battery memory's performance, patch or rhythm set, a JV-2080's battery memory's (a JD-990's memory's patch where its program ROM follows it), an XV-5080's, XV-3080's or Fantom's battery memory's or `.SVD` file's, the file alone or on a FAT volume; an entry of a system exclusive file; Korg's program or combination as the edit buffer's dump, and what its machine dumps whole, the global data, the bank of songs, a 01/W's of drum kits, a 01/W's floppy's volume with all its dumps (`formats.md`, "Korg exclusive messages") | its parameters as Roland Data Sets by its model's address map (`maps.md`, `formats.md`), or as Korg's own dumps, ready to send or to keep as a `.syx` file |
+| `syx` | an S-760/S-770 disk's or floppy's performance, patch, partial or sample; a board's patch or rhythm set of the JV-880's or the JV-1080's shape, its patch of the JD-990's, an SRX board's of an XV-3080's or XV-5080's bank; a JV-880's, JV-1080's or JD-990's DATA card's or battery memory's performance, patch or rhythm set, a JV-2080's battery memory's (a JD-990's memory's patch where its program ROM follows it), an XV-5080's, XV-3080's or Fantom's battery memory's or `.SVD` file's, a Fantom-X's or Fantom-S's `.SVD` file's, the file alone or on a FAT volume; an entry of a system exclusive file; Korg's program or combination as the edit buffer's dump, and what its machine dumps whole, the global data, the bank of songs, a 01/W's of drum kits, a 01/W's floppy's volume with all its dumps (`formats.md`, "Korg exclusive messages") | its parameters as Roland Data Sets by its model's address map (`maps.md`, `formats.md`), or as Korg's own dumps, ready to send or to keep as a `.syx` file |
 
 Not yet: an S-760/S-770 or S-550 record's bytes; a board's patch of an SRX's Global and Fantom-S banks, or an S-550's, as system exclusive.
 

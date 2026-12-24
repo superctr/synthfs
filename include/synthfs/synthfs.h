@@ -90,7 +90,8 @@ syfs_image *syfs_open(const syfs_io *io, char *err, size_t err_size);
  * A machine's battery memory carries nothing that tells whose it is: the host that keeps it knows.  The kinds
  * opened: SYFS_FORMAT_JV1080 with SYFS_MEDIUM_MEMORY, a JV-1080's memory of 64 KB, its bytes as the machine reads
  * them; the other machines' are in docs/formats.md, "Battery memories".  SYFS_FORMAT_KORG_M1's and
- * SYFS_FORMAT_KORG_01W's are told by syfs_open as well.
+ * SYFS_FORMAT_KORG_01W's are told by syfs_open as well.  A Fantom-S writes the Fantom-X's .SVD file, which syfs_open
+ * tells as SYFS_FORMAT_FANTOMX: SYFS_FORMAT_FANTOMS with SYFS_MEDIUM_FILE opens it as the Fantom-S's.
  *
  * 
 eturn NULL with why in err where the kind is none of these or the image cannot be one.

@@ -17,7 +17,7 @@ Images synthfs can open and list:
 - **Roland S-550, S-330, W-30**: S-550 hard disks and floppies of all three, with patches and tones
 - **Roland SR-JV80 and SRX** wave expansion boards and **SO-PCM1** cards: patches, rhythm sets and waves
 - **Roland JV-80, JV-1080 and JD-990** DATA cards
-- **Roland XV-5080, XV-3080, Fantom and Fantom-X/XR** `.SVD` files
+- **Roland XV-5080, XV-3080, Fantom, Fantom-X/XR and Fantom-S** `.SVD` files
 - **JV-880, JV-1080, JV-2080, JD-990, XV-5080, XV-3080 and Fantom** battery memory dumps
 - **Roland system exclusive** files (`.syx`)
 - **Korg M1 and 01/W** PCM cards (also `.m1` files), with multisounds, drum sounds and their waves
