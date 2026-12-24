@@ -4223,7 +4223,7 @@ static void test_map_fantoms()
 	namespace map = syfs::map;
 	const map::Map *fs = map::find("fantoms");
 	CHECK(fs && !strcmp(fs->model, "Fantom-S/S88") && fs->model_id_size == 2 && fs->model_id[0] == 0
-		&& fs->model_id[1] == 0x6B && fs->addr_size == 4 && !fs->high_first);
+		&& fs->model_id[1] == 0x6B && fs->addr_size == 4 && fs->high_first);
 	if (!fs)
 		return;
 	CHECK(fs->areas_of("Temporary Patch") == 18 && fs->areas_of("Temporary Rhythm") == 18 && fs->areas_of("Temporary Performance") == 1

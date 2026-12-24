@@ -1,0 +1,66 @@
+{
+ "map": "fantoms",
+ "packing": "bits",
+ "first": "high",
+ "blocks": {
+  "fs-system-common": 38,
+  "fs-system-mastering": 14,
+  "fs-system-external-input": 44,
+  "fs-performance-common": 48,
+  "fs-performance-common-mfx": 78,
+  "fs-performance-common-chorus": 42,
+  "fs-performance-common-reverb": 42,
+  "fs-performance-midi": 2,
+  "fs-performance-part": 36,
+  "fs-performance-zone": 11,
+  "fs-performance-controller": 70,
+  "fs-patch-common": 56,
+  "fs-patch-common-mfx": 78,
+  "fs-patch-common-chorus": 42,
+  "fs-patch-common-reverb": 42,
+  "fs-patch-tmt-tone-mix-table": 32,
+  "fs-patch-tone": 99,
+  "fs-rhythm-common": 14,
+  "fs-rhythm-common-mfx": 78,
+  "fs-rhythm-common-chorus": 42,
+  "fs-rhythm-common-reverb": 42,
+  "fs-rhythm-tone": 122,
+  "fs-arpeggio-common": 15,
+  "fs-arpeggio-pattern": 33,
+  "fs-chord-pattern": 30,
+  "fs-rhythm-group-params": 77,
+  "fs-rhythm-pattern-common": 15,
+  "fs-rhythm-pattern-row": 33,
+  "fs-multisample-common": 11,
+  "fs-multisample-wave": 6
+ },
+ "lead": {
+  "fs-performance-part": 2
+ },
+ "order": {
+  "fs-performance": [
+   "fs-performance-common",
+   "fs-performance-common-mfx",
+   "fs-performance-common-chorus",
+   "fs-performance-common-reverb",
+   "fs-performance-midi",
+   "fs-performance-part",
+   "fs-performance-zone",
+   "fs-performance-controller"
+  ]
+ },
+ "align": {
+  "fs-performance-part": [
+   33
+  ],
+  "fs-performance-zone": [
+   14
+  ]
+ },
+ "unkept": {
+  "fs-performance-part": [
+   2,
+   3
+  ]
+ }
+}

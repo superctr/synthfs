@@ -308,7 +308,9 @@ manual).  The rest is the unit's own answers to Data Requests, in the same shape
   `01 00` to `01 02`, and the counts and names of the performances, patches, rhythm sets, multisamples and samples at
   `02 00`/`02` to `07 00`/`02`, each the Fantom-X's query.
 It has no sample editing or sample blocks, no PC mode, sample memory or card multisamples: the unit does not answer
-them.  The map has no packed records.
+them.  Its packed records (`maps/records/fantoms.json`) are the Fantom-X's, block for block (`formats.md`, "The
+Fantom-S's"): a performance controller of 86 units in the X's 70 bytes, its parameters at the bits the X's map
+gives the same places, checked against the S's answers to Data Requests.
 
 Its map is the Fantom-X's but for: a setup of 47 units, with an arpeggio and pattern switch at `16` and nothing past
 the knob part select at `2E`; a performance controller of 86, with an arpeggio and pattern switch at `0D` and the pad
