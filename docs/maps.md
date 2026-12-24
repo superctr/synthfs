@@ -291,7 +291,9 @@ external input (the controller not read); a performance's common, its three MFX 
 (two bits first, the reserved `02` and `03` not kept, the decay time offset on from a byte), zones (the control switches
 from a byte) and controller; a patch's and a rhythm set's blocks as the XVs' in order; the arpeggio styles, chord forms,
 rhythm groups, rhythm patterns and multisamples.  Each was checked against the unit's answers to Data Requests, the
-XR's and the X6's.
+XR's and the X6's.  A Fantom-S's file is read by them too: its parameters lie at the same bits, the S's own in
+the places this map reserves, and its controller ends at the recommended tempo, so the two units after it, the X's
+rolled chord and its type, are none of the S's.
 
 ## The Fantom-S and S88
 
@@ -308,9 +310,9 @@ manual).  The rest is the unit's own answers to Data Requests, in the same shape
   `01 00` to `01 02`, and the counts and names of the performances, patches, rhythm sets, multisamples and samples at
   `02 00`/`02` to `07 00`/`02`, each the Fantom-X's query.
 It has no sample editing or sample blocks, no PC mode, sample memory or card multisamples: the unit does not answer
-them.  Its packed records (`maps/records/fantoms.json`) are the Fantom-X's, block for block (`formats.md`, "The
-Fantom-S's"): a performance controller of 86 units in the X's 70 bytes, its parameters at the bits the X's map
-gives the same places, checked against the S's answers to Data Requests.
+them.  The map has no packed records: a Fantom-S's `.svd` is the Fantom-X's file, read by `fantomx`'s
+(`formats.md`, "Fantom-X files"), whose reserved places in the performance controller (`0D`, `21`, `22`) keep the
+bits of the S's arpeggio and pattern switch, pad set and base note.
 
 Its map is the Fantom-X's but for: a setup of 47 units, with an arpeggio and pattern switch at `16` and nothing past
 the knob part select at `2E`; a performance controller of 86, with an arpeggio and pattern switch at `0D` and the pad
