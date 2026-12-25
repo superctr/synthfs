@@ -192,6 +192,15 @@ common, three MFX, chorus, reverb, sixteen channels' MIDI, sixteen parts, sixtee
 memories"), with the three MFX together after the common, a part's parameters from the decay time offset on
 starting on a byte (the 22 bytes of an XV's part, then 14), and a zone's six control switches on its last byte.
 
+It is read from the owner's manual and its MIDI implementation, its texts from the manual's parameter lists and,
+where the manual is silent, from the unit's own panel and firmware.  A Wave Group Type is INT, SR-JV80 or SRX; a
+fourth value fits the field and plays nothing (NONE).  A board's group ID is its own number, not its socket's.  The
+Output Assigns give the steps the panel takes as `values`: a part's MFX, A, B, 1 to 4 and PATCH (a patch's and a
+rhythm set's TONE; a tone's has neither), the effects' A and B; the other values (C, D, 5 to 8) stay in the range and
+can be sent.  A controller source's value 32 is a hole and the specials follow CC95.  Each pair of lower and upper ends
+(the keys, the velocities, the D Beam) stops at the other.  Pitch Bend Range Down is shown negative, Voice Reserve 64
+reads FUL and a Patch Transmit Channel's 16 and 17 read Rx Ch and OFF.
+
 ## The Fantom-XR
 
 `fantomxr`: model ID `00 6B`, which the Fantom-X6, X7, X8 (`fantomx`) and the Fantom-S (`fantoms`) share; four-byte
@@ -344,3 +353,36 @@ parameters, an Output Mode at `05 5E` in their place; the Multi Patch Numbers 0 
 the S-550's run to 63; the Orig Key Number to 108.  Where its manual prints the tone's `00 42` as a second TVA LFO
 Depth, the map takes the S-550's OSC LFO Depth.  The S-550's manual prints tone numbers 0 to 31 too, but its 64
 tones are numbered 0 to 63 in its patches and tones, as the running unit answers.
+
+## The V-Synth and V-Synth XT
+
+`vsynth`, `vsynthxt`: model ID `00 53` both (the XT's MIDI implementation prints the V-Synth's ID), four-byte
+addresses, a unit a byte of the message; a value of more than one unit is in nibbles, the high one first (the master
+tune, a patch's tempo, the MFX, COSM and scale tune parameters, a step's velocity, an oscillator's start offset).
+Areas: the setup at `01 00 00 00`, the system at `02 00 00 00` (its common, controller and, on the XT, controller 2
+at `00 00 00`, `00 40 00` and `00 50 00` within it), the 16 temporary patches at `10 nn 00 00` and the 512 user
+patches from `20 00 00 00`, a patch every `00 01 00 00`.  A patch's blocks lie at their places within it: common
+`00 00 00`, MFX `00 02 00`, chorus `00 04 00`, reverb `00 06 00`, controller `00 08 00` (the XT's controller 2 at
+`00 09 00` and step modulator at `00 0A 00`), then 16 zones each of an oscillator from `00 10 00`, an envelope (13
+envelopes in 169 units) from `00 20 00` every `00 02 00`, an LFO (5) from `00 40 00`, COSM 1 from `00 50 00`, COSM 2
+from `00 60 00`, and 16 arpeggio notes from `00 70 00`.
+
+**From each model's MIDI implementation**: `vsynth` from the V-Synth's own (owner's manual, 2002, version 1),
+`vsynthxt` from the XT's (2005).  The blocks the two share are the same where the XT has nothing to add; the XT's
+differ in:
+- the patch common's Patch Category (0 to 15), which the V-Synth's keeps reserved (`(reserved 0x0c)`), and the matrix
+  controls' destinations 0 to 78 where the V-Synth's run to 77;
+- the oscillator, 127 units where the V-Synth's is 121: the analog waveform 0 to 13 (LA-SAW, LA-SQUARE, SUPER-SAW,
+  FBACK-OSC, X-MOD-OSC after the V-Synth's nine) and, at the end, each oscillator's detune, sub oscillator octave and
+  level;
+- the COSM type, 0 to 16 in seven bits where the V-Synth's is 0 to 15 in four;
+- the system controller 2 (the user knob sets' parameter assigns), the patch controller 2 and the step modulator,
+  which the V-Synth's has none of.
+
+Where the manual leaves a name to the reader the map names it: each track of the step modulator has its own "Loop
+Switch", which the manual prints unnumbered ("Track 1 Loop Switch" to "Track 4 Loop Switch" here), and the XT's
+"Analog Wavefrom" is "Analog Waveform".  An MFX's and a COSM's parameters have the ranges and texts of their type,
+which the implementation does not print; the map carries the one range it prints for them (12768 to 52768, shown
+-20000 to +20000).  The V-Synth's version 2.0 (a step modulator, the added analog waveforms) has no
+implementation of its own among the manuals: the XT's has what it added, and the map `vsynth` keeps the version 1 as
+printed.
