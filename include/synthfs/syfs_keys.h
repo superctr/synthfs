@@ -40,6 +40,7 @@ enum syfs_keys {
 	SYFS_FORMAT_FANTOMX = 0x6fc38bf2,         //!< "fantomx"
 	SYFS_FORMAT_FANTOMXR = 0x70d49a80,        //!< "fantomxr"
 	SYFS_FORMAT_FANTOMS = 0x76c396f7,         //!< "fantoms"
+	SYFS_FORMAT_MC909 = 0x3d73e4e3,           //!< "mc909"
 	SYFS_FORMAT_JD990 = 0x4d4411e7,           //!< "jd990"
 	SYFS_FORMAT_JD800 = 0x35c58f21,           //!< "jd800"
 	SYFS_FORMAT_KORG_M1 = 0x53ada23d,         //!< "korg-m1"
@@ -176,6 +177,7 @@ enum syfs_keys {
 	X(SYFS_FORMAT_FANTOMX, "format", "fantomx", "Fantom-X") \
 	X(SYFS_FORMAT_FANTOMXR, "format", "fantomxr", "Fantom-XR") \
 	X(SYFS_FORMAT_FANTOMS, "format", "fantoms", "Fantom-S") \
+	X(SYFS_FORMAT_MC909, "format", "mc909", "MC-909") \
 	X(SYFS_FORMAT_JD990, "format", "jd990", "JD-990") \
 	X(SYFS_FORMAT_JD800, "format", "jd800", "JD-800") \
 	X(SYFS_FORMAT_KORG_M1, "format", "korg-m1", "Korg M1") \

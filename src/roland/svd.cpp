@@ -17,6 +17,7 @@ struct Chunk {
 	uint32_t size;       // a record's bytes that are read, from its start
 	uint32_t more_at, more;  // and those further on that follow them in the packed record
 	const char *bank;
+	bool nameless;  // a record the file gives no name: listed under the bank's
 };
 struct Whose {
 	syfs_key format;
@@ -26,7 +27,7 @@ struct Whose {
 	bool by_map;
 	Chunk chunks[9];
 };
-constexpr char XV[] = "XV88", FANTOM[] = "NEXY", FANTOMX[] = "FANS";
+constexpr char XV[] = "XV88", FANTOM[] = "NEXY", FANTOMX[] = "FANS", MC909[] = "GPRO";
 constexpr uint32_t XV3080_PATCH = 574;
 // a Fantom's patch is in an XV-5080's 938 bytes, its tones' 574 and then the split keys' place, with its controller's
 // 18 after
@@ -49,6 +50,13 @@ constexpr Whose files[] = {
 		{ "PTNa", FANTOMX, SYFS_TYPE_RHYTHM_PATTERN, 543, 0, 0, "User Rhythm Pattern" },
 		{ "MLSa", FANTOMX, SYFS_TYPE_MULTISAMPLE, 779, 0, 0, "User Multisample" },
 		{ "SYSa", FANTOMX, SYFS_TYPE_SYSTEM, 96, 0, 0, "System" } } },
+	// the MC-909's: no map is kept, so its records are listed, a patch's and a rhythm set's by their names, and not
+	// read as Data Sets
+	{ SYFS_FORMAT_MC909, nullptr, false, { { "PATa", MC909, SYFS_TYPE_PATCH, 598, 0, 0, "User Patch" },
+		{ "RHYa", MC909, SYFS_TYPE_RHYTHM_SET, 2112, 0, 0, "User Rhythm" },
+		{ "SYSa", MC909, SYFS_TYPE_SYSTEM, 246, 0, 0, "System", true },
+		{ "ARPa", MC909, SYFS_TYPE_ARPEGGIO, 529, 0, 0, "User Arpeggio", true },
+		{ "CHDa", MC909, SYFS_TYPE_CHORD_FORM, 16, 0, 0, "User Chord", true } } },
 };
 const Whose *whose(syfs_key format)
 {
@@ -119,6 +127,8 @@ syfs_key is(const Read &read, uint64_t size)
 		return SYFS_FORMAT_FANTOM;
 	if (!memcmp(h + HEAD + 4, FANTOMX, 4))
 		return SYFS_FORMAT_FANTOMX;
+	if (!memcmp(h + HEAD + 4, MC909, 4))
+		return SYFS_FORMAT_MC909;
 	if (memcmp(h + HEAD + 4, XV, 4))
 		return SYFS_NONE;
 	const uint32_t count = (be(h, 2) + 2 - HEAD) / ENTRY;
@@ -157,7 +167,9 @@ void list(const Read &read, uint64_t size, const std::function<void(const Record
 				if (r + stride > size)
 					break;
 				std::string name;
-				if (w->by_map ? name_by_map(read, *w, c, k, r, name) : xv_named(read, r, name))
+				if (c.nameless)
+					found({ c.kind, k, std::string(c.bank) + " " + std::to_string(k + 1), c.size + c.more, r });
+				else if (w->by_map ? name_by_map(read, *w, c, k, r, name) : xv_named(read, r, name))
 					found({ c.kind, k, name, c.size + c.more, r });
 			}
 		}
@@ -167,8 +179,10 @@ void list(const Read &read, uint64_t size, const std::function<void(const Record
 bool data_sets(const Read &read, syfs_key format, syfs_key kind, uint32_t number, uint64_t at, std::vector<uint8_t> &out)
 {
 	const Whose *w = whose(format);
-	for (const Chunk &c : w ? w->chunks : files[0].chunks)
-		if (w && c.tag && c.kind == kind) {
+	if (!w || !w->map)
+		return false;
+	for (const Chunk &c : w->chunks)
+		if (c.tag && c.kind == kind) {
 			std::vector<uint8_t> rec(c.size + c.more);
 			return read(at, rec.data(), c.size) && (!c.more || read(at + c.more_at, &rec[c.size], c.more))
 				&& syx::packed(w->map, c.bank, number, 0x10, rec, out, w->by_map);

@@ -1312,7 +1312,12 @@ first) is the record of that number, the others INIT PATCH; the rhythm sets are 
 program 1.23 run under emulation, Card Format (MENU, File Utility, the Card tab, Card Format, Execute) and the patch
 write, the file read back from the card.
 
-Not read: no map of the MC-909's (model `00 59`) is kept, so its file is not told.  A map would need the MC-909's
+Read: the file is told by its owner `GPRO` (format `MC-909`).  Its patches and rhythm sets are listed by their names
+(seven bits a character from the record's top bit, 12 characters); the system, the arpeggio styles and the chord forms
+are listed as `System 1`, `User Arpeggio N`, `User Chord N`, their names not read; `SEQa` and `SMPa` are not listed.  A
+Fantom-S 1.23 writes the same kind of file (0x7886E bytes); its 1.09 writes `fans.svd` as the X does.
+
+Not read as Data Sets: no map of the MC-909's (model `00 59`) is kept, so its records are not exported.  A map would need the MC-909's
 MIDI implementation's blocks (setup, system, part info, its temporary patch and rhythm set, arpeggio and chord), with
 the bits each parameter has in a record (the implementation's bit patterns give most), its user places (the MIDI
 implementation prints only the temporary areas; the unit's answers to Data Requests would give the rest), and the

@@ -3143,7 +3143,7 @@ static void test_keys()
 	formats += !strcmp(cls, "format");
 	SYFS_KEYS(X)
 #undef X
-	CHECK(formats == 31 && syfs_format_at(0) == SYFS_FORMAT_S550 && syfs_format_at(formats - 1) == SYFS_FORMAT_KORG_01W
+	CHECK(formats == 32 && syfs_format_at(0) == SYFS_FORMAT_S550 && syfs_format_at(formats - 1) == SYFS_FORMAT_KORG_01W
 		&& syfs_format_at(formats) == SYFS_NONE);
 	CHECK(!strcmp(syfs_name(SYFS_NONE), "none") && !syfs_name(syfs_key_of("no such name")));
 	CHECK(syfs_key_of("rhythm-set") == SYFS_TYPE_RHYTHM_SET && !strcmp(syfs_title(SYFS_TYPE_RHYTHM_SET), "rhythm set"));
@@ -4509,6 +4509,62 @@ static void test_svd_fantomx()
 		CHECK(in != syfs::NONE && entry_at(fat, in)->parent == file && syx_of(fat, in) == syx_of(fs, find(fs, "Glass Lead")));
 		close_image(fat);
 	}
+	close_image(fs);
+}
+
+// an MC-909's snd909.svd: seven chunks of the model GPRO; the patches and rhythm sets by their names (seven bits a
+// character from the record's top bit), the system, arpeggio styles and chord forms listed, none read as Data Sets
+static void test_svd_mc909()
+{
+	const std::tuple<const char *, uint32_t, uint32_t> chunks[] = { { "PATa", 256, 598 }, { "RHYa", 128, 2112 },
+		{ "SEQa", 1, 3 }, { "SMPa", 1, 5 }, { "SYSa", 1, 246 }, { "ARPa", 128, 529 }, { "CHDa", 128, 16 } };
+	Bytes svd(16 + 16 * std::size(chunks), 0);
+	svd[0] = uint8_t((svd.size() - 2) >> 8), svd[1] = uint8_t(svd.size() - 2);
+	memcpy(&svd[2], "SVD1", 4);
+	std::map<std::string, size_t> first;
+	size_t entry = 16;
+	for (auto [tag, count, size] : chunks) {
+		memcpy(&svd[entry], tag, 4), memcpy(&svd[entry + 4], "GPRO", 4);
+		const uint32_t head[4] = { uint32_t(svd.size()), 16 + count * size, count, size };
+		for (int w = 0; w < 2; w++)
+			for (int k = 0; k < 4; k++)
+				svd[entry + 8 + 4 * w + k] = uint8_t(head[w] >> (24 - 8 * k));
+		for (int w = 2; w < 4; w++)
+			for (int k = 0; k < 4; k++)
+				svd.push_back(uint8_t(head[w] >> (24 - 8 * k)));
+		svd.insert(svd.end(), { 0, 0, 0, 16, 0, 0, 0, 0 });
+		first[tag] = svd.size();
+		svd.insert(svd.end(), size_t(count) * size, 0);
+		entry += 16;
+	}
+	auto name = [&](size_t at, const char *s) {
+		for (size_t i = 0; i < 12; i++) {
+			const unsigned v = i < strlen(s) ? uint8_t(s[i]) : ' ';
+			for (unsigned k = 0; k < 7; k++)
+				if (v >> (6 - k) & 1)
+					svd[at + (7 * i + k) / 8] |= uint8_t(0x80 >> (7 * i + k) % 8);
+		}
+	};
+	// a record's bytes begin where the chunk's head says: 16 after its start
+	auto record = [&](const char *tag, uint32_t n, uint32_t size) { return first[tag] + n * size; };
+	name(record("PATa", 42, 598), "Glass Lead");
+	name(record("RHYa", 127, 2112), "Test Kit");
+	for (uint32_t n = 0; n < 256; n++)
+		if (n != 42)
+			name(record("PATa", n, 598), "INIT PATCH");
+	syfs_io io = io_of(svd);
+	syfs_key medium = SYFS_NONE;
+	CHECK(probe(&io, &medium) == SYFS_FORMAT_MC909 && medium == SYFS_MEDIUM_FILE);
+	syfs_image *fs = syfs_open(&io, nullptr, 0);
+	CHECK(fs && count_of(fs) == 256 + 1 + 1 + 128 + 128);
+	if (!fs)
+		return;
+	const size_t i = find(fs, "Glass Lead", SYFS_TYPE_PATCH), k = find(fs, "Test Kit", SYFS_TYPE_RHYTHM_SET);
+	CHECK(i != syfs::NONE && entry_at(fs, i)->number == 42 && entry_at(fs, i)->format == SYFS_FORMAT_MC909);
+	CHECK(k != syfs::NONE && entry_at(fs, k)->number == 127);
+	CHECK(find(fs, "System 1", SYFS_TYPE_SYSTEM) != syfs::NONE);
+	CHECK(find(fs, "User Arpeggio 128", SYFS_TYPE_ARPEGGIO) != syfs::NONE && find(fs, "User Chord 3", SYFS_TYPE_CHORD_FORM) != syfs::NONE);
+	CHECK(syx_of(fs, i).empty());
 	close_image(fs);
 }
 
@@ -6422,6 +6478,7 @@ int main()
 	test_map_fantoms();
 	test_syx_fantomx();
 	test_svd_fantomx();
+	test_svd_mc909();
 	test_syx_jv880();
 	test_syx_jd990();
 	test_korg_syx();

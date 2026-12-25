@@ -48,8 +48,8 @@ patches may use one partial, two partials one sample.
 | `rhythm-set` | a board or card: a rhythm set (named only in the later shapes) |
 | `wave` | a board or card: the sound a patch's tone names; its samples, one a split of its keys, under it |
 | `track` | a cue sheet's disc: a track, audio (with a wave) or data |
-| `system` | a system exclusive file: a machine's system settings; a Fantom-X's or Fantom-S's `.svd` too; Korg: the global data |
-| `arpeggio`, `chord-form`, `rhythm-group`, `rhythm-pattern`, `multisample` | a Fantom-X's or Fantom-S's `.svd`: a user arpeggio style, chord form, rhythm group, rhythm pattern or multisample, read as `syx` like its sounds |
+| `system` | a system exclusive file: a machine's system settings; a Fantom-X's, Fantom-S's or MC-909's `.svd` too; Korg: the global data |
+| `arpeggio`, `chord-form`, `rhythm-group`, `rhythm-pattern`, `multisample` | a Fantom-X's, Fantom-S's or MC-909's `.svd`: a user arpeggio style, chord form, rhythm group, rhythm pattern or multisample, read as `syx` like its sounds |
 
 ## The image's properties
 

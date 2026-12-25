@@ -245,7 +245,7 @@ struct Record {
 	std::string name;
 	uint64_t bytes, at;  //!< Its bytes that are read, and where they start in the file.
 };
-//! Whose a file of a size is, SYFS_FORMAT_XV5080, _XV3080, _FANTOM or _FANTOMX; SYFS_NONE where it is none.
+//! Whose a file of a size is, SYFS_FORMAT_XV5080, _XV3080, _FANTOM, _FANTOMX or _MC909; SYFS_NONE where it is none.
 syfs_key is(const Read &read, uint64_t size);
 //! Its records that have names (an XV's performances, patches and rhythm sets; a Fantom-X's system too, and more).
 void list(const Read &read, uint64_t size, const std::function<void(const Record &)> &found);
