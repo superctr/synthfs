@@ -356,7 +356,8 @@ tones are numbered 0 to 63 in its patches and tones, as the running unit answers
 
 ## The V-Synth and V-Synth XT
 
-`vsynth`, `vsynthxt`: model ID `00 53` both (the XT's MIDI implementation prints the V-Synth's ID), four-byte
+`vsynthxt`, the V-Synth's (version 2) and the V-Synth XT's, one map: model ID `00 53` (the XT's MIDI implementation
+prints the V-Synth's ID), four-byte
 addresses, a unit a byte of the message; a value of more than one unit is in nibbles, the high one first (the master
 tune, a patch's tempo, the MFX, COSM and scale tune parameters, a step's velocity, an oscillator's start offset).
 Areas: the setup at `01 00 00 00`, the system at `02 00 00 00` (its common, controller and, on the XT, controller 2
@@ -367,22 +368,12 @@ patches from `20 00 00 00`, a patch every `00 01 00 00`.  A patch's blocks lie a
 envelopes in 169 units) from `00 20 00` every `00 02 00`, an LFO (5) from `00 40 00`, COSM 1 from `00 50 00`, COSM 2
 from `00 60 00`, and 16 arpeggio notes from `00 70 00`.
 
-**From each model's MIDI implementation**: `vsynth` from the V-Synth's own (owner's manual, 2002, version 1),
-`vsynthxt` from the XT's (2005).  The blocks the two share are the same where the XT has nothing to add; the XT's
-differ in:
-- the patch common's Patch Category (0 to 15), which the V-Synth's keeps reserved (`(reserved 0x0c)`), and the matrix
-  controls' destinations 0 to 78 where the V-Synth's run to 77;
-- the oscillator, 127 units where the V-Synth's is 121: the analog waveform 0 to 13 (LA-SAW, LA-SQUARE, SUPER-SAW,
-  FBACK-OSC, X-MOD-OSC after the V-Synth's nine) and, at the end, each oscillator's detune, sub oscillator octave and
-  level;
-- the COSM type, 0 to 16 in seven bits where the V-Synth's is 0 to 15 in four;
-- the system controller 2 (the user knob sets' parameter assigns), the patch controller 2 and the step modulator,
-  which the V-Synth's has none of.
+**From the V-Synth XT's MIDI implementation** (2005).  The V-Synth's version 2 has none of its own (its owner's manual
+of 2002 prints version 1's, which lacks the step modulator, the further analog waveforms and the second controllers);
+the version 2 V-Synth and the XT run one program, so the XT's map serves both.
 
 Where the manual leaves a name to the reader the map names it: each track of the step modulator has its own "Loop
 Switch", which the manual prints unnumbered ("Track 1 Loop Switch" to "Track 4 Loop Switch" here), and the XT's
 "Analog Wavefrom" is "Analog Waveform".  An MFX's and a COSM's parameters have the ranges and texts of their type,
 which the implementation does not print; the map carries the one range it prints for them (12768 to 52768, shown
--20000 to +20000).  The V-Synth's version 2.0 (a step modulator, the added analog waveforms) has no
-implementation of its own among the manuals: the XT's has what it added, and the map `vsynth` keeps the version 1 as
-printed.
+-20000 to +20000).

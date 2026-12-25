@@ -3155,7 +3155,7 @@ static void test_maps()
 	namespace map = syfs::map;
 	size_t count = 0;
 	const map::Map *maps = map::all(count);
-	CHECK(count == 22 && maps == map::find("fantom") && !map::find("s7"));
+	CHECK(count == 21 && maps == map::find("fantom") && !map::find("s7"));
 	// the S-550's and S-330's: 16 and 32 patches of 512 units, the function (1024) and MIDI (512) parameters, 32
 	// and 64 tones of 256, their names at their starts, a unit a nibble
 	const std::tuple<const char *, uint32_t, uint32_t> s50s[] = { { "s550", 32, 64 }, { "s330", 16, 32 } };
@@ -3246,13 +3246,12 @@ static void test_maps()
 		CHECK(map::unpack(*jv2, *perf2, rec.data(), rec.size(), units) && units[1][25] == 2 && units[1][19] == 0
 			&& map::pack(*jv2, *perf2, units, back) && back == rec);
 	}
-	// the V-Synth's and V-Synth XT's maps, one model ID: a patch is 16 temporary and 512 user areas, the zones' blocks
-	// at their places within it; the XT's has the step modulator and the second controllers
-	const map::Map *vs = map::find("vsynth"), *xt = map::find("vsynthxt");
-	CHECK(vs && xt && vs->model_id_size == 2 && vs->model_id[0] == 0 && vs->model_id[1] == 0x53 && xt->model_id[1] == 0x53
-		&& vs->addr_size == 4 && vs->areas_of("User Patch") == 512 && xt->areas_of("Temporary Patch") == 16
-		&& vs->block("vs-patch-oscillator")->size == 121 && xt->block("xt-patch-oscillator")->size == 127
-		&& !vs->block("vs-patch-step-modulator") && xt->block("xt-patch-step-modulator")->size == 98);
+	// the V-Synth's and V-Synth XT's map (the V-Synth 2's and the XT's are one): a patch is 16 temporary and 512 user
+	// areas, the zones' blocks at their places within it, the step modulator and the second controllers with them
+	const map::Map *xt = map::find("vsynthxt");
+	CHECK(xt && !map::find("vsynth") && xt->model_id_size == 2 && xt->model_id[0] == 0 && xt->model_id[1] == 0x53
+		&& xt->addr_size == 4 && xt->areas_of("User Patch") == 512 && xt->areas_of("Temporary Patch") == 16
+		&& xt->block("xt-patch-oscillator")->size == 127 && xt->block("xt-patch-step-modulator")->size == 98);
 	if (xt) {
 		const map::Area *tmp = xt->area("Temporary Patch", 1), *user = xt->area("User Patch", 511);
 		CHECK(tmp && tmp->addr == (0x10u << 21 | 1 << 14) && user && user->addr == (0x23u << 21 | 127 << 14)
