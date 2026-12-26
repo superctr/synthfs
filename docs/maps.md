@@ -227,7 +227,9 @@ keeps but neither shows past the name's twelfth character nor plays, so those pl
 - the information block at `0F 00` (`xr-system-information`): a Data Request to one of its places asks for a list (of
   the boards, the names of a bank, the samples), its four size bytes the question, and is answered by a Data Set for
   each entry; `PC Mode Request` (`7F 00`) 1 enters PC mode and 0 leaves it, and the unit sends `PC Mode Result` as it
-  does;
+  does; `Write Command` (`10 01`, from Roland's Fantom-X Librarian, which sends it after its data and before leaving
+  PC mode) 1, while PC mode is on, has the unit write its whole user memory to its internal disk, which a Data Set
+  into the user memory does not: an XR that is switched off without it loses those writes;
 - the sample editing block at `0F 01` (`xr-sample-edit`: select, modify, preview, the wave reader and unload, each its
   own row) and the selected sample's parameters at `0F 02` (`xr-sample`: its name, points, beat points and the rest);
 - the multisample banks, user at `60` and card at `68`, 128 multisamples each `00 02 00 00` apart (`xr-multisample`:
