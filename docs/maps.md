@@ -236,7 +236,8 @@ keeps but neither shows past the name's twelfth character nor plays, so those pl
   its name and a wave for each of 128 keys).  The editor gives these blocks their sizes and their parameters in order
   but not their offsets, which are taken in that order (they fill the sizes); it reads their names through the
   information block, and the unit has not been seen to answer at those addresses;
-- the patch category's names and the pitch bend range down's display, which the manual gives as ranges.
+- the patch category's names, spelled as the manual's Patch Search list (the editor's are in capitals), and the pitch
+  bend range down's display, which the manual gives as ranges.
 
 **The user memory**, as Roland's Fantom-X Librarian reads it from an XR, each record laid out as the temporary one of
 its kind and as many as the XR's manual's specifications give: 64 performances at `20 nn`, 256 patches at `30 nn` and
