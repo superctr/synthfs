@@ -139,8 +139,8 @@ std::string long_name(const std::vector<uint16_t> &u)
 	return s;
 }
 
-// an 8.3 name: its base and extension, each lower-cased where the entry says so, other than ASCII shown as '?'
-std::string short_name(const uint8_t *e)
+// an 8.3 name: its base and extension, each lower-cased where the entry says so (and cased), other than ASCII shown as '?'
+std::string short_name(const uint8_t *e, bool cased = true)
 {
 	auto part = [&](int from, int n, bool lower) {
 		std::string s;
@@ -152,7 +152,7 @@ std::string short_name(const uint8_t *e)
 		}
 		return trimmed(s);
 	};
-	std::string base = part(0, 8, e[12] & 0x08), ext = part(8, 3, e[12] & 0x10);
+	std::string base = part(0, 8, cased && e[12] & 0x08), ext = part(8, 3, cased && e[12] & 0x10);
 	return ext.empty() ? base : base + "." + ext;
 }
 
@@ -207,6 +207,28 @@ bool Fat::volume_number(syfs_key key, int64_t &value) const
 	}
 	default: return false;
 	}
+}
+
+bool Fat::string_prop(size_t i, syfs_key key, std::string &value) const
+{
+	if ((key != SYFS_PROP_SHORT_NAME && key != SYFS_PROP_DATE) || gone(i) || i >= slots_.size() || slots_[i].empty())
+		return false;
+	uint8_t e[32];
+	if (!image.read(g_.base + slots_[i].back(), e, sizeof e))
+		return false;
+	if (key == SYFS_PROP_SHORT_NAME) {
+		value = short_name(e, false);
+		return !value.empty();
+	}
+	// the last write's date and time as the entry holds them, the clock of whatever wrote it
+	const uint16_t clock = le16(e + 22), date = le16(e + 24);
+	const unsigned month = date >> 5 & 15, day = date & 31, hour = clock >> 11, minute = clock >> 5 & 63, second = (clock & 31) * 2;
+	if (!date || !month || month > 12 || !day || hour > 23 || minute > 59 || second > 59)
+		return false;
+	char buf[24];
+	snprintf(buf, sizeof buf, "%04u-%02u-%02u %02u:%02u:%02u", 1980 + (date >> 9), month, day, hour, minute, second);
+	value = buf;
+	return true;
 }
 
 uint32_t Fat::next(uint32_t c) const

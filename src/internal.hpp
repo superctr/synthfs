@@ -161,6 +161,8 @@ public:
 	}
 	//! A property of entry i's that is its format's own, an integer; false where it has none of the key.
 	virtual bool number(size_t, syfs_key, int64_t &) const { return false; }
+	//! A property of entry i's that is its format's own, a string; false where it has none of the key.
+	virtual bool string_prop(size_t, syfs_key, std::string &) const { return false; }
 	//! A property of the volume's own, an integer, read when asked and so as the image stands; false where it has none.
 	virtual bool volume_number(syfs_key, int64_t &) const { return false; }
 	//! The sample entry i sounds at key (0 to 127), or syfs::NONE; here a sample, tone or file with a header itself.

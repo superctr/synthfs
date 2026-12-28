@@ -106,7 +106,7 @@ Value key(syfs_key v) { return { SYFS_KIND_KEY, v, {} }; }
 constexpr syfs_key root_props[] = { SYFS_PROP_FORMAT, SYFS_PROP_MEDIUM, SYFS_PROP_CONTAINER, SYFS_PROP_LABEL,
 	SYFS_PROP_CAPACITY, SYFS_PROP_FREE, SYFS_PROP_CLUSTER };
 constexpr syfs_key node_props[] = { SYFS_PROP_NAME, SYFS_PROP_TYPE, SYFS_PROP_NUMBER, SYFS_PROP_SIZE, SYFS_PROP_FORMAT,
-	SYFS_PROP_TAG, SYFS_PROP_EXPORTS };
+	SYFS_PROP_TAG, SYFS_PROP_EXPORTS, SYFS_PROP_SHORT_NAME, SYFS_PROP_DATE };
 constexpr syfs_key wave_props[] = { SYFS_PROP_RATE, SYFS_PROP_CHANNELS, SYFS_PROP_BITS, SYFS_PROP_KEY, SYFS_PROP_FRAMES,
 	SYFS_PROP_START, SYFS_PROP_END, SYFS_PROP_LOOP, SYFS_PROP_LOOP_START, SYFS_PROP_LOOP_END, SYFS_PROP_REVERSE,
 	SYFS_PROP_MODE };
@@ -313,6 +313,9 @@ struct syfs_image {
 		int64_t own;
 		if (medium->number(n - 1, k, own))
 			return integer(own);
+		std::string text;
+		if (medium->string_prop(n - 1, k, text))
+			return string(text);
 		const Sample *s = header(n - 1);
 		if (!s)
 			return {};
@@ -475,6 +478,38 @@ syfs_image *syfs_open_path(const char *path, char *err, size_t err_size)
 	}
 	im->file = f;
 	return im;
+}
+
+static size_t memory_read(void *user, uint64_t offset, void *buf, size_t n)
+{
+	const auto *m = static_cast<const syfs_memory *>(user);
+	if (offset >= m->size)
+		return 0;
+	n = size_t(std::min<uint64_t>(n, m->size - offset));
+	memcpy(buf, static_cast<const uint8_t *>(m->data) + offset, n);
+	return n;
+}
+
+static size_t memory_write(void *user, uint64_t offset, const void *buf, size_t n)
+{
+	auto *m = static_cast<syfs_memory *>(user);
+	if (offset >= m->size)
+		return 0;
+	n = size_t(std::min<uint64_t>(n, m->size - offset));
+	memcpy(static_cast<uint8_t *>(m->data) + offset, buf, n);
+	return n;
+}
+
+syfs_io syfs_memory_io(syfs_memory *mem, int writable)
+{
+	syfs_io io {};
+	if (!mem)
+		return io;
+	io.user = mem;
+	io.read = memory_read;
+	io.write = writable ? memory_write : nullptr;
+	io.size = mem->size;
+	return io;
 }
 
 void syfs_close(syfs_image *im)
@@ -706,6 +741,49 @@ size_t syfs_list(syfs_image *im, syfs_node n, syfs_key relation, syfs_node *out,
 		break;
 	}
 	return count;
+}
+
+// whether a name is the part of a path, the case of ASCII letters aside
+static bool same_name(std::string_view name, std::string_view part)
+{
+	if (name.size() != part.size())
+		return false;
+	for (size_t k = 0; k < name.size(); k++) {
+		const char a = name[k], b = part[k];
+		if (a != b && !(((a | 0x20) == (b | 0x20)) && (a | 0x20) >= 'a' && (a | 0x20) <= 'z'))
+			return false;
+	}
+	return true;
+}
+
+syfs_node syfs_find(syfs_image *im, syfs_node from, const char *path)
+{
+	if (!im || !im->has(from))
+		return SYFS_NO_NODE;
+	im->error.clear();
+	syfs_node at = from;
+	std::string_view rest = path ? path : "";
+	while (!rest.empty()) {
+		const size_t cut = rest.find('/');
+		const std::string_view part = rest.substr(0, cut);
+		rest = cut == rest.npos ? std::string_view {} : rest.substr(cut + 1);
+		if (part.empty())
+			continue;
+		// by its name first, then by its short name
+		syfs_node found = SYFS_NO_NODE;
+		for (int pass = 0; pass < 2 && found == SYFS_NO_NODE; pass++)
+			for (syfs_node c : im->kids[at]) {
+				const Value v = pass ? im->value(c, SYFS_PROP_SHORT_NAME) : string(im->medium->entries[c - 1].name);
+				if (v.kind == SYFS_KIND_STRING && same_name(v.s, part)) {
+					found = c;
+					break;
+				}
+			}
+		if (found == SYFS_NO_NODE)
+			return SYFS_NO_NODE;
+		at = found;
+	}
+	return at;
 }
 
 syfs_node syfs_at_key(syfs_image *im, syfs_node n, int key)

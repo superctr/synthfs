@@ -649,7 +649,9 @@ name's, from UTF-16 into UTF-8 and cut at a character to 63 bytes; else its 8.3 
 lower-cased where byte +0x0C says so (0x08, 0x10), a first byte 0x05 read as 0xE5, and bytes outside ASCII shown
 as `?` (the code page is not known).  Deleted entries (0xE5), the volume label, `.` and `..` are skipped; a zero
 first byte ends a directory.  A file's or directory's first cluster is +0x1A, with the high half at +0x14 on
-FAT32.
+FAT32.  Its `short-name` is the 8.3 name as stored, upper-case (the lower-case bits not applied), and its `date`
+the last write's date (+0x18) and time (+0x16, two-second steps), read from the entry each time they are asked, so
+as a write leaves them; an entry whose date is zero or out of range has none.
 
 **Damage**: a cluster chain is followed only through clusters of the volume, ends at the first cluster already in
 it (a loop), and is no longer than the volume's clusters or than the file needs; a directory is read 65 536 entries
@@ -684,7 +686,7 @@ next free cluster are set to 0xFFFFFFFF, not known, at the first change.
 Not written: a volume on a SmartMedia card (its pages are only read) or in raw CD-ROM sectors, the volume's label,
 attributes other than the two, the dirty bits.
 
-Not read: the second FAT (the first is trusted), timestamps and attributes, FAT32's FSInfo, exFAT, short names in
+Not read: the second FAT (the first is trusted), the times of creation and last access, attributes, FAT32's FSInfo, exFAT, short names in
 code pages other than ASCII.
 
 ## VHD

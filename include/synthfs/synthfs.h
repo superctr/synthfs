@@ -85,6 +85,18 @@ typedef struct syfs_image syfs_image;
  */
 syfs_image *syfs_open(const syfs_io *io, char *err, size_t err_size);
 
+//! Bytes the host holds, as an io.
+typedef struct syfs_memory {
+	void *data;    //!< The bytes; they stay the host's.
+	size_t size;   //!< Their count, which a write never changes.
+} syfs_memory;
+
+//! An io over bytes the host holds: read, and where writable written in place, never past mem->size.
+/*!
+ * The io's user is mem, which must stay valid while the io is in use.
+ */
+syfs_io syfs_memory_io(syfs_memory *mem, int writable);
+
 //! Opens an image the host knows the kind of, where the image does not tell it.
 /*!
  * A machine's battery memory carries nothing that tells whose it is: the host that keeps it knows.  The kinds
@@ -212,6 +224,15 @@ syfs_key syfs_type_at(syfs_image *im, size_t i);
  */
 size_t syfs_list(syfs_image *im, syfs_node n, syfs_key relation, syfs_node *out, size_t max);
 
+//! The node at a path from node from ("Samples/Drums/kick.wav" from SYFS_ROOT), "" or "/" from itself.
+/*!
+ * The path's parts are names between slashes, empty parts passed over.  Each is matched with a child's name, the
+ * case of ASCII letters aside, and where none has it, with a child's SYFS_PROP_SHORT_NAME (a FAT file's 8.3 name).
+ *
+ * \return SYFS_NO_NODE where from is no node or a part matches none.
+ */
+syfs_node syfs_find(syfs_image *im, syfs_node from, const char *path);
+
 //! The sample node n sounds at a MIDI key (0 to 127).
 /*!
  * The answer is a node with a wave (SYFS_AS_S16) and a sample's properties.  A sample, tone or audio file is its
@@ -231,7 +252,8 @@ syfs_node syfs_at_key(syfs_image *im, syfs_node n, int key);
  * as the image stands, written changes included) and _CLUSTER.
  * Every other node has SYFS_PROP_NAME, _TYPE, _NUMBER, _SIZE and _FORMAT (the format of the volume it is in: one
  * disk may mix two), _TAG where the image gives it a code of its own, and _EXPORTS where its contents can be read; a
- * node with a wave has SYFS_PROP_RATE down to _MODE (docs/properties.md).
+ * FAT volume's file or directory has _SHORT_NAME, its 8.3 name, and _DATE, when it was last written; a node with a
+ * wave has SYFS_PROP_RATE down to _MODE (docs/properties.md).
  */
 typedef struct syfs_prop {
 	syfs_key key;        //!< SYFS_PROP_.

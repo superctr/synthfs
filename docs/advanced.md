@@ -12,7 +12,7 @@ The interface is small and stays small as formats are added:
   `syfs_keys.h`.  [properties.md](properties.md) lists them.
 
 The image is read through the host's callback (`syfs_io`: n bytes at an offset), so a file, a buffer or a stream all
-work; `syfs_open_path` opens a file.  Opening only identifies the format, which is cheap; the lists are read when
+work; `syfs_open_path` opens a file, and `syfs_memory_io` makes an io of bytes in memory.  Opening only identifies the format, which is cheap; the lists are read when
 first asked for.
 
 ```c
@@ -29,6 +29,9 @@ for (size_t i = 0; i < count; i++) {
 }
 syfs_close(im);
 ```
+
+`syfs_find` gives a node by its path from another, the root among them ("ROLAND/CARDBANK.SVL"), names matched whatever the case of
+their letters, and a FAT file's 8.3 name as well as its long one.
 
 `syfs_list` gives a node's children (`SYFS_REL_CHILDREN`), every node under it (`SYFS_REL_ALL`) or the nodes it uses
 (`SYFS_REL_USES`, many to many: an S-760 performance uses patches, a patch uses partials, a partial uses samples).

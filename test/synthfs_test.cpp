@@ -1183,6 +1183,9 @@ static void fat_fill(FatVolume &v, bool damaged, bool label_in_root)
 	if (label_in_root)
 		root.entry("TEST VOLUME", 0x08, 0, 0);
 	root.entry("README  TXT", 0x20, readme[0], 100);
+	// written 2026-12-28 at 13:45:58
+	put16(root.b, root.b.size() - 32 + 22, uint16_t(13 << 11 | 45 << 5 | 58 / 2));
+	put16(root.b, root.b.size() - 32 + 24, uint16_t((2026 - 1980) << 9 | 12 << 5 | 28));
 	root.named(u"Gone.wav", "\xE5ONE    WAV", 0x20, 0, 0);
 	root.b[root.b.size() - 64] = 0xE5;  // the long name's entry deleted too
 	root.named(u"Samples", "SAMPLES    ", 0x10, samples[0], 0);
@@ -1254,7 +1257,61 @@ static void test_fat_volume(Sparse &img, syfs_key medium, bool damaged, const ch
 	CHECK(!sample_info(fs, find(fs, "README.TXT"), &s) && !sample_info(fs, drums, &s));
 	if (damaged)
 		CHECK(!sample_info(fs, find(fs, "LOOP.WAV"), &s));
+	// each entry's 8.3 name as stored and the date it was written, where it holds one
+	char text[64];
+	const syfs_node readme = syfs_node(find(fs, "README.TXT") + 1);
+	CHECK(syfs_get_str(fs, readme, SYFS_PROP_SHORT_NAME, text, sizeof text) && !strcmp(text, "README.TXT"));
+	CHECK(syfs_get_str(fs, readme, SYFS_PROP_DATE, text, sizeof text) && !strcmp(text, "2026-12-28 13:45:58"));
+	CHECK(syfs_get_str(fs, syfs_node(kick + 1), SYFS_PROP_SHORT_NAME, text, sizeof text) && !strcmp(text, "KICKDR~1.WAV"));
+	CHECK(syfs_get_str(fs, syfs_node(samples + 1), SYFS_PROP_SHORT_NAME, text, sizeof text) && !strcmp(text, "SAMPLES"));
+	CHECK(!syfs_get_str(fs, syfs_node(samples + 1), SYFS_PROP_DATE, text, sizeof text));
+	bool listed = false;
+	syfs_prop p;
+	for (size_t i = 0; syfs_prop_at(fs, readme, i, &p); i++)
+		listed |= p.key == SYFS_PROP_DATE && p.kind == SYFS_KIND_STRING && !p.writable;
+	CHECK(listed);
+	// a node by its path, the case of its letters aside, by a long name or an 8.3 one
+	CHECK(syfs_find(fs, SYFS_ROOT, "") == SYFS_ROOT && syfs_find(fs, SYFS_ROOT, "/") == SYFS_ROOT);
+	CHECK(syfs_find(fs, SYFS_ROOT, "samples") == syfs_node(samples + 1));
+	CHECK(syfs_find(fs, SYFS_ROOT, "SAMPLES//drums/") == syfs_node(drums + 1));
+	CHECK(syfs_find(fs, SYFS_ROOT, "Samples/Drums/KICK DRUM \xE2\x80\x93 LONG NAME.WAV") == syfs_node(kick + 1));
+	CHECK(syfs_find(fs, SYFS_ROOT, "samples/drums/kickdr~1.wav") == syfs_node(kick + 1));
+	CHECK(syfs_find(fs, SYFS_ROOT, "Samples/Drums/Kick") == SYFS_NO_NODE && syfs_find(fs, SYFS_ROOT, "README.TXT/x") == SYFS_NO_NODE);
+	CHECK(syfs_find(fs, syfs_node(samples + 1), "drums/kickdr~1.wav") == syfs_node(kick + 1));
+	CHECK(syfs_find(fs, syfs_node(drums + 1), "") == syfs_node(drums + 1));
+	CHECK(syfs_find(nullptr, SYFS_ROOT, "") == SYFS_NO_NODE && syfs_find(fs, SYFS_NO_NODE, "") == SYFS_NO_NODE);
 	close_image(fs);
+}
+
+// bytes in memory as an io: read, written in place where writable, never past their end
+static void test_memory_io()
+{
+	Bytes b(2880 * 512);
+	syfs_memory mem { b.data(), b.size() };
+	syfs_io ro = syfs_memory_io(&mem, 0), rw = syfs_memory_io(&mem, 1);
+	CHECK(ro.user == &mem && ro.size == b.size() && ro.read && !ro.write && rw.write && !ro.length && !ro.hold);
+	CHECK(syfs_memory_io(nullptr, 1).read == nullptr);
+	char err[128];
+	CHECK(syfs_create(&rw, SYFS_FORMAT_FAT, SYFS_MEDIUM_FLOPPY, nullptr, "MEMORY", err, sizeof err));
+	syfs_image *fs = syfs_open(&rw, err, sizeof err);
+	CHECK(fs && format_of(fs) == SYFS_FORMAT_FAT && !strcmp(label_of(fs), "MEMORY"));
+	if (!fs)
+		return;
+	Bytes text(700, 'm');
+	syfs_memory from_mem { text.data(), text.size() };
+	const syfs_io from = syfs_memory_io(&from_mem, 0);
+	const syfs_node made = syfs_import(fs, SYFS_ROOT, SYFS_TYPE_FILE, SYFS_AS_RAW, "notes.txt", &from);
+	CHECK(made != SYFS_NO_NODE && syfs_find(fs, SYFS_ROOT, "NOTES.TXT") == made);
+	Bytes back(text.size());
+	CHECK(syfs_read(fs, made, SYFS_AS_RAW, 0, back.data(), back.size()) == back.size() && back == text);
+	syfs_close(fs);
+	// opened again read only, the file is in the bytes
+	fs = syfs_open(&ro, nullptr, 0);
+	CHECK(fs && syfs_find(fs, SYFS_ROOT, "notes.txt") != SYFS_NO_NODE);
+	syfs_close(fs);
+	uint8_t four[4] = { 1, 2, 3, 4 };
+	CHECK(rw.write(rw.user, b.size() - 2, four, 4) == 2 && b[b.size() - 1] == 2);
+	CHECK(rw.write(rw.user, b.size(), four, 4) == 0 && ro.read(ro.user, b.size() - 1, four, 4) == 1 && four[0] == 2);
 }
 
 static void test_fat()
@@ -6499,6 +6556,7 @@ int main()
 	test_encodings();
 	test_wav_align();
 	test_fat();
+	test_memory_io();
 	test_format_fat();
 	test_format_s700();
 	test_fat_space();

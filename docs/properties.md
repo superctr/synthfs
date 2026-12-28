@@ -65,7 +65,7 @@ patches may use one partial, two partials one sample.
 | `title` | string | a board or card of Roland's: its title ("Keyboards of the 60s and 70s") |
 | `number` | int | an SRX board: the number its header carries (1 to 12 the boards; from 31, a later software set of one, which has no patches) |
 | `short-name` | string | an SRX board: the short name its header carries, which a machine shows after the board's number ("Strng") |
-| `id`, `date` | string | a PCM card: the identity and the date its header carries ("CRD01010", "1991-11-12"), which together tell cards of one name apart |
+| `id`, `date` | string | a PCM card: the identity and the date its header carries ("CRD01010", "1991-11-12"), which together tell cards of one name apart (a date is always year, month and day first, as a FAT file's) |
 | `capacity`, `free`, `cluster` | int | a FAT volume's (FAT12, FAT16 or FAT32, bare or behind an MBR): the bytes its data area holds in clusters, the bytes of those no chain holds (counted in the FAT each time it is asked, so as the image stands after a write), and the bytes a cluster; the volume's own, not the partition's or the image's |
 
 ## A node's properties
@@ -81,6 +81,8 @@ patches may use one partial, two partials one sample.
 | `bank-select` | int | an SRX board's bank of patches or rhythm sets: the bank select a machine chooses it by, MSB × 128 + LSB |
 | `category` | int | an SRX board's patch: its category, the number the machines' category lists give (0 none) |
 | `exports` | string | the conversions its contents are read in (`syfs_read`), a name each with a blank between; none where there are none |
+| `short-name` | string | a FAT volume's file or directory: its 8.3 name as entered, upper-case as stored ("SOUND_00.SVD"), whatever its long name |
+| `date` | string | a FAT volume's file or directory: when it was last written, as its entry holds it, "YYYY-MM-DD HH:MM:SS" by the clock of whatever wrote it (no zone); none where the entry holds no date |
 
 A track of a cue sheet's disc has these too:
 
