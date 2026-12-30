@@ -22,8 +22,8 @@ Other keys (a count of parts, lists of names) are for whoever shows the map and 
 
 A map with a `format` key is of another form than the one below, which that key names: `fx`, the Roland and BOSS
 effects units' (SE-70, SRV-330, SDE-330, SDX-330, SX-700), whose programs are laid out in blocks of their own;
-`korg`, the Korg M1R's and 01R/W's records and parameter changes.  It is kept here with the others for whoever shows
-it, and `tools/maps.py` makes no tables of it.
+`korg`, the Korg M1R's, 01R/W's and Wavestations' records and parameter changes (below, "The Wavestation A/D and
+SR").  It is kept here with the others for whoever shows it, and `tools/maps.py` makes no tables of it.
 
 `blocks.top.entries` is where the blocks are: each entry an `addr` (the address's bytes, three or four), a `name` as
 the manual prints it and the `block` found there.  A block that repeats (a patch for each of 128) has an entry each.
@@ -380,3 +380,68 @@ Switch", which the manual prints unnumbered ("Track 1 Loop Switch" to "Track 4 L
 "Analog Wavefrom" is "Analog Waveform".  An MFX's and a COSM's parameters have the ranges and texts of their type,
 which the implementation does not print; the map carries the one range it prints for them (12768 to 52768, shown
 -20000 to +20000).
+
+## The Wavestation A/D and SR
+
+`wsad`, `wssr`: format `korg`, model ID `28`, the records of the A/D's Performance Notes and the SR's Reference Guide
+(Appendix 4 of each, "MIDI System Exclusive Format"), one map a unit: the SR's banks are twelve (RAM1, RAM2, ROM11,
+CARD, RAM3, ROM4 to ROM10) where the A/D's are five (RAM1, RAM2, ROM, CARD, RAM3), its values' names are its LCD's
+short ones, and it has records of its own (global 61, multisets 62, performance map 60).  The records' layouts are
+the same on both.  A block's offsets count the dump's bytes after its nibbles are joined (each byte sent low nibble
+first); a value of two or four bytes is high byte first.
+
+| record | dump, request | bytes | what |
+|---|---|---|---|
+| Performance | `49`, `19` (bank, number) | 181 | name 16, effects 21, eight parts of 18 |
+| Patch | `40`, `10` (bank, number) | 426 | name 16, the mix envelope and structure (to 90), four waves of 84 |
+| Wave Sequences | `54`, `0C` (bank) | 8784 | 32 sequences of 16, a pool of 501 steps of 16, 32 names of 8 |
+| Multisets | `55` with `5E` (and the SR's `62`), `06` | 1377 | 16 multisets of 86 (the SR's `62`: 32, their names and outputs, 3778) |
+| Global | `51` with `5C` (and the SR's `61`), `0E` | 34, 20, 9 | the global page, its expansion, the SR's |
+| User Scales | `5A`, `08` | 145 | 12 scales of 12 |
+| Performance Map | `5D` with `5F` (and the SR's `60`), `07` | 257 | 128 programs of 2 |
+| All Patches, All Performances | `4C`, `1C`; `4D`, `1D` (bank) | 14910, 9050 | a bank's 35 or 50 |
+| All Data | `50`, `0F` | 67301 | global, multisets, scales, map, RAM1 and RAM2's performances, patches, sequences |
+
+A parameter's `change` is its number for the parameter change (`41` below 380, `42` to 406, the SR's `43` from 407),
+whose value goes as text: the unit reads the number in it (a value's name is not read), the value less `change_offset`
+where there is one (a 1-based display: a part, a scale key, a channel, a sequence's loop and start steps; the effect
+programs' list numbers), times `change_scale` (a wave's keyboard tracking, kept as half the number shown).  `select`
+lists the changes that pick what a change reaches, sent first: the part (56, 1-8), the wave (79, 0-3 for A-D), the
+multiset (28) and its channel (30), the scale (256), the program of the performance map (24), the wave sequence (the
+wave A of the patch edited set to it, 147 and 148) and its step (178).  A select's value may be `{"entry": k}`, the
+number of the group entry it is in plus k; `{"bank": 0}`, the record's bank; `{"step": 0}`, the step's place in its
+sequence (the unit takes a step only when the number changes, so another goes first).  `spread` puts a value's bits in
+more than one place, high part first, `[offset, shift, width]` each (an effect's mod amount: its sign bit with the
+programs).  `special` names some values of a range (`--`, `OFF`, `INF`); `derived` marks what the unit works out from
+other parameters (the mix envelope's counts and slopes, a sequence's links and times, a step's mod index); `keyboard`
+the keyboard's parameters the rack units keep but do not use; `link` what changes the MIDI link itself (the global
+channel, MIDI PARAM ENABLE); `loads` what changes the record's shape (the structure, a bank, a wave's number).
+
+A record's `edit` says where a change goes: `buffer`, the edit buffer, which `commit` (`1A`, `11`, with the record's
+bank and number) writes to its place, a request sending the stored record (the SR asks first: +1/YES on its panel);
+`memory`, the record itself; `panel`, an edit buffer the unit writes from its WRITE page only, with no command over MIDI.
+`with` lists the dumps that come after the record's, `of` the record a dump is another form of: `5D` and `55` read
+RAM3 (and on the SR ROM4 to ROM10) as ROM (ROM11), `5F` and `5E` keep RAM3, the SR's `60` and `62` all of them.
+
+**From the manuals, checked against the running units.**  The ranges and value names are each unit's own, from the
+list its OS keeps for the parameter change; where the manuals and the units differ the units win:
+- A wave sequence is 16 bytes, the step 16 (the manuals' C structures, summed, give 8816 bytes; the dump is 8784).
+- The expanded global record is 20 bytes on both (the A/D's notes list 19); the SR's ninth global byte, the guide's
+  spare, is KSD on its pages, and does not take a change.  The SR's `62` is 3778 bytes, two more than its structure.
+- The A/D's part mode byte uses bit 6 for RAM3 (the SR bits 6-7 for its bank groups); the patch's Bank_Exp bits 0-3
+  (and on the SR 4-7) the same for the waves' wave sequences.
+- A wave's number is 0-31 for the bank's wave sequences and from 32 for the waves; past 396 the rest goes to the wave's
+  expansion byte (to 517 on the A/D, whose last two waves are its audio inputs).  A step's wave number keeps a ROM
+  flag in bit 15, and an expansion wave's coarse tune plus 72.
+- The effects block, which the manuals leave as 21 bytes: placement and the two programs in bytes 0-1, mix 3 and 4
+  (kept as 11 less the value), the mod sources and amounts in bytes 2-4, each effect's eight parameter bytes from 5 and
+  13, which the map leaves as bytes.
+- The text of a parameter change is read as a number, not as the name the manuals' examples suggest.
+
+Every parameter with a change was sent to the running unit and read back from its dump: on the A/D the performance's
+145, the patch's 342, the global 23 and expanded 24, the performance map's 256, the wave sequence's 55 (the first
+sequence and its eight steps); on the SR the performance's 145, the patch's 342, the global 19, expanded 6 and SR 7
+(KSD not taken), the performance map's 256, the wave sequence's 55.  The multisets' and scales' changes are in the map
+from the manuals and the units' lists but not read back: they wait for the panel's write.  Each record kind was dumped
+from each unit and its every bit is a parameter of the map.
+
