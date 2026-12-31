@@ -493,6 +493,9 @@ list its OS keeps for the parameter change; where the manuals and the units diff
   (kept as 11 less the value), the mod sources and amounts in bytes 2-4, each effect's eight parameter bytes from 5 and
   13, which the map leaves as bytes.
 - The text of a parameter change is read as a number, not as the name the manuals' examples suggest.
+- The A/D's OS keeps no names for some lists the SR's names, the same parameter over the same range: a wave's LFO
+  shapes and sync, a part's play mode, key mode and unison priority, a sequence's loop direction.  The A/D's map takes
+  the SR's names there (its manual's EDIT LFO page lists the shapes in the same order).
 
 Every parameter with a change was sent to the running unit and read back from its dump: on the A/D the performance's
 145, the patch's 342, the global 23 and expanded 24, the performance map's 256, the wave sequence's 55 (the first
