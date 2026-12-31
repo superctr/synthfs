@@ -22,8 +22,8 @@ Other keys (a count of parts, lists of names) are for whoever shows the map and 
 
 A map with a `format` key is of another form than the one below, which that key names: `fx`, the Roland and BOSS
 effects units' (SE-70, SRV-330, SDE-330, SDX-330, SX-700), whose programs are laid out in blocks of their own;
-`korg`, the Korg M1R's, M1R EX's, 01R/W's and Wavestations' records and parameter changes (below, "The M1R and
-M1R EX", "The Wavestation A/D and SR").  It is kept here with the others for whoever shows it, and `tools/maps.py` makes no tables of it.
+`korg`, the Korg M1R's, M1R EX's, 01R/W's, 03R/W's and Wavestations' records and parameter changes (below, "The M1R
+and M1R EX", "The 03R/W", "The Wavestation A/D and SR").  It is kept here with the others for whoever shows it, and `tools/maps.py` makes no tables of it.
 
 `blocks.top.entries` is where the blocks are: each entry an `addr` (the address's bytes, three or four), a `name` as
 the manual prints it and the `block` found there.  A block that repeats (a patch for each of 128) has an entry each.
@@ -403,6 +403,39 @@ are the M1R's; the effect types are the M1R's 34.
 **Checked on the unit running in emulation:** a factory program's EX multisounds read from its dump as its panel
 names them; an EX multisound, a base one and a card's set by the parameter change and read back from the dump with
 their eighth bits, the LCD showing each (140, 007, C02); a kit key set to drum sound 85 and read back.
+
+## The 03R/W
+
+`03rw`: format `korg`, model ID `30`, the 03R/W's program (172 bytes), combination (128), global data (21), drum kits
+(840: two kits of 60 keys of 7) and MULTI mode's setup (29: its effects) records, each with its dump and request
+(`40`/`10`, `49`/`19`, `51`/`0E`, `52`/`0D`, `55`/`06`; the last three with a zero byte before the data).  Its banks
+are A (internal, the one: `internal_banks`), G (ROM), C and D (a card), numbered as a write request and bank select
+LSB give them; `rom_banks`
+describes G: 129 General MIDI programs numbered from 1, chosen in PROG mode by bank select MSB 0, LSB 1 and a program
+change (G129, the GM drum program, by MSB 3E, LSB 0 alone: `last`), read like any program but never written.
+`modes` names the mode data's numbers (0 COMBI, 1 EDIT COMBI, 2 PROG, 3 EDIT PROG, 4 MULTI, 5 GLOBAL).
+
+A parameter's `change` is its number in the parameter change (`41`, the number in two bytes, low seven bits first,
+then the value in two), as tables 6 and 7 of the owner's manual number them; a program's second oscillator's are the
+first's 65 on, and where the program's oscillator mode decides whether a parameter takes it, `change` is by mode
+(`single`, `double`, `drums`).  A combination timbre's program takes its number one more (`change_bias`): 0 turns the
+timbre off.  A switch-and-polarity value (an envelope time's keyboard or velocity control) goes as -1, 0 or +1.  The
+names of multisounds (255), drum sounds (114), effect types (48), the DRUMS program's kits and bank G's programs are
+the unit's own lists.
+
+**From the owner's manual's MIDI implementation (pp. 122-131), checked on the unit running in emulation**: every
+parameter with a parameter change was sent in each oscillator mode, and in the combination, and read back from the
+edit buffer's dump.  Where the manual and the unit differ the map follows the unit:
+- The program dump is 172 bytes, the 01/W's own layout with its waveshaping bytes (82-86 and 133-137) kept at zero;
+  the manual's table 1 prints 164 bytes with those left out and every later offset moved down (its 83-86 are the unit's
+  87-90, its effects at 135 the unit's 143).  The dumps of all programs and of all data are sized by 172 too.
+- The parameter change's number is two bytes, not the one the manual prints (the program's run to 179).
+- A switch-and-polarity value is -1, 0, +1, as stored; the timbre's program change one more than the value.
+- A drum key's level and decay run -99 to +99 (the manual: -50 to +50) and its sound 1-114 the unit's own (the
+  manual: 01-6F, a card's from 70); its exclusive group takes a tenth value, SELF.
+- An effect's parameters 1 to 7 by the change (151-179, 112-140) are the type's own in its keys' order, balances
+  apart (167, 168 and 128, 129), so the map leaves them to the dump; the type's other values take their changes.
+- The device inquiry gets no answer.
 
 ## The Wavestation A/D and SR
 
