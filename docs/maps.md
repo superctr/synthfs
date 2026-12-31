@@ -415,6 +415,15 @@ describes G: 129 General MIDI programs numbered from 1, chosen in PROG mode by b
 change (G129, the GM drum program, by MSB 3E, LSB 0 alone: `last`), read like any program but never written.
 `modes` names the mode data's numbers (0 COMBI, 1 EDIT COMBI, 2 PROG, 3 EDIT PROG, 4 MULTI, 5 GLOBAL).
 
+MULTI mode's sixteen tracks are a record with no dump or request (`Multi Tracks`, 208 bytes: no message carries them
+whole): a combination timbre's eleven bytes each (program, transpose, detune, pan, the program change filter, and the
+channel byte's fourth bit, set for OFF), then the tracks' bend ranges and their levels, sixteen bytes each, as the unit
+holds them in its memory.  Their parameter changes are table 9 of the owner's manual, taken in MULTI mode alone: the
+record's `mode` names the mode data's number the unit must be in.  A track's program takes its number one more, 0
+turning the track off; the track's switch has no number of its own and goes as its program's (`change_on`: off as 0,
+on as the program).  A track's level byte (11 n + 1, 127), its key and velocity windows and its channel (the track's
+own) have no change and are left out.
+
 A parameter's `change` is its number in the parameter change (`41`, the number in two bytes, low seven bits first,
 then the value in two), as tables 6 and 7 of the owner's manual number them; a program's second oscillator's are the
 first's 65 on, and where the program's oscillator mode decides whether a parameter takes it, `change` is by mode
@@ -436,6 +445,9 @@ edit buffer's dump.  Where the manual and the unit differ the map follows the un
 - An effect's parameters 1 to 7 by the change (151-179, 112-140) are the type's own in its keys' order, balances
   apart (167, 168 and 128, 129), so the map leaves them to the dump; the type's other values take their changes.
 - The device inquiry gets no answer.
+- The parameter change is taken in MULTI mode too, every number of table 9 (the manual's receive table lists it for
+  COMBI and PROG alone, and says MIDI cannot set a track's program change filter or MULTI's effects): each value read
+  back from the unit's memory.
 
 ## The Wavestation A/D and SR
 
