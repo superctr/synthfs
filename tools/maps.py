@@ -10,7 +10,7 @@ import sys
 root = pathlib.Path(__file__).resolve().parent.parent
 FLAGS = (("signed", "SIGNED"), ("receive_only", "RECEIVE_ONLY"))
 KNOWN = {"offset", "size", "bits", "name", "min", "max", "display", "signed", "field", "order", "frac", "receive_only", "absent", "ignored", "labels",
-         "default", "since", "whole", "segments", "values", "note", "read_only"}
+         "default", "since", "whole", "segments", "values", "note", "read_only", "held"}
 
 
 def param(p, where, align=False, unkept=False):

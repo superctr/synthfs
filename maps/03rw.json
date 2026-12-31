@@ -206,7 +206,7 @@
    {"offset": 157, "size": 1, "bits": 8, "name": "Effect 1 Parameter 6", "min": 0, "max": 255, "group": "EFFECTS", "display": "0 - 255"},
    {"offset": 158, "size": 1, "bits": 8, "name": "Effect 1 Parameter 7", "min": 0, "max": 255, "group": "EFFECTS", "display": "0 - 255"},
    {"offset": 159, "size": 1, "bits": 8, "name": "Effect 1 Parameter 8", "min": 0, "max": 255, "group": "EFFECTS", "display": "0 - 255"},
-   {"offset": 160, "size": 1, "bits": 8, "name": "Effect 1 Mod Source", "min": 0, "max": 6, "group": "EFFECTS", "labels": ["NONE", "JS (+Y)", "JS (-Y)", "AFTT", "PEDAL 1", "PEDAL 2", "VDA EG"], "change": 158},
+   {"offset": 160, "size": 1, "bits": 8, "name": "Effect 1 Mod Source", "min": 0, "max": 6, "group": "EFFECTS", "labels": ["NONE", "JS (+Y)", "JS (-Y)", "AFTT", "PEDAL 1", "PEDAL 2", "VDA EG"], "held": true, "change": 158},
    {"offset": 161, "size": 1, "bits": 8, "name": "Effect 1 Mod Amount", "min": -15, "max": 15, "group": "EFFECTS", "display": "-15 - +15", "signed": true, "change": 159},
    {"offset": 162, "size": 1, "bits": 8, "name": "Effect 2 Parameter 1", "min": 0, "max": 255, "group": "EFFECTS", "display": "0 - 255"},
    {"offset": 163, "size": 1, "bits": 8, "name": "Effect 2 Parameter 2", "min": 0, "max": 255, "group": "EFFECTS", "display": "0 - 255"},
@@ -216,7 +216,7 @@
    {"offset": 167, "size": 1, "bits": 8, "name": "Effect 2 Parameter 6", "min": 0, "max": 255, "group": "EFFECTS", "display": "0 - 255"},
    {"offset": 168, "size": 1, "bits": 8, "name": "Effect 2 Parameter 7", "min": 0, "max": 255, "group": "EFFECTS", "display": "0 - 255"},
    {"offset": 169, "size": 1, "bits": 8, "name": "Effect 2 Parameter 8", "min": 0, "max": 255, "group": "EFFECTS", "display": "0 - 255"},
-   {"offset": 170, "size": 1, "bits": 8, "name": "Effect 2 Mod Source", "min": 0, "max": 6, "group": "EFFECTS", "labels": ["NONE", "JS (+Y)", "JS (-Y)", "AFTT", "PEDAL 1", "PEDAL 2", "VDA EG"], "change": 169},
+   {"offset": 170, "size": 1, "bits": 8, "name": "Effect 2 Mod Source", "min": 0, "max": 6, "group": "EFFECTS", "labels": ["NONE", "JS (+Y)", "JS (-Y)", "AFTT", "PEDAL 1", "PEDAL 2", "VDA EG"], "held": true, "change": 169},
    {"offset": 171, "size": 1, "bits": 8, "name": "Effect 2 Mod Amount", "min": -15, "max": 15, "group": "EFFECTS", "display": "-15 - +15", "signed": true, "change": 170}
   ]},
   "03rw-combination": {"name": "Combination", "size": 128, "params": [
