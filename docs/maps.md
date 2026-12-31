@@ -48,7 +48,7 @@ parameter's `bits` gives: 7 where a byte of the message is a unit, 4 where every
 | `frac` | the low bits that are a fraction |
 | `receive_only` | taken by the machine, never sent by it |
 | `absent` | the model has no such parameter, though its place in the block and in a record is kept |
-| `ignored`, `labels`, `default`, `since`, `whole`, `segments`, `values`, `note`, `read_only` | for whoever shows the map, and not in the tables: a parameter the machine takes no notice of, its values' names, its value after a reset, the version it came with and the like |
+| `ignored`, `labels`, `default`, `since`, `whole`, `segments`, `values`, `note`, `read_only`, `held` | for whoever shows the map, and not in the tables: a parameter the machine takes no notice of, its values' names, its value after a reset, the version it came with, a stored value past `max` that the machine reads as `max` (`held`) and the like |
 
 ## Packed records
 
