@@ -22,8 +22,8 @@ Other keys (a count of parts, lists of names) are for whoever shows the map and 
 
 A map with a `format` key is of another form than the one below, which that key names: `fx`, the Roland and BOSS
 effects units' (SE-70, SRV-330, SDE-330, SDX-330, SX-700), whose programs are laid out in blocks of their own;
-`korg`, the Korg M1R's, 01R/W's and Wavestations' records and parameter changes (below, "The Wavestation A/D and
-SR").  It is kept here with the others for whoever shows it, and `tools/maps.py` makes no tables of it.
+`korg`, the Korg M1R's, M1R EX's, 01R/W's and Wavestations' records and parameter changes (below, "The M1R and
+M1R EX", "The Wavestation A/D and SR").  It is kept here with the others for whoever shows it, and `tools/maps.py` makes no tables of it.
 
 `blocks.top.entries` is where the blocks are: each entry an `addr` (the address's bytes, three or four), a `name` as
 the manual prints it and the `block` found there.  A block that repeats (a patch for each of 128) has an entry each.
@@ -380,6 +380,29 @@ Switch", which the manual prints unnumbered ("Track 1 Loop Switch" to "Track 4 L
 "Analog Wavefrom" is "Analog Waveform".  An MFX's and a COSM's parameters have the ranges and texts of their type,
 which the implementation does not print; the map carries the one range it prints for them (12768 to 52768, shown
 -20000 to +20000).
+
+## The M1R and M1R EX
+
+`m1r`, `m1rex`: format `korg`, model ID `19`, the program (143 bytes), combination (124) and global data (861: the
+global settings, then four drum kits of 30 keys of 7) records of the M1's owner's manual's MIDI data format, each
+parameter with the page and position of its parameter change (`41`) in each oscillator mode or combination type.  The
+values' names (`names`) are the lists `name_values` lays out: runs `[from, count, first]` of a list from the value
+`from` on.
+
+The M1R EX's map is the M1R's but for its multisounds and drum sounds: 190 multisounds (the M1's 100, then the EX's
+90) and 85 drum sounds (the M1's 44, then 41), as its panel lists them and its program ROM names them; a card's
+multisounds are numbered after them, from 190, and its drum sounds from 86.  An oscillator's multisound is stored in
+eight bits, its eighth not in its byte: `high` is `[offset, bit]`, the byte and bit that hold it (byte 11, bit 4 for
+OSC1 and bit 6 for OSC2, the bits beside the program's Assign and Hold).  `stored` gives the stored number of each run
+of values, `[from, count, stored first]`: 0-99 as themselves, the EX's 100-189 as 128-217, a card's 0-27 as 100-127,
+which is where the M1R keeps a card's multisounds too.  The unit reads a stored 228-255 as 100-127 again.  The
+parameter change carries the number as the panel shows it, 0-189 and a card's from 190, not as it is stored.  A
+DRUMS program's kit (0-3) is the same byte, its eighth bit clear.  The combination's and the global data's records
+are the M1R's; the effect types are the M1R's 34.
+
+**Checked on the unit running in emulation:** a factory program's EX multisounds read from its dump as its panel
+names them; an EX multisound, a base one and a card's set by the parameter change and read back from the dump with
+their eighth bits, the LCD showing each (140, 007, C02); a kit key set to drum sound 85 and read back.
 
 ## The Wavestation A/D and SR
 
