@@ -284,7 +284,12 @@ struct syfs_image {
 				for (const Medium::Prop &p : medium->props)
 					if (p.key == k)
 						return p.text ? string(p.string) : integer(p.number);
+				// one that is known only once the image is listed
+				const size_t known = medium->props.size();
 				list();
+				for (size_t i = known; i < medium->props.size(); i++)
+					if (medium->props[i].key == k)
+						return medium->props[i].text ? string(medium->props[i].string) : integer(medium->props[i].number);
 				int64_t own;
 				return medium->volume_number(k, own) ? integer(own) : Value {};
 			}

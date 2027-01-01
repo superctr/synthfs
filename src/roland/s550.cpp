@@ -2,6 +2,8 @@
 // The Roland S-550 / W-30 SCSI format: a directory of areas, each a floppy's patches, tones and waves; and the floppy
 // itself, the S-550's, S-330's and W-30's (docs/formats.md, "S-550")
 #include "roland.hpp"
+#include <algorithm>
+#include <iterator>
 
 namespace syfs::roland {
 
@@ -102,6 +104,22 @@ void S550Floppy::list()
 	uint8_t name[12];
 	if (!image.read(FLOPPY_AREA + FUNCTION_BLOCK * BLOCK + DISK_NAME, name, sizeof name))
 		return;
+	// the label's four lines of 12 after the name: their characters in turn, the first of each line, then the second
+	uint8_t turns[4 * 12];
+	if (image.read(FLOPPY_AREA + FUNCTION_BLOCK * BLOCK + DISK_NAME + sizeof name, turns, sizeof turns)
+		&& std::all_of(std::begin(turns), std::end(turns), [](uint8_t c) { return c >= 32 && c < 127; })) {
+		std::string title;
+		for (size_t line = 0; line < 4; line++) {
+			std::string t;
+			for (size_t c = 0; c < 12; c++)
+				t += char(turns[c * 4 + line]);
+			t = trimmed(t);
+			if (!t.empty())
+				title += (title.empty() ? "" : "\n") + t;
+		}
+		if (!title.empty())
+			set(SYFS_PROP_TITLE, title);
+	}
 	size_t ai = add(SYFS_TYPE_AREA, format, 0, syfs::NONE, text(name, sizeof name), image.size() - FLOPPY_AREA, FLOPPY_AREA);
 	list_area(ai, FLOPPY_AREA);
 	// a system or utility disk without sounds lists none

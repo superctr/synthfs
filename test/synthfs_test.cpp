@@ -1763,6 +1763,11 @@ static void test_s550_floppy()
 	put_name(b, area + 0x1200, "Str C3", 8);
 	b[area + 0x1200 + 0x0F] = 2;
 	put_name(b, area + 8 * 512 + 0x33, "Strings Vol1", 12);
+	// the label's four lines, a character of each in turn
+	const char *lines[4] = { "Slow and", "Fast Strings", "", "SET-01 #2" };
+	for (size_t c = 0; c < 12; c++)
+		for (size_t l = 0; l < 4; l++)
+			b[area + 8 * 512 + 0x33 + 12 + c * 4 + l] = uint8_t(c < strlen(lines[l]) ? lines[l][c] : ' ');
 	// two 12-bit values in three bytes from sector 144: value k is k mod 4096 - 2048
 	for (uint32_t k = 0; k < 2 * 12288; k += 2) {
 		uint32_t v0 = (k % 4096 - 2048) & 0xFFF, v1 = ((k + 1) % 4096 - 2048) & 0xFFF;
@@ -1779,6 +1784,8 @@ static void test_s550_floppy()
 		return;
 	CHECK(!strcmp(label_of(fs), "S-550 System   Ver. 1.12"));
 	CHECK((names(fs, SYFS_TYPE_AREA) == std::vector<std::string> { "Strings Vol1" }));
+	char title[64] = "";
+	CHECK(syfs_get_str(fs, SYFS_ROOT, SYFS_PROP_TITLE, title, sizeof title) && !strcmp(title, "Slow and\nFast Strings\nSET-01 #2"));
 	CHECK((used(fs, find(fs, "Strings")) == std::vector<std::string> { "Str C3" }));
 	size_t c3 = find(fs, "Str C3");
 	CHECK(entry_at(fs, c3)->bytes == 2 * 24576);

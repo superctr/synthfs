@@ -265,7 +265,10 @@ bytes, and the system line at 0x20, the label.  The area is sectors 126 to 143 a
 but packed: three bytes hold two 12-bit samples, `b0 b1 b2` giving `b0 << 4 | b1 >> 4` and `b2 << 4 | b1 & 0x0F`, read
 as 16 bits with the low four zero: the S-550 library's floppies decode to the same words as the same tones on L-CD1,
 1302 waves alike, and the S-330's system disks share theirs with it too **[seen]**.  The disk's name, at +0x33 of the
-function sector (134), names the area; a disk whose patches and tones are all blank (an S-330 system or utility disk)
+function sector (134), names the area.  The 48 characters after it are the label's four lines of 12, written a
+character of each line in turn (the four first characters, then the four second), and are the image's title where
+all are printable: the library's disks have their contents in the first three and the set's number in the fourth
+("Splits w/Bs", "& WaveSynth", "#1", "RSB-5501") **[seen]**.  A disk whose patches and tones are all blank (an S-330 system or utility disk)
 lists none.  The S-330's and W-30's parameters are read as the S-550's: the S-330 disks here list sensibly so
 **[seen]**; no W-30 disk is at hand.  An S-50 disk is another layout and is told apart only.
 

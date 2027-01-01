@@ -62,7 +62,7 @@ patches may use one partial, two partials one sample.
 | `label` | string | the image's own: an S-760/S-770 disk's system line, a floppy's kind line, an S-550 disk's title, an ISO 9660 volume's ID, a FAT volume's label, a board's name, a Korg card's; else empty |
 | `volume` | string | an S-760/S-770 disk's name, the twelve characters a machine's drive list shows; the label there is the system line |
 | `model` | string | a board or card of Roland's: the model it was sold as ("SR-JV80-08", "SO-PCM1-01", "SRX-07") |
-| `title` | string | a board or card of Roland's: its title ("Keyboards of the 60s and 70s") |
+| `title` | string | a board or card of Roland's: its title ("Keyboards of the 60s and 70s"); an S-550 or S-330 floppy's: its label's four lines, those that say something, a line feed between them |
 | `number` | int | an SRX board: the number its header carries (1 to 12 the boards; from 31, a later software set of one, which has no patches) |
 | `short-name` | string | an SRX board: the short name its header carries, which a machine shows after the board's number ("Strng") |
 | `id`, `date` | string | a PCM card: the identity and the date its header carries ("CRD01010", "1991-11-12"), which together tell cards of one name apart (a date is always year, month and day first, as a FAT file's) |
